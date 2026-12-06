@@ -3,6 +3,8 @@ package com.liptodon6904.roadmap_app.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tasks")
@@ -41,6 +43,15 @@ public class Task {
 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    @OneToMany(
+            mappedBy = "task",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+
+    @OrderBy("sortOrder ASC")
+    private List<SubTask> subTasks = new ArrayList<>();
 
     // コンストラクタ
     public Task() {
