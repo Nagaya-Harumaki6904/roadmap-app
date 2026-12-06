@@ -6,6 +6,7 @@ import com.liptodon6904.roadmap_app.entity.Task;
 import com.liptodon6904.roadmap_app.entity.User;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
+import com.liptodon6904.roadmap_app.dto.TaskListDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -160,8 +161,35 @@ public class TaskService {
             throw new IllegalStateException(
                     "このタスクには応援できません");
         }
-
         return getTask(taskId).getCheerCount();
+    }
+
+    // 期限内・未完了タスクの一覧
+    public List<TaskListDto> getActivateTaskDtos() {
+        return getActiveTasks().stream()
+                .map(TaskListDto::from)
+                .toList();
+    }
+
+    // 優先度別のタスク一覧
+    public List<TaskListDto> getActiveTaskDtosByPriority(Priority priority) {
+        return getActiveTasksByPriority(priority).stream()
+                .map(TaskListDto::from)
+                .toList();
+    }
+
+    // 期限切れのタスクの一覧
+    public List<TaskListDto> getExpiredTaskDtos() {
+        return getExpiredTasks().stream()
+                .map(TaskListDto::from)
+                .toList();
+    }
+
+    // 完了済みタスクの一覧
+    public List<TaskListDto> getCompletedTaskDtos() {
+        return getCompletedTasks().stream()
+                .map(TaskListDto::from)
+                .toList();
     }
 
 
