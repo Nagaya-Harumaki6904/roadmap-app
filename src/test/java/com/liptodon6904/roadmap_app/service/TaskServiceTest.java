@@ -198,5 +198,49 @@ class TaskServiceTest {
         assertEquals(2, updatedTask.getProgressLevel());
         assertFalse(updatedTask.isCompleted());
     }
+    // 親タスクの自動完了・再開テスト
+    @Test
+    void synchronizeTaskStatusTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "小タスク1");
+        taskService.addSubTask(taskId, "小タスク2");
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task foundTask = taskService.getTask(taskId);
+
+        Long firstId = foundTask.getSubTasks().get(0).getId();
+        Long secondId = foundTask.getSubTasks().get(1).getId();
+
+        // 小タスクをすべて完了
+        taskService.updateSubTaskStatus(taskId, firstId, true);
+        taskService.updateSubTaskStatus(taskId, secondId, true);
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertEquals(100, completedTask.getProgressPercentage());
+        assertEquals(5, completedTask.getProgressLevel());
+
+        // 小タスクを1件未完了に戻す
+        taskService.updateSubTaskStatus(taskId, firstId, false);
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task reopenedTask = taskService.getTask(taskId);
+
+        assertFalse(reopenedTask.isCompleted());
+        assertNull(reopenedTask.getCompletedAt());
+        assertEquals(50, reopenedTask.getProgressPercentage());
+        assertEquals(2, reopenedTask.getProgressLevel());
+    }
 
 }
