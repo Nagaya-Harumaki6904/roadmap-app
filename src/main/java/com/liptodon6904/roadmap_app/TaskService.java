@@ -1,5 +1,6 @@
 package com.liptodon6904.roadmap_app;
 
+import com.liptodon6904.roadmap_app.entity.SubTask;
 import com.liptodon6904.roadmap_app.entity.Task;
 import com.liptodon6904.roadmap_app.entity.User;
 import com.liptodon6904.roadmap_app.entity.Priority;
@@ -74,4 +75,28 @@ public class TaskService {
         Task task = getTask(taskId);
         taskRepository.delete(task);
     }
+
+    // 小タスクの追加
+    @Transactional
+    public void addSubTask(Long taskId, String taskName) {
+        Task task = getTask(taskId);
+
+        int sortOrder = task.getSubTasks().stream()
+                .mapToInt(SubTask::getSortOrder)
+                .max()
+                .orElse(0) + 1;
+        task.addSubTask(taskName, sortOrder);
+        synchronizeTaskStatus(task);
+    }
+
+    // 小タスクの取得
+    private SubTask getSubTask(Task task, Long subTaskId) {
+        return task.getSubTasks().stream()
+                .filter(subTask -> subTaskId.equals(subTask.getId()))
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "小タスクが見つかりません" + subTaskId));
+    }
+
 }

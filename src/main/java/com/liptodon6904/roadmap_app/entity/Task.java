@@ -158,6 +158,10 @@ public class Task {
         return updatedAt;
     }
 
+    public List<SubTask> getSubTasks() {
+        return subTasks;
+    }
+
     // 小タスクの追加・削除
     public SubTask addSubTask(String taskName, int sortOrder) {
         SubTask subTask = new SubTask(this, taskName, sortOrder);
