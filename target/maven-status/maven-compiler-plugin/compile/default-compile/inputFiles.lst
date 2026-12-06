@@ -1,6 +1,5 @@
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/RoadmapAppApplication.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/config/SecurityConfig.java
-/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/controller/AuthController.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/controller/TaskController.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/TaskListDto.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/entity/Priority.java

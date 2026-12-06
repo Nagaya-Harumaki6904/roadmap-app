@@ -8,7 +8,6 @@ com/liptodon6904/roadmap_app/service/SubTaskService.class
 com/liptodon6904/roadmap_app/repository/SubTaskRepository.class
 com/liptodon6904/roadmap_app/dto/TaskListDto.class
 com/liptodon6904/roadmap_app/service/UserService.class
-com/liptodon6904/roadmap_app/controller/AuthController.class
 com/liptodon6904/roadmap_app/controller/TaskController.class
 com/liptodon6904/roadmap_app/entity/Task.class
 com/liptodon6904/roadmap_app/RoadmapAppApplication.class
