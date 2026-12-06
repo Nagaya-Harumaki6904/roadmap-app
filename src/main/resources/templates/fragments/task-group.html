@@ -1,0 +1,65 @@
+<!-- 共通タスクグループ -->
+<th:block th:fragment="taskGroup(title, tasks)">
+
+    <details class="task-group" open>
+
+        <summary>
+            <span th:text="${title}"></span>
+            <span th:text="|(${tasks.size()})|"></span>
+        </summary>
+
+        <p class="empty-message" th:if="${tasks.isEmpty()}">
+            タスクはありません
+        </p>
+
+        <article class="task-card"
+                th:each="task : ${tasks}">
+
+            <div class="task-content">
+
+                <h2 th:text="${task.taskName()}"></h2>
+
+                <div class="deadline-row">
+                    <span th:text="|締切：${#temporals.format(
+                        task.deadline(), 'yyyy/MM/dd HH:mm')}|">
+                    </span>
+
+                    <span class="remaining-time"
+                        th:attr="data-deadline=${task.deadline()}">
+                    </span>
+                </div>
+
+                <div class="progress-bar">
+                    <span th:each="i : ${#numbers.sequence(1, 5)}"
+                        th:classappend="${i <= task.progressLevel()}
+                        ? 'filled' : ''">
+                    </span>
+                </div>
+
+                <div class="task-footer">
+                    <span th:text="|進捗率：${task.progressPercentage()}%|">
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- 応援ボタン -->
+            <button type="button"
+                    class="cheer-button"
+                    disabled
+                    th:attr="data-can-cheer=${task.canCheer()}">
+
+                <img th:src="${task.completed()} ? @{/images/birds/happy.png}
+                            : (${task.expired()} ? @{/images/birds/sad.png}
+                            : @{/images/birds/blue.png})"
+                    alt="はるまき">
+
+                <span th:text="${task.cheerCount()}"></span>
+
+            </button>
+
+        </article>
+
+    </details>
+
+</th:block>

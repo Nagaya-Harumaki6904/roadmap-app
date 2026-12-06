@@ -1,0 +1,164 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fb;
+    color: #334155;
+    font-family: sans-serif;
+}
+
+header {
+    padding: 32px 20px;
+    text-align: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    margin: 0;
+    color: #527fae;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+main {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+/* タスクグループ */
+
+.task-group {
+    margin-bottom: 24px;
+}
+
+.task-group summary {
+    padding: 12px 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.empty-message {
+    padding: 16px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* タスクカード */
+
+.task-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-content h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.deadline-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* 進捗グラフ */
+
+.progress-bar {
+    display: flex;
+    gap: 5px;
+}
+
+.progress-bar span {
+    flex: 1;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.progress-bar span.filled {
+    background: #82add8;
+}
+
+.task-footer {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* 応援ボタン */
+
+.cheer-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 8px;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    color: #527fae;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.cheer-button img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+}
+
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+    main {
+        padding: 0 12px;
+        margin-top: 20px;
+    }
+
+    .task-card {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .task-content h2 {
+        font-size: 16px;
+    }
+
+    .deadline-row {
+        flex-direction: column;
+        font-size: 12px;
+    }
+
+    .cheer-button img {
+        width: 60px;
+        height: 60px;
+    }
+}
