@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
 @Transactional
@@ -74,6 +75,39 @@ class TaskServiceTest {
     }
 
     //タスクの更新テスト
+    @Test
+    void updateTaskTest() {
+        Task task = createTestTask();
+        taskService.updateTask(
+                task.getId(),
+                "更新後のタスク",
+                Priority.M,
+                LocalDateTime.now().plusDays(20),
+                "更新後の説明");
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task updateTask = taskService.getTask(task.getId());
+
+        assertEquals("更新後のタスク", updateTask.getTaskName());
+        assertEquals(Priority.M, updateTask.getPriority());
+        assertEquals("更新後の説明", updateTask.getDescription());
+    }
+
+    // タスクの削除テスト
+    @Test
+    void deleteTaskTast() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.deleteTask(taskId);
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        assertFalse(taskRepository.existsById(taskId));
+    }
 
 
 }
