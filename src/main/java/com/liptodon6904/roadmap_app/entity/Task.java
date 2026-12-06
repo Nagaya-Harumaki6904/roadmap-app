@@ -188,7 +188,7 @@ public class Task {
         if (subTasks.isEmpty()) {
             return 0;
         }
-        return (int) (getCompletedSubTaskCount() * 100 / getCompletedSubTaskCount());
+        return (int) (getCompletedSubTaskCount() * 100 / getTotalSubTaskCount());
     }
 
     // 進捗グラフの５段階計算

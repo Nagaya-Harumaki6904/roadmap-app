@@ -109,5 +109,94 @@ class TaskServiceTest {
         assertFalse(taskRepository.existsById(taskId));
     }
 
+    // タスクの検索テスト
+    @Test
+    void GetTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task foundTask = taskService.getTask(taskId);
+
+        assertEquals(taskId, foundTask.getId());
+        assertEquals("テストタスク", foundTask.getTaskName());
+    }
+    // 小タスクの追加テスト
+    @Test
+    void addSubTaskTest() {
+        Task task = createTestTask();
+        long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "Spring Bootの設定");
+        taskService.addSubTask(taskId, "MySQLの設定");
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task foundTask = taskService.getTask(taskId);
+
+        assertEquals(2, foundTask.getSubTasks().size());
+        assertEquals("Spring Bootの設定", foundTask.getSubTasks().get(0).getTaskName());
+        assertEquals("MySQLの設定", foundTask.getSubTasks().get(1).getTaskName());
+        assertFalse(foundTask.isCompleted());
+    }
+    // 小タスクの削除テスト
+    @Test
+    void deleteSubTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "削除対象のタスク");
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task foundTask = taskService.getTask(taskId);
+        Long subTaskId = foundTask.getSubTasks().get(0).getId();
+
+        taskService.deleteSubTask(taskId, subTaskId);
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        assertTrue(updatedTask.getSubTasks().isEmpty());
+        assertFalse(updatedTask.isCompleted());
+    }
+
+    // 進捗率のテスト
+    @Test
+    void progressTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        for (int i = 1; i <= 5; i++) {
+            taskService.addSubTask(taskId, "小タスク" + i);
+        }
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task foundTask = taskService.getTask(taskId);
+
+        Long firstId = foundTask.getSubTasks().get(0).getId();
+        Long secondId = foundTask.getSubTasks().get(1).getId();
+
+        taskService.updateSubTaskStatus(taskId, firstId, true);
+        taskService.updateSubTaskStatus(taskId, secondId, true);
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        assertEquals(5, updatedTask.getTotalSubTaskCount());
+        assertEquals(2L, updatedTask.getCompletedSubTaskCount());
+        assertEquals(40, updatedTask.getProgressPercentage());
+        assertEquals(2, updatedTask.getProgressLevel());
+        assertFalse(updatedTask.isCompleted());
+    }
 
 }
