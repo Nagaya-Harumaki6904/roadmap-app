@@ -78,7 +78,7 @@ public class Task {
     }
 
     // タスクの完了・未完了処理
-    public void setCompleted() {
+    public void complete() {
         if (!completed) {
             completed = true;
             completedAt = LocalDateTime.now();

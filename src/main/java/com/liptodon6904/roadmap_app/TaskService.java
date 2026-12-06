@@ -99,4 +99,51 @@ public class TaskService {
                                 "小タスクが見つかりません" + subTaskId));
     }
 
+    // 小タスクの削除・名前の変更
+    @Transactional
+    public void deleteSubTask(Long taskId, Long subTaskId) {
+        Task task = getTask(taskId);
+        SubTask subTask = getSubTask(task, subTaskId);
+        task.removeSubTask(subTask);
+        synchronizeTaskStatus(task);
+    }
+    // 完了・未完了の切り替え
+    @Transactional
+    public void updateSubTaskStatus(Long taskId,
+                                    Long subTaskId,
+                                    boolean completed) {
+        Task task = getTask(taskId);
+        SubTask subTask = getSubTask(task, subTaskId);
+        if (completed) {
+            subTask.complete();
+        } else {
+            subTask.reopen();
+        }
+        synchronizeTaskStatus(task);
+    }
+    // 親タスクの同期
+    private void synchronizeTaskStatus(Task task) {
+        if (task.areAllSubTasksCompleted()) {
+            task.complete();
+        } else {
+            task.reopen();
+        }
+    }
+
+    // 小タスクがない親タスクの手動完了
+    @Transactional
+    public void updateTaskStatus(Long taskId, boolean completed) {
+        Task task = getTask(taskId);
+        if (!task.getSubTasks().isEmpty()) {
+            throw new IllegalStateException(
+                    "小タスクの完了状態を変更してください");
+        }
+        if (completed) {
+            task.complete();
+        } else {
+            task.reopen();
+        }
+    }
+
+
 }
