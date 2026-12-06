@@ -1,0 +1,77 @@
+package com.liptodon6904.roadmap_app;
+
+import com.liptodon6904.roadmap_app.entity.Task;
+import com.liptodon6904.roadmap_app.entity.User;
+import com.liptodon6904.roadmap_app.entity.Priority;
+import com.liptodon6904.roadmap_app.repository.TaskRepository;
+import com.liptodon6904.roadmap_app.repository.UserRepository;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+@Transactional(readOnly = true)
+public class TaskService {
+    private final TaskRepository taskRepository;
+    private final UserRepository userRepository;
+
+    public TaskService(TaskRepository taskRepository, UserRepository userRepository) {
+        this.taskRepository = taskRepository;
+        this.userRepository = userRepository;
+    }
+    // タスクの検索機能
+    public List<Task> getActiveTasks() {
+        return taskRepository
+                .findByCompletedFalseAndDeadlineAfterOrderByDeadlineAsc(LocalDateTime.now());
+    }
+    public List<Task> getExpiredTasks() {
+        return taskRepository
+                .findByCompletedFalseAndDeadlineLessThanEqualOrderByDeadlineAsc(LocalDateTime.now());
+    }
+    public List<Task> getCompletedTasks() {
+        return taskRepository
+                .findByCompletedTrueOrderByCompletedAtDesc();
+    }
+    public Task getTask(Long taskId) {
+        return taskRepository.findById(taskId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("タスクが見つかりません" + taskId));
+    }
+    // タスクの新規登録
+    @Transactional
+    public Task createTask(Long userId,
+                           String taskName,
+                           Priority priority,
+                           LocalDateTime deadline,
+                           String description) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "ユーザーが見つかりません: " + userId));
+        Task task = new Task(
+                user, taskName, priority, deadline, description);
+
+        return taskRepository.save(task);
+    }
+    // タスクの更新・削除
+    @Transactional
+    public void updateTask(Long taskId,
+                           String taskName,
+                           Priority priority,
+                           LocalDateTime deadline,
+                           String description) {
+        Task task = getTask(taskId);
+
+        task.setTaskName(taskName);
+        task.setPriority(priority);
+        task.setDeadline(deadline);
+        task.setDescription(description);
+    }
+    @Transactional
+    public void deleteTask(Long taskId) {
+        Task task = getTask(taskId);
+        taskRepository.delete(task);
+    }
+}
