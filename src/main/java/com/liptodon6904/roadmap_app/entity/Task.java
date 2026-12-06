@@ -157,5 +157,44 @@ public class Task {
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
+
+    // 小タスクの追加・削除
+    public SubTask addSubTask(String taskName, int sortOrder) {
+        SubTask subTask = new SubTask(this, taskName, sortOrder);
+        subTasks.add(subTask);
+        return subTask;
+    }
+    public void removeSubTask(SubTask subTask) {
+        subTasks.remove(subTask);
+    }
+
+    // 小タスクの総数・完了数の取得
+    public int getTotalSubTaskCount() {
+        return subTasks.size();
+    }
+
+    public long getCompletedSubTaskCount() {
+        return subTasks.stream()
+                .filter(SubTask::isCompleted)
+                .count();
+    }
+
+    // 進捗率の計算
+    public int getProgressPercentage() {
+        if (subTasks.isEmpty()) {
+            return 0;
+        }
+        return (int) (getCompletedSubTaskCount() * 100 / getCompletedSubTaskCount());
+    }
+
+    // 進捗グラフの５段階計算
+    public int getProgressLevel() {
+        return getProgressPercentage() / 20;
+    }
+
+    // 完了判定
+    public boolean areAllSubTasksCompleted() {
+        return !subTasks.isEmpty() && subTasks.stream().allMatch(SubTask::isCompleted);
+    }
 }
 
