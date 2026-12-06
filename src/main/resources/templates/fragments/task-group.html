@@ -13,10 +13,10 @@
         </p>
 
         <article class="task-card"
-                 th:each="task : ${tasks}"
-                 th:attr="data-priority=${task.priority()},
-                  data-expired=${task.expired()},
-                  data-completed=${task.completed()}">
+                th:each="task : ${tasks}"
+                th:attr="data-priority=${task.priority()},
+                data-expired=${task.expired()},
+                data-completed=${task.completed()}">
 
             <div class="task-content">
 
@@ -28,6 +28,7 @@
                     </span>
 
                     <span class="remaining-time"
+                        th:unless="${task.completed()}"
                         th:attr="data-deadline=${task.deadline()}">
                     </span>
                 </div>
@@ -58,11 +59,11 @@
                     alt="はるまき">
 
                 <span class="cheer-count"
-                      th:text="${task.cheerCount()}"></span>
+                    th:text="${task.cheerCount()}"></span>
                 <span class="cheer-label"
-                      th:text="${task.completed()} ? 'おめでとう！'
-                              : (${task.expired()} ? 'おつかれさま'
-                              : '応援する！')">
+                    th:text="${task.completed()} ? 'おめでとう！'
+                            : (${task.expired()} ? 'おつかれさま'
+                            : '応援する！')">
                 </span>
 
             </button>

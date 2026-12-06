@@ -205,6 +205,15 @@ main {
 .cheer-button[data-can-cheer="false"] .cheer-label {
     color: #64748b;
 }
+.remaining-time {
+    color: #64748b;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.remaining-time.urgent {
+    color: #dc2626;
+}
 /* スマートフォン対応 */
 
 @media (max-width: 600px) {
