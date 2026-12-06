@@ -1,1 +1,17 @@
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/RoadmapAppApplication.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/config/SecurityConfig.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/controller/AuthController.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/controller/TaskController.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/SubTaskForm.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/TaskForm.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/entity/Priority.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/entity/Role.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/entity/SubTask.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/entity/Task.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/entity/User.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/repository/SubTaskRepository.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/repository/TaskRepository.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/repository/UserRepository.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/service/SubTaskService.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/service/TaskService.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/service/UserService.java
