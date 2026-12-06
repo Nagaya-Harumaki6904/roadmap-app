@@ -243,4 +243,49 @@ class TaskServiceTest {
         assertEquals(2, reopenedTask.getProgressLevel());
     }
 
+    // 応援数の加算テスト
+    @Test
+    void cheerTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        assertEquals(0, task.getCheerCount());
+
+        assertEquals(1, taskService.cheerTask(taskId));
+        assertEquals(2, taskService.cheerTask(taskId));
+        assertEquals(3, taskService.cheerTask(taskId));
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        assertEquals(3, updatedTask.getCheerCount());
+    }
+    //完了済みタスクの応援拒否テスト
+    @Test
+    void cheerCompletedTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        // 完了前に1回応援する
+        taskService.cheerTask(taskId);
+
+        // 親タスクを完了させる
+        taskService.updateTaskStatus(taskId, true);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> taskService.cheerTask(taskId));
+
+        taskRepository.flush();
+        entityManager.clear();
+
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertFalse(completedTask.canCheer());
+        assertEquals(1, completedTask.getCheerCount());
+    }
+
 }

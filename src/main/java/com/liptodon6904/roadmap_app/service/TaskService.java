@@ -150,6 +150,19 @@ public class TaskService {
                 .findByPriorityAndCompletedFalseAndDeadlineAfterOrderByDeadlineAsc(
                         priority, LocalDateTime.now());
     }
+    // 応援ボタンの実装
+    @Transactional
+    public int cheerTask(Long taskId) {
+        int updated = taskRepository.incrementCheerCount(
+                taskId, LocalDateTime.now());
+
+        if (updated == 0) {
+            throw new IllegalStateException(
+                    "このタスクには応援できません");
+        }
+
+        return getTask(taskId).getCheerCount();
+    }
 
 
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="6.438" tests="8" errors="0" skipped="0" failures="0" flakes="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="6.488" tests="10" errors="0" skipped="0" failures="0" flakes="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="JP"/>
     <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/lib"/>
-    <property name="sun.java.command" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261206172221377_3.jar /Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire 2026-12-06T17-22-21_263-jvmRun1 surefire-20261206172221377_1tmp surefire_0-20261206172221377_2tmp"/>
+    <property name="sun.java.command" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261206173001873_3.jar /Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire 2026-12-06T17-30-01_725-jvmRun1 surefire-20261206173001873_1tmp surefire_0-20261206173001873_2tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="test" value="TaskServiceTest"/>
@@ -35,7 +35,7 @@
     <property name="FILE_LOG_CHARSET" value="UTF-8"/>
     <property name="java.awt.headless" value="true"/>
     <property name="apple.awt.application.name" value="ForkedBooter"/>
-    <property name="surefire.real.class.path" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261206172221377_3.jar"/>
+    <property name="surefire.real.class.path" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261206173001873_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.runtime.version" value="25.0.4.1+1-LTS-5"/>
@@ -54,7 +54,7 @@
     <property name="user.dir" value="/Users/nagayashiho/IdeaProjects/roadmap-app"/>
     <property name="os.arch" value="x86_64"/>
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
-    <property name="PID" value="33808"/>
+    <property name="PID" value="34091"/>
     <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
     <property name="native.encoding" value="UTF-8"/>
     <property name="java.library.path" value="/Users/nagayashiho/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
@@ -68,10 +68,10 @@
     <property name="java.class.version" value="69.0"/>
     <property name="LOGGED_APPLICATION_NAME" value="[roadmap-app] "/>
   </properties>
-  <testcase name="GetTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.614">
-    <system-out><![CDATA[17:22:22.484 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.liptodon6904.roadmap_app.service.TaskServiceTest]: TaskServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-17:22:22.625 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.liptodon6904.roadmap_app.RoadmapAppApplication for test class com.liptodon6904.roadmap_app.service.TaskServiceTest
-17:22:22.824 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+  <testcase name="cheerCompletedTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.732">
+    <system-out><![CDATA[17:30:02.929 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.liptodon6904.roadmap_app.service.TaskServiceTest]: TaskServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:30:03.060 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.liptodon6904.roadmap_app.RoadmapAppApplication for test class com.liptodon6904.roadmap_app.service.TaskServiceTest
+17:30:03.261 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -82,17 +82,17 @@
 
  :: Spring Boot ::                (v4.2.0)
 
-2026-12-06T17:22:23.099+09:00  INFO 33808 --- [roadmap-app] [           main] c.l.roadmap_app.service.TaskServiceTest  : Starting TaskServiceTest using Java 25.0.4.1 with PID 33808 (started by nagayashiho in /Users/nagayashiho/IdeaProjects/roadmap-app)
-2026-12-06T17:22:23.101+09:00  INFO 33808 --- [roadmap-app] [           main] c.l.roadmap_app.service.TaskServiceTest  : No active profile set, falling back to 1 default profile: "default"
-2026-12-06T17:22:23.858+09:00  INFO 33808 --- [roadmap-app] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-06T17:22:23.922+09:00  INFO 33808 --- [roadmap-app] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 3 JPA repository interfaces.
-2026-12-06T17:22:24.412+09:00  INFO 33808 --- [roadmap-app] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-06T17:22:24.481+09:00  INFO 33808 --- [roadmap-app] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
-2026-12-06T17:22:24.965+09:00  INFO 33808 --- [roadmap-app] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-06T17:22:25.001+09:00  INFO 33808 --- [roadmap-app] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-06T17:22:25.198+09:00  INFO 33808 --- [roadmap-app] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3c9ef37b
-2026-12-06T17:22:25.201+09:00  INFO 33808 --- [roadmap-app] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-06T17:22:25.295+09:00  INFO 33808 --- [roadmap-app] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-12-06T17:30:03.542+09:00  INFO 34091 --- [roadmap-app] [           main] c.l.roadmap_app.service.TaskServiceTest  : Starting TaskServiceTest using Java 25.0.4.1 with PID 34091 (started by nagayashiho in /Users/nagayashiho/IdeaProjects/roadmap-app)
+2026-12-06T17:30:03.544+09:00  INFO 34091 --- [roadmap-app] [           main] c.l.roadmap_app.service.TaskServiceTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T17:30:04.269+09:00  INFO 34091 --- [roadmap-app] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T17:30:04.333+09:00  INFO 34091 --- [roadmap-app] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 3 JPA repository interfaces.
+2026-12-06T17:30:04.769+09:00  INFO 34091 --- [roadmap-app] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-06T17:30:04.838+09:00  INFO 34091 --- [roadmap-app] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-06T17:30:05.335+09:00  INFO 34091 --- [roadmap-app] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T17:30:05.367+09:00  INFO 34091 --- [roadmap-app] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T17:30:05.557+09:00  INFO 34091 --- [roadmap-app] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3278d065
+2026-12-06T17:30:05.560+09:00  INFO 34091 --- [roadmap-app] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T17:30:05.648+09:00  INFO 34091 --- [roadmap-app] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [jdbc:mysql://localhost:3306/roadmap_db?useSSL=false&serverTimezone=Asia/Tokyo&characterEncoding=UTF-8]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
@@ -104,12 +104,119 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-06T17:22:26.386+09:00  INFO 33808 --- [roadmap-app] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-06T17:22:26.477+09:00  INFO 33808 --- [roadmap-app] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-06T17:22:26.561+09:00  INFO 33808 --- [roadmap-app] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-12-06T17:22:27.572+09:00  WARN 33808 --- [roadmap-app] [           main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
-2026-12-06T17:22:27.756+09:00  INFO 33808 --- [roadmap-app] [           main] c.l.roadmap_app.service.TaskServiceTest  : Started TaskServiceTest in 4.947 seconds (process running for 6.247)
+2026-12-06T17:30:06.709+09:00  INFO 34091 --- [roadmap-app] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T17:30:06.814+09:00  INFO 34091 --- [roadmap-app] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T17:30:06.897+09:00  INFO 34091 --- [roadmap-app] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T17:30:07.960+09:00  WARN 34091 --- [roadmap-app] [           main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-12-06T17:30:08.146+09:00  INFO 34091 --- [roadmap-app] [           main] c.l.roadmap_app.service.TaskServiceTest  : Started TaskServiceTest in 4.901 seconds (process running for 6.141)
 Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, enabled, password_hash, role, updated_at, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tasks
+        (cheer_count, completed, completed_at, created_at, deadline, description, priority, task_name, updated_at, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        tasks t1_0 
+    set
+        cheer_count=(t1_0.cheer_count+1),
+        updated_at=? 
+    where
+        t1_0.id=? 
+        and t1_0.completed=false 
+        and t1_0.deadline>?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.cheer_count,
+        t1_0.completed,
+        t1_0.completed_at,
+        t1_0.created_at,
+        t1_0.deadline,
+        t1_0.description,
+        t1_0.priority,
+        t1_0.task_name,
+        t1_0.updated_at,
+        t1_0.user_id 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+Hibernate: 
+    select
+        st1_0.task_id,
+        st1_0.id,
+        st1_0.completed,
+        st1_0.created_at,
+        st1_0.sort_order,
+        st1_0.task_name,
+        st1_0.updated_at 
+    from
+        sub_tasks st1_0 
+    where
+        st1_0.task_id=? 
+    order by
+        st1_0.sort_order
+Hibernate: 
+    update
+        tasks 
+    set
+        cheer_count=?,
+        completed=?,
+        completed_at=?,
+        deadline=?,
+        description=?,
+        priority=?,
+        task_name=?,
+        updated_at=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    update
+        tasks t1_0 
+    set
+        cheer_count=(t1_0.cheer_count+1),
+        updated_at=? 
+    where
+        t1_0.id=? 
+        and t1_0.completed=false 
+        and t1_0.deadline>?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.cheer_count,
+        t1_0.completed,
+        t1_0.completed_at,
+        t1_0.created_at,
+        t1_0.deadline,
+        t1_0.description,
+        t1_0.priority,
+        t1_0.task_name,
+        t1_0.updated_at,
+        t1_0.user_id 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+]]></system-out>
+    <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/nagayashiho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+  </testcase>
+  <testcase name="GetTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.02">
+    <system-out><![CDATA[Hibernate: 
     insert 
     into
         users
@@ -141,14 +248,8 @@ Hibernate:
     where
         t1_0.id=?
 ]]></system-out>
-    <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
-WARNING: A Java agent has been loaded dynamically (/Users/nagayashiho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
-WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
-WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
-WARNING: Dynamic loading of agents will be disallowed by default in a future release
-]]></system-err>
   </testcase>
-  <testcase name="synchronizeTaskStatusTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.073">
+  <testcase name="synchronizeTaskStatusTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.058">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -387,7 +488,7 @@ Hibernate:
         t1_0.id=?
 ]]></system-out>
   </testcase>
-  <testcase name="createTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.014">
+  <testcase name="createTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.012">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -404,7 +505,7 @@ Hibernate:
         (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ]]></system-out>
   </testcase>
-  <testcase name="progressTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.047">
+  <testcase name="progressTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.043">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -542,7 +643,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="deleteSubTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.039">
+  <testcase name="deleteSubTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.035">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -636,7 +737,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="addSubTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.024">
+  <testcase name="addSubTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.021">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -699,7 +800,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="deleteTaskTast" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.083">
+  <testcase name="deleteTaskTast" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.054">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -723,6 +824,121 @@ Hibernate:
 Hibernate: 
     select
         count(*) 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+]]></system-out>
+  </testcase>
+  <testcase name="cheerTaskTest" classname="com.liptodon6904.roadmap_app.service.TaskServiceTest" time="0.029">
+    <system-out><![CDATA[Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, enabled, password_hash, role, updated_at, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tasks
+        (cheer_count, completed, completed_at, created_at, deadline, description, priority, task_name, updated_at, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        tasks t1_0 
+    set
+        cheer_count=(t1_0.cheer_count+1),
+        updated_at=? 
+    where
+        t1_0.id=? 
+        and t1_0.completed=false 
+        and t1_0.deadline>?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.cheer_count,
+        t1_0.completed,
+        t1_0.completed_at,
+        t1_0.created_at,
+        t1_0.deadline,
+        t1_0.description,
+        t1_0.priority,
+        t1_0.task_name,
+        t1_0.updated_at,
+        t1_0.user_id 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+Hibernate: 
+    update
+        tasks t1_0 
+    set
+        cheer_count=(t1_0.cheer_count+1),
+        updated_at=? 
+    where
+        t1_0.id=? 
+        and t1_0.completed=false 
+        and t1_0.deadline>?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.cheer_count,
+        t1_0.completed,
+        t1_0.completed_at,
+        t1_0.created_at,
+        t1_0.deadline,
+        t1_0.description,
+        t1_0.priority,
+        t1_0.task_name,
+        t1_0.updated_at,
+        t1_0.user_id 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+Hibernate: 
+    update
+        tasks t1_0 
+    set
+        cheer_count=(t1_0.cheer_count+1),
+        updated_at=? 
+    where
+        t1_0.id=? 
+        and t1_0.completed=false 
+        and t1_0.deadline>?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.cheer_count,
+        t1_0.completed,
+        t1_0.completed_at,
+        t1_0.created_at,
+        t1_0.deadline,
+        t1_0.description,
+        t1_0.priority,
+        t1_0.task_name,
+        t1_0.updated_at,
+        t1_0.user_id 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.cheer_count,
+        t1_0.completed,
+        t1_0.completed_at,
+        t1_0.created_at,
+        t1_0.deadline,
+        t1_0.description,
+        t1_0.priority,
+        t1_0.task_name,
+        t1_0.updated_at,
+        t1_0.user_id 
     from
         tasks t1_0 
     where
