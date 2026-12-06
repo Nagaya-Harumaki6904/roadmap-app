@@ -13,7 +13,10 @@
         </p>
 
         <article class="task-card"
-                th:each="task : ${tasks}">
+                 th:each="task : ${tasks}"
+                 th:attr="data-priority=${task.priority()},
+                  data-expired=${task.expired()},
+                  data-completed=${task.completed()}">
 
             <div class="task-content">
 
@@ -54,7 +57,13 @@
                             : @{/images/birds/blue.png})"
                     alt="はるまき">
 
-                <span th:text="${task.cheerCount()}"></span>
+                <span class="cheer-count"
+                      th:text="${task.cheerCount()}"></span>
+                <span class="cheer-label"
+                      th:text="${task.completed()} ? 'おめでとう！'
+                              : (${task.expired()} ? 'おつかれさま'
+                              : '応援する！')">
+                </span>
 
             </button>
 

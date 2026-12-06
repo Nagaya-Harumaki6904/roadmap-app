@@ -133,8 +133,78 @@ main {
     height: 85px;
     object-fit: contain;
 }
+/* 優先度：高 */
+.task-card[data-priority="H"] {
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+}
 
+/* 優先度：中 */
+.task-card[data-priority="M"] {
+    background-color: #fffbeb;
+    border-color: #fde68a;
+}
 
+/* 優先度：低 */
+.task-card[data-priority="L"] {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+/* 期限切れ */
+.task-card[data-expired="true"] {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+/* 完了済み */
+.task-card[data-completed="true"] {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+/* 応援ボタンの背景を透明にする */
+.cheer-button {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+.cheer-button {
+    border-color: inherit;
+}
+.cheer-button:not(:disabled) {
+    cursor: pointer;
+}
+
+.cheer-button:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cheer-button:not(:disabled):active {
+    transform: scale(0.95);
+}
+.cheer-count {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cheer-label {
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.cheer-button {
+    min-width: 100px;
+}
+
+.cheer-button[data-can-cheer="false"] .cheer-label {
+    color: #64748b;
+}
 /* スマートフォン対応 */
 
 @media (max-width: 600px) {
