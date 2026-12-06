@@ -144,6 +144,12 @@ public class TaskService {
             task.reopen();
         }
     }
+    // 優先度表示用メソッド
+    public List<Task> getActiveTasksByPriority(Priority priority) {
+        return taskRepository
+                .findByPriorityAndCompletedFalseAndDeadlineAfterOrderByDeadlineAsc(
+                        priority, LocalDateTime.now());
+    }
 
 
 }
