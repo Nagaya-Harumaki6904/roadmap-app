@@ -2,7 +2,13 @@ package com.liptodon6904.roadmap_app.controller;
 
 import com.liptodon6904.roadmap_app.entity.Priority;
 import com.liptodon6904.roadmap_app.service.TaskService;
+import com.liptodon6904.roadmap_app.dto.CheerResponse;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,5 +38,18 @@ public class TaskController {
         model.addAttribute("completedTasks",
                 taskService.getCompletedTaskDtos());
         return "tasks/list";
+    }
+    @PostMapping("/tasks/{id}/cheer")
+    @ResponseBody
+    public ResponseEntity<CheerResponse> cheerTask(
+            @PathVariable("id") Long id) {
+        try {
+            int cheerCount = taskService.cheerTask(id);
+            return ResponseEntity.ok(
+                    new CheerResponse(id, cheerCount)
+            );
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
     }
 }
