@@ -70,7 +70,8 @@ main {
         150px
         160px
         70px
-        130px;
+        130px
+        32px;
 
     align-items: center;
     gap: 16px;
@@ -89,7 +90,41 @@ main {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
 }
 
+/* ========================================
+詳細ボタン
+======================================== */
 
+.detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+
+    color: #64748b;
+    font-size: 28px;
+    text-decoration: none;
+
+    transition:
+            background 0.2s,
+            color 0.2s,
+            transform 0.2s;
+}
+
+.detail-button:hover {
+    background: #ffffff;
+    color: var(--accent);
+    transform: translateX(2px);
+}
+
+.detail-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
 /* ========================================
 優先度別の配色
 ======================================== */
@@ -355,18 +390,25 @@ main {
 
     .task-card {
         grid-template-columns:
-            28px
-            minmax(0, 1fr)
-            100px;
+        28px
+        minmax(0, 1fr)
+        100px
+        24px;
 
-        grid-template-areas:
-            "priority name cheer"
-            ". date cheer"
-            ". status cheer"
-            ". progress cheer";
+            grid-template-areas:
+        "priority name cheer detail"
+        ". date cheer detail"
+        ". status cheer detail"
+        ". progress cheer detail";
 
         gap: 6px 10px;
         padding: 12px;
+    }
+    .detail-button {
+        grid-area: detail;
+        width: 24px;
+        height: 28px;
+        font-size: 24px;
     }
 
     .priority-mark {
@@ -438,7 +480,8 @@ main {
         grid-template-columns:
             24px
             minmax(0, 1fr)
-            64px;
+            64px
+            24px;
 
         gap: 6px 8px;
         padding: 10px;
@@ -462,6 +505,11 @@ main {
     .cheer-image {
         width: 44px;
         height: 44px;
+    }
+    /* はるまきの色変化 */
+
+    .cheer-image.changing {
+        opacity: 0;
     }
 }
 

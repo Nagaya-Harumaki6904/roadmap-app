@@ -112,7 +112,15 @@
                         : @{/images/birds/blue.png})"
                  alt="はるまき">
         </button>
+        <!-- 詳細ボタン -->
+        <a class="detail-button"
+           th:href="@{/tasks/{id}(id=${task.id()})}"
+           aria-label="タスクの詳細"
+           title="詳細">
 
+            <span aria-hidden="true">›</span>
+
+        </a>
     </article>
 
 </th:block>

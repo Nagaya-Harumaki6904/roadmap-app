@@ -90,7 +90,74 @@ function padZero(value) {
     return String(value).padStart(2, "0");
 }
 
+/* ========================================
+   はるまきのカラーバリエーション
+======================================== */
 
+const BIRD_COLORS = [
+    "blue",
+    "lavender",
+    "gray",
+    "mint"
+];
+
+const COLOR_CHANGE_DURATION = 300;
+
+
+/* ========================================
+   はるまきの色変更
+======================================== */
+
+async function changeBirdColor(image) {
+
+    // 現在の画像ファイル名を取得
+    const currentColor = image.src
+        .split("/")
+        .pop()
+        .replace(".png", "");
+
+    // 現在の色を抽選対象から除外
+    const availableColors = BIRD_COLORS.filter(
+        color => color !== currentColor
+    );
+
+    // ランダムに色を選択
+    const randomIndex = Math.floor(
+        Math.random() * availableColors.length
+    );
+
+    const nextColor = availableColors[randomIndex];
+
+    // 現在の画像と同じディレクトリを使用
+    const nextSrc = new URL(
+        `${nextColor}.png`,
+        image.src
+    ).href;
+
+    // 新しい画像を事前に読み込む
+    const nextImage = new Image();
+    nextImage.src = nextSrc;
+
+    try {
+        await nextImage.decode();
+    } catch (error) {
+        console.error("画像の読み込みに失敗しました", error);
+        return;
+    }
+
+    // フェードアウト
+    image.classList.add("changing");
+
+    await new Promise(resolve =>
+        setTimeout(resolve, COLOR_CHANGE_DURATION)
+    );
+
+    // 画像を切り替える
+    image.src = nextSrc;
+
+    // フェードイン
+    image.classList.remove("changing");
+}
 /* ========================================
 初期表示・定期更新
 ======================================== */
