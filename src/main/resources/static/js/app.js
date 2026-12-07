@@ -217,10 +217,19 @@ async function cheerTask(button) {
     try {
 
         // 応援APIへPOSTリクエスト
+        const csrfToken = document.querySelector(
+            'meta[name="_csrf"]'
+        ).content;
+
+        const csrfHeader = document.querySelector(
+            'meta[name="_csrf_header"]'
+        ).content;
+
         const response = await fetch(cheerUrl, {
             method: "POST",
             headers: {
-                "Accept": "application/json"
+                "Accept": "application/json",
+                [csrfHeader]: csrfToken
             }
         });
 

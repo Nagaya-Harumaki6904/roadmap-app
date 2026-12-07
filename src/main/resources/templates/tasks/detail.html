@@ -7,11 +7,14 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title th:text="|${task.taskName()} - My Roadmap|">
-    </title>
+    <title th:text="|${task.taskName()} - My Roadmap|"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- CSRF対策 -->
+    <meta name="_csrf"
+          th:content="${_csrf.token}">
 
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <meta name="_csrf_header"
+          th:content="${_csrf.headerName}">
 
     <script th:src="@{/js/app.js}" defer></script>
 </head>

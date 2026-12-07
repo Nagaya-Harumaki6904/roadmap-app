@@ -6,6 +6,12 @@
         content="width=device-width, initial-scale=1.0">
     <title>My Roadmap</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- CSRF対策 -->
+    <meta name="_csrf"
+          th:content="${_csrf.token}">
+
+    <meta name="_csrf_header"
+          th:content="${_csrf.headerName}">
     <script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
