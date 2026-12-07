@@ -8,7 +8,7 @@ import java.util.List;
 
 public record TaskDetailDto(
         Long id,
-        String TaskName,
+        String taskName,
         Priority priority,
         LocalDateTime deadline,
         String description,
