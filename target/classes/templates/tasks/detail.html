@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${task.taskName()}"></title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <h1>My Roadmap</h1>
+    <p>タスク詳細</p>
+</header>
+
+<main>
+
+    <a th:href="@{/tasks}">← 一覧へ戻る</a>
+
+    <h2 th:text="${task.taskName()}"></h2>
+
+    <p>
+        優先度：
+        <span th:text="${task.priority()}"></span>
+    </p>
+
+    <p>
+        締切：
+        <span th:text="${#temporals.format(
+            task.deadline(), 'yyyy/MM/dd HH:mm')}">
+        </span>
+    </p>
+
+    <p>
+        進捗：
+        <span th:text="|${task.progressPercentage()}%|">
+        </span>
+    </p>
+
+    <p>
+        応援：
+        <span th:text="${task.cheerCount()}"></span>
+    </p>
+
+    <p th:text="${task.description()}"></p>
+
+    <hr>
+
+    <h3>小タスク一覧</h3>
+
+    <p th:if="${task.subTasks().isEmpty()}">
+        小タスクはありません
+    </p>
+
+    <div th:each="subTask : ${task.subTasks()}">
+
+        <label>
+            <input type="checkbox"
+                   th:checked="${subTask.completed()}"
+                   disabled>
+
+            <span th:text="${subTask.taskName()}"></span>
+        </label>
+
+    </div>
+
+</main>
+
+</body>
+</html>

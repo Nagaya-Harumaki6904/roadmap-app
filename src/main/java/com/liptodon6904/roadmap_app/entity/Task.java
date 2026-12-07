@@ -185,10 +185,15 @@ public class Task {
 
     // 進捗率の計算
     public int getProgressPercentage() {
+        if (completed) {
+            return 100;
+        }
         if (subTasks.isEmpty()) {
             return 0;
         }
-        return (int) (getCompletedSubTaskCount() * 100 / getTotalSubTaskCount());
+        return (int) (
+                getCompletedSubTaskCount() * 100 / getTotalSubTaskCount()
+        );
     }
 
     // 進捗グラフの５段階計算

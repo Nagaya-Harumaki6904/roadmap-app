@@ -7,6 +7,7 @@ import com.liptodon6904.roadmap_app.entity.User;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.dto.TaskListDto;
+import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -190,6 +191,12 @@ public class TaskService {
         return getCompletedTasks().stream()
                 .map(TaskListDto::from)
                 .toList();
+    }
+
+    // タスクの詳細情報を取得
+    public TaskDetailDto getTaskDetailDto(Long taskId) {
+        Task task = getTask(taskId);
+        return TaskDetailDto.from(task);
     }
 
 

@@ -3,6 +3,8 @@ package com.liptodon6904.roadmap_app.controller;
 import com.liptodon6904.roadmap_app.entity.Priority;
 import com.liptodon6904.roadmap_app.service.TaskService;
 import com.liptodon6904.roadmap_app.dto.CheerResponse;
+import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
+import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,6 +41,25 @@ public class TaskController {
                 taskService.getCompletedTaskDtos());
         return "tasks/list";
     }
+    @GetMapping("/tasks/{id}")
+    public String detailTask(
+            @PathVariable("id") Long id,
+            Model model
+    ) {
+        TaskDetailDto task;
+        try {
+            task = taskService.getTaskDetailDto(id);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクが見つかりません",
+                    e
+            );
+        }
+        model.addAttribute("task", task);
+        return "tasks/detail";
+    }
+
     @PostMapping("/tasks/{id}/cheer")
     @ResponseBody
     public ResponseEntity<CheerResponse> cheerTask(
