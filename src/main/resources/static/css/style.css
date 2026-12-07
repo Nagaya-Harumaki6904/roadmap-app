@@ -376,7 +376,85 @@ main {
     margin: 0;
     padding: 0;
 }
+/* ========================================
+   応援エフェクト
+======================================== */
 
+.cheer-button {
+    position: relative;
+    overflow: visible;
+}
+
+/* エフェクト共通設定 */
+
+.cheer-effect {
+    position: absolute;
+    z-index: 10;
+
+    pointer-events: none;
+    white-space: nowrap;
+
+    color: #e66a91;
+    font-weight: bold;
+
+    animation: cheer-float 0.9s ease-out forwards;
+}
+
+/* +1 */
+
+.cheer-plus {
+    top: 10px;
+    right: 10px;
+    font-size: 22px;
+}
+
+/* ハート */
+
+.cheer-heart-left {
+    top: 15px;
+    right: 45px;
+    font-size: 20px;
+}
+
+.cheer-heart-right {
+    top: 25px;
+    right: 0;
+    font-size: 16px;
+}
+
+/* 浮かび上がるアニメーション */
+
+@keyframes cheer-float {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.2);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-30px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-55px) scale(0.8);
+    }
+}
+
+/* アニメーション軽減設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cheer-effect {
+        animation: none;
+    }
+}
 /* ========================================
    タブレット・スマートフォン対応
 ======================================== */

@@ -41,7 +41,24 @@ function updateRemainingTimes() {
 
         // 期限切れ
         if (remaining <= 0) {
+
             element.textContent = "期限切れ";
+
+            const card = element.closest(".task-card");
+
+            if (card) {
+
+                card.dataset.expired = "true";
+
+                const button =
+                    card.querySelector(".cheer-button");
+
+                if (button) {
+                    button.disabled = true;
+                    button.dataset.canCheer = "false";
+                }
+            }
+
             return;
         }
 
@@ -158,6 +175,146 @@ async function changeBirdColor(image) {
     // フェードイン
     image.classList.remove("changing");
 }
+/* ========================================
+   応援ボタンのイベント登録
+======================================== */
+
+const cheerButtons =
+    document.querySelectorAll(".cheer-button");
+
+cheerButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+        cheerTask(button);
+    });
+
+});
+
+
+/* ========================================
+   応援処理
+======================================== */
+
+async function cheerTask(button) {
+
+    // 応援できない場合は処理しない
+    if (button.disabled ||
+        button.dataset.canCheer !== "true") {
+        return;
+    }
+
+    const cheerCount =
+        button.querySelector(".cheer-count");
+
+    const cheerImage =
+        button.querySelector(".cheer-image");
+
+    const cheerUrl = button.dataset.cheerUrl;
+
+    // 通信中の連続クリックを防止
+    button.disabled = true;
+
+    try {
+
+        // 応援APIへPOSTリクエスト
+        const response = await fetch(cheerUrl, {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        // 応援不可
+        if (response.status === 409) {
+
+            button.dataset.canCheer = "false";
+
+            alert("このタスクには応援できません。");
+
+            return;
+        }
+
+        // その他の通信エラー
+        if (!response.ok) {
+            throw new Error(
+                `HTTP Error: ${response.status}`
+            );
+        }
+
+        // JSONレスポンスを取得
+        const data = await response.json();
+
+        // 応援数を更新
+        cheerCount.textContent = data.cheerCount;
+
+        // ハートと+1のエフェクトを表示
+                showCheerEffect(button);
+
+        // はるまきの色を変更
+                await changeBirdColor(cheerImage);
+
+    } catch (error) {
+
+        console.error("応援処理に失敗しました", error);
+
+        alert(
+            "応援結果を確認できませんでした。" +
+            "ページを再読み込みして確認してください。"
+        );
+
+    } finally {
+
+        // 応援可能な場合のみボタンを再有効化
+        button.disabled =
+            button.dataset.canCheer !== "true";
+    }
+}
+/* ========================================
+   応援エフェクトの表示
+======================================== */
+
+function showCheerEffect(button) {
+
+    const effects = [
+        {
+            text: "+1",
+            className: "cheer-plus"
+        },
+        {
+            text: "♥",
+            className: "cheer-heart-left"
+        }
+    ];
+
+    effects.forEach(effect => {
+
+        // エフェクト用の要素を生成
+        const element = document.createElement("span");
+
+        element.classList.add(
+            "cheer-effect",
+            effect.className
+        );
+
+        element.textContent = effect.text;
+
+        element.setAttribute("aria-hidden", "true");
+
+        // 応援ボタン内に追加
+        button.appendChild(element);
+
+        // アニメーション終了後に削除
+        element.addEventListener(
+            "animationend",
+            () => element.remove(),
+            { once: true }
+        );
+
+        // アニメーションが無効な場合も削除
+        setTimeout(() => element.remove(), 1000);
+    });
+}
+
 /* ========================================
 初期表示・定期更新
 ======================================== */
