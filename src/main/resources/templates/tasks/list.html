@@ -16,16 +16,41 @@
 </header>
 
 <main>
-    <section th:replace="~{fragments/task-group :: taskGroup('優先度：高', ${highTasks})}"></section>
 
-    <section th:replace="~{fragments/task-group :: taskGroup('優先度：中', ${mediumTasks})}"></section>
+    <!-- 進行中のタスク -->
+    <section class="active-tasks">
 
-    <section th:replace="~{fragments/task-group :: taskGroup('優先度：低', ${lowTasks})}"></section>
+        <th:block th:replace="~{fragments/task-group
+            :: taskGroup('', ${highTasks}, false)}">
+        </th:block>
 
-    <section th:replace="~{fragments/task-group :: taskGroup('期限切れ', ${expiredTasks})}"></section>
+        <th:block th:replace="~{fragments/task-group
+            :: taskGroup('', ${mediumTasks}, false)}">
+        </th:block>
 
-    <section th:replace="~{fragments/task-group :: taskGroup('完了済み', ${completedTasks})}"></section>
+        <th:block th:replace="~{fragments/task-group
+            :: taskGroup('', ${lowTasks}, false)}">
+        </th:block>
+
+        <p class="empty-message"
+           th:if="${highTasks.isEmpty()
+               and mediumTasks.isEmpty()
+               and lowTasks.isEmpty()}">
+            進行中のタスクはありません
+        </p>
+
+    </section>
+
+    <!-- 期限切れ -->
+    <section th:replace="~{fragments/task-group
+        :: taskGroup('期限切れ', ${expiredTasks}, true)}">
+    </section>
+
+    <!-- 完了済み -->
+    <section th:replace="~{fragments/task-group
+        :: taskGroup('完了済み', ${completedTasks}, true)}">
+    </section>
+
 </main>
-
 </body>
 </html>

@@ -1,7 +1,10 @@
 <!-- 共通タスクグループ -->
-<th:block th:fragment="taskGroup(title, tasks)">
+<th:block th:fragment="taskGroup(title, tasks, collapsible)">
 
-    <details class="task-group" open>
+    <!-- 折りたたみ可能なグループ -->
+    <details class="task-group"
+             th:if="${collapsible}"
+             open>
 
         <summary>
             <span th:text="${title}"></span>
@@ -12,64 +15,104 @@
             タスクはありません
         </p>
 
-        <article class="task-card"
-                th:each="task : ${tasks}"
-                th:attr="data-priority=${task.priority()},
-                data-expired=${task.expired()},
-                data-completed=${task.completed()}">
-
-            <div class="task-content">
-
-                <h2 th:text="${task.taskName()}"></h2>
-
-                <div class="deadline-row">
-                    <span th:text="|締切：${#temporals.format(
-                        task.deadline(), 'yyyy/MM/dd HH:mm')}|">
-                    </span>
-
-                    <span class="remaining-time"
-                        th:unless="${task.completed()}"
-                        th:attr="data-deadline=${task.deadline()}">
-                    </span>
-                </div>
-
-                <div class="progress-bar">
-                    <span th:each="i : ${#numbers.sequence(1, 5)}"
-                        th:classappend="${i <= task.progressLevel()}
-                        ? 'filled' : ''">
-                    </span>
-                </div>
-
-                <div class="task-footer">
-                    <span th:text="|進捗率：${task.progressPercentage()}%|">
-                    </span>
-                </div>
-
-            </div>
-
-            <!-- 応援ボタン -->
-            <button type="button"
-                    class="cheer-button"
-                    disabled
-                    th:attr="data-can-cheer=${task.canCheer()}">
-
-                <img th:src="${task.completed()} ? @{/images/birds/happy.png}
-                            : (${task.expired()} ? @{/images/birds/sad.png}
-                            : @{/images/birds/blue.png})"
-                    alt="はるまき">
-
-                <span class="cheer-count"
-                    th:text="${task.cheerCount()}"></span>
-                <span class="cheer-label"
-                    th:text="${task.completed()} ? 'おめでとう！'
-                            : (${task.expired()} ? 'おつかれさま'
-                            : '応援する！')">
-                </span>
-
-            </button>
-
-        </article>
+        <th:block th:replace="~{fragments/task-group
+            :: taskCards(${tasks})}">
+        </th:block>
 
     </details>
+
+    <!-- 見出しなしのグループ -->
+    <div class="active-task-group"
+         th:unless="${collapsible}">
+
+        <th:block th:replace="~{fragments/task-group
+            :: taskCards(${tasks})}">
+        </th:block>
+
+    </div>
+
+</th:block>
+
+
+<!-- 共通タスクカード -->
+<th:block th:fragment="taskCards(tasks)">
+
+    <article class="task-card"
+             th:each="task : ${tasks}"
+             th:attr="data-priority=${task.priority()},
+                        data-expired=${task.expired()},
+                        data-completed=${task.completed()}">
+
+        <!-- 優先度 -->
+        <span class="priority-mark"
+              th:text="${task.priority()}">
+            </span>
+
+        <!-- タスク名 -->
+        <h2 class="task-name"
+            th:text="${task.taskName()}">
+        </h2>
+
+        <!-- 締切日時 -->
+        <div class="deadline-date"
+             th:text="${#temporals.format(
+                    task.deadline(), 'yyyy/MM/dd HH:mm')}">
+        </div>
+
+        <!-- 残り時間・完了状態 -->
+        <div class="deadline-status">
+
+                <span class="remaining-time"
+                      th:unless="${task.completed()}"
+                      th:attr="data-deadline=${task.deadline()}">
+                </span>
+
+            <span class="completed-label"
+                  th:if="${task.completed()}">
+                    完了済み
+                </span>
+
+        </div>
+
+        <!-- 進捗率 -->
+        <div class="progress-info">
+
+            <span class="progress-label">進捗</span>
+
+            <span class="progress-value"
+                  th:text="${task.completed()}
+                        ? '100%'
+                        : |${task.progressPercentage()}%|">
+                </span>
+
+        </div>
+
+        <!-- 応援ボタン -->
+        <button type="button"
+                class="cheer-button"
+                disabled
+                th:attr="data-can-cheer=${task.canCheer()},
+                            data-task-id=${task.id()}">
+
+                <span class="cheer-text">
+
+                    <span class="cheer-label">応援</span>
+
+                    <span class="cheer-count"
+                          th:text="${task.cheerCount()}">
+                    </span>
+
+                </span>
+
+            <img class="cheer-image"
+                 th:src="${task.completed()}
+                        ? @{/images/birds/happy.png}
+                        : (${task.expired()}
+                        ? @{/images/birds/sad.png}
+                        : @{/images/birds/blue.png})"
+                 alt="はるまき">
+        </button>
+
+    </article>
 
 </th:block>

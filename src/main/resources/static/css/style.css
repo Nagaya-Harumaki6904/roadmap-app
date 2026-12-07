@@ -1,27 +1,23 @@
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     background: #f4f7fb;
     color: #334155;
     font-family: sans-serif;
 }
-
 header {
-    padding: 32px 20px;
+    padding: 24px 20px;
     text-align: center;
     background: #ffffff;
     border-bottom: 1px solid #e2e8f0;
 }
-
 header h1 {
     margin: 0;
     color: #527fae;
     letter-spacing: 2px;
 }
-
 header p {
     margin-bottom: 0;
     color: #94a3b8;
@@ -29,215 +25,460 @@ header p {
 }
 
 main {
-    max-width: 960px;
-    margin: 32px auto;
+    max-width: 1200px;
+    margin: 24px auto;
     padding: 0 20px;
 }
 
-/* タスクグループ */
+
+/* ========================================
+タスクグループ
+======================================== */
 
 .task-group {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 .task-group summary {
     padding: 12px 4px;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
 
 .empty-message {
-    padding: 16px;
+    padding: 8px 16px;
     color: #94a3b8;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* タスクカード */
+
+/* ========================================
+タスクカード
+======================================== */
 
 .task-card {
-    display: flex;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --accent: #527fae;
+
+    display: grid;
+
+    grid-template-columns:
+        36px
+        minmax(0, 1fr)
+        150px
+        160px
+        70px
+        130px;
+
     align-items: center;
-    gap: 24px;
-    padding: 24px;
-    margin-bottom: 12px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
-}
+    gap: 16px;
 
-.task-content {
-    flex: 1;
-    min-width: 0;
-}
+    padding: 6px 16px;
+    margin-bottom: 4px;
 
-.task-content h2 {
-    margin: 0 0 16px;
-    font-size: 20px;
-    overflow-wrap: anywhere;
-}
-
-.deadline-row {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-/* 進捗グラフ */
-
-.progress-bar {
-    display: flex;
-    gap: 5px;
-}
-
-.progress-bar span {
-    flex: 1;
-    height: 14px;
-    background: #e2e8f0;
-    border-radius: 4px;
-}
-
-.progress-bar span.filled {
-    background: #82add8;
-}
-
-.task-footer {
-    margin-top: 10px;
-    font-size: 13px;
-    color: #64748b;
-}
-
-/* 応援ボタン */
-
-.cheer-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 4px;
-    padding: 8px;
-    background: #ffffff;
-    border: none;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 12px;
-    color: #527fae;
-    font-size: 20px;
-    font-weight: bold;
+
+    transition: box-shadow 0.2s;
 }
 
-.cheer-button img {
-    width: 85px;
-    height: 85px;
-    object-fit: contain;
+.task-card:hover {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
 }
+
+
+/* ========================================
+優先度別の配色
+======================================== */
+
 /* 優先度：高 */
+
 .task-card[data-priority="H"] {
-    background-color: #fff1f2;
-    border-color: #fecdd3;
+    --card-bg: #fce8e9;
+    --card-border: #f5cbd0;
+    --accent: #f33540;
 }
 
 /* 優先度：中 */
+
 .task-card[data-priority="M"] {
-    background-color: #fffbeb;
-    border-color: #fde68a;
+    --card-bg: #fff7e4;
+    --card-border: #f4dfac;
+    --accent: #efa30b;
 }
 
 /* 優先度：低 */
+
 .task-card[data-priority="L"] {
-    background-color: #f0fdf4;
-    border-color: #bbf7d0;
+    --card-bg: #eaf7ed;
+    --card-border: #c5e5ce;
+    --accent: #30a35b;
 }
 
+
+/* ========================================
+状態別の配色
+======================================== */
+
 /* 期限切れ */
+
 .task-card[data-expired="true"] {
-    background-color: #f1f5f9;
-    border-color: #cbd5e1;
+    --card-bg: #edf0f4;
+    --card-border: #cbd5e1;
+    --accent: #94a3b8;
 }
 
 /* 完了済み */
+
 .task-card[data-completed="true"] {
-    background-color: #eff6ff;
-    border-color: #bfdbfe;
+    --card-bg: #e8f3ff;
+    --card-border: #bfdbfe;
+    --accent: #438dcf;
 }
 
-/* 応援ボタンの背景を透明にする */
-.cheer-button {
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 16px;
-    padding: 8px 12px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    transition: box-shadow 0.3s, transform 0.3s;
-}
-.cheer-button {
-    border-color: inherit;
-}
-.cheer-button:not(:disabled) {
-    cursor: pointer;
-}
 
-.cheer-button:not(:disabled):hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
+/* ========================================
+優先度マーク
+======================================== */
 
-.cheer-button:not(:disabled):active {
-    transform: scale(0.95);
-}
-.cheer-count {
+.priority-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 9px;
+
     font-size: 22px;
     font-weight: bold;
 }
 
-.cheer-label {
-    font-size: 12px;
+
+/* ========================================
+タスク名
+======================================== */
+
+.task-name {
+    margin: 0;
+    min-width: 0;
+
+    color: #263344;
+    font-size: 17px;
     font-weight: bold;
-    white-space: nowrap;
+
+    overflow-wrap: anywhere;
 }
 
-.cheer-button {
-    min-width: 100px;
-}
 
-.cheer-button[data-can-cheer="false"] .cheer-label {
+/* ========================================
+締切日時・残り時間
+======================================== */
+
+.deadline-date,
+.deadline-status {
+    font-size: 13px;
     color: #64748b;
+
+    text-align: left;
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
 }
+
 .remaining-time {
     color: #64748b;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
 
+/* 残り7日以内・期限切れ */
+
 .remaining-time.urgent {
     color: #dc2626;
 }
-/* スマートフォン対応 */
 
-@media (max-width: 600px) {
+/* 完了済み */
+
+.completed-label {
+    color: #438dcf;
+    font-weight: bold;
+}
+
+
+/* ========================================
+進捗率
+======================================== */
+
+.progress-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.progress-label {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.progress-value {
+    color: #475569;
+    font-size: 20px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+応援ボタン
+======================================== */
+
+.cheer-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    color: #475569;
+
+    font-family: inherit;
+}
+
+/* 応援ラベルと応援数 */
+
+.cheer-text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    white-space: nowrap;
+}
+
+.cheer-label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.cheer-count {
+    font-size: 18px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+/* はるまき画像 */
+
+.cheer-image {
+    display: block;
+    flex-shrink: 0;
+
+    width: 60px;
+    height: 60px;
+
+    object-fit: contain;
+
+    transition:
+        transform 0.25s,
+        opacity 0.3s;
+}
+
+
+/* ========================================
+   応援ボタンのアニメーション
+======================================== */
+
+/* 応援可能 */
+
+.cheer-button:not(:disabled) {
+    cursor: pointer;
+}
+
+/* マウスを乗せたとき */
+
+.cheer-button:not(:disabled):hover .cheer-image {
+    transform: translateY(-4px) scale(1.1);
+}
+
+/* クリックしたとき */
+
+.cheer-button:not(:disabled):active .cheer-image {
+    transform: scale(0.9);
+}
+
+/* キーボード操作 */
+
+.cheer-button:focus-visible {
+    outline: 2px solid #527fae;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+/* 応援不可 */
+
+.cheer-button[data-can-cheer="false"] {
+    cursor: default;
+    color: #64748b;
+}
+/* 進行中のタスク一覧 */
+
+.active-tasks {
+    margin-bottom: 24px;
+}
+
+.active-task-group {
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   タブレット・スマートフォン対応
+======================================== */
+
+@media (max-width: 900px) {
+
     main {
         padding: 0 12px;
         margin-top: 20px;
     }
 
     .task-card {
-        padding: 16px;
-        gap: 10px;
+        grid-template-columns:
+            28px
+            minmax(0, 1fr)
+            100px;
+
+        grid-template-areas:
+            "priority name cheer"
+            ". date cheer"
+            ". status cheer"
+            ". progress cheer";
+
+        gap: 6px 10px;
+        padding: 12px;
     }
 
-    .task-content h2 {
+    .priority-mark {
+        grid-area: priority;
+
+        width: 28px;
+        height: 28px;
+
+        font-size: 18px;
+    }
+
+    .task-name {
+        grid-area: name;
+        font-size: 15px;
+    }
+
+    .deadline-date {
+        grid-area: date;
+
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .deadline-status {
+        grid-area: status;
+
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .progress-info {
+        grid-area: progress;
+
+        flex-direction: row;
+        gap: 6px;
+    }
+
+    .progress-value {
+        font-size: 15px;
+    }
+
+    .cheer-button {
+        grid-area: cheer;
+        gap: 4px;
+    }
+
+    .cheer-image {
+        width: 48px;
+        height: 48px;
+    }
+
+    .cheer-label {
+        font-size: 11px;
+    }
+
+    .cheer-count {
+        font-size: 15px;
+    }
+}
+
+
+/* ========================================
+小型スマートフォン対応
+======================================== */
+
+@media (max-width: 400px) {
+
+    .task-card {
+        grid-template-columns:
+            24px
+            minmax(0, 1fr)
+            64px;
+
+        gap: 6px 8px;
+        padding: 10px;
+    }
+
+    .priority-mark {
+        width: 24px;
+        height: 24px;
         font-size: 16px;
     }
 
-    .deadline-row {
-        flex-direction: column;
-        font-size: 12px;
+    .task-name {
+        font-size: 14px;
     }
 
-    .cheer-button img {
-        width: 60px;
-        height: 60px;
+    .cheer-button {
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+
+    .cheer-image {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* ========================================
+アニメーション軽減設定
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .task-card,
+    .cheer-image {
+        transition: none;
+    }
+
+    .cheer-button:not(:disabled):hover .cheer-image,
+    .cheer-button:not(:disabled):active .cheer-image {
+        transform: none;
     }
 }
