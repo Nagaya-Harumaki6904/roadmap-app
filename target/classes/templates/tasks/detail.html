@@ -7,69 +7,167 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title th:text="${task.taskName()}"></title>
+    <title th:text="|${task.taskName()} - My Roadmap|">
+    </title>
 
     <link rel="stylesheet"
           th:href="@{/css/style.css}">
+
+    <script th:src="@{/js/app.js}" defer></script>
 </head>
 
 <body>
 
 <header>
     <h1>My Roadmap</h1>
-    <p>タスク詳細</p>
+    <p>小さな一歩を、積み重ねよう。</p>
 </header>
 
-<main>
+<main class="detail-main">
 
-    <a th:href="@{/tasks}">← 一覧へ戻る</a>
+    <a class="back-link" th:href="@{/tasks}">
+        ← 一覧へ戻る
+    </a>
 
-    <h2 th:text="${task.taskName()}"></h2>
+    <!-- 親タスクの基本情報 -->
+    <section class="task-detail"
+             th:attr="data-priority=${task.priority()},
+                      data-expired=${task.expired()},
+                      data-completed=${task.completed()}">
 
-    <p>
-        優先度：
-        <span th:text="${task.priority()}"></span>
-    </p>
+        <div class="detail-heading">
 
-    <p>
-        締切：
-        <span th:text="${#temporals.format(
-            task.deadline(), 'yyyy/MM/dd HH:mm')}">
-        </span>
-    </p>
+            <span class="priority-mark"
+                  th:text="${task.priority()}">
+            </span>
 
-    <p>
-        進捗：
-        <span th:text="|${task.progressPercentage()}%|">
-        </span>
-    </p>
+            <h2 class="task-name"
+                th:text="${task.taskName()}">
+            </h2>
 
-    <p>
-        応援：
-        <span th:text="${task.cheerCount()}"></span>
-    </p>
+        </div>
 
-    <p th:text="${task.description()}"></p>
+        <!-- 締切・応援ボタン -->
+        <div class="detail-overview">
 
-    <hr>
+            <div class="detail-deadline">
 
-    <h3>小タスク一覧</h3>
+                <span class="detail-label">締切</span>
 
-    <p th:if="${task.subTasks().isEmpty()}">
-        小タスクはありません
-    </p>
+                <div class="deadline-date"
+                     th:text="${#temporals.format(
+                         task.deadline(),
+                         'yyyy/MM/dd HH:mm')}">
+                </div>
 
-    <div th:each="subTask : ${task.subTasks()}">
+                <div class="deadline-status">
 
-        <label>
-            <input type="checkbox"
-                   th:checked="${subTask.completed()}"
-                   disabled>
+                    <span class="remaining-time"
+                          th:unless="${task.completed()}"
+                          th:attr="data-deadline=${task.deadline()}">
+                    </span>
 
-            <span th:text="${subTask.taskName()}"></span>
-        </label>
+                    <span class="completed-label"
+                          th:if="${task.completed()}">
+                        完了済み
+                    </span>
 
-    </div>
+                </div>
+
+            </div>
+
+            <th:block th:replace="~{fragments/cheer-button :: cheerButton(${task})}">
+            </th:block>
+
+        </div>
+
+        <!-- 進捗状況 -->
+        <div class="detail-progress">
+
+            <div class="detail-progress-heading">
+
+                <span>進捗状況</span>
+
+                <strong class="detail-progress-value"
+                        th:text="|${task.progressPercentage()}%|">
+                </strong>
+
+            </div>
+
+            <div class="progress-bar"
+                 role="progressbar"
+                 aria-label="タスクの進捗"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 th:attr="aria-valuenow=${task.progressPercentage()}">
+
+                <span th:each="level : ${#numbers.sequence(1, 5)}"
+                      class="progress-segment"
+                      th:classappend="${level <= task.progressLevel()}
+                          ? 'filled' : ''">
+                </span>
+
+            </div>
+
+            <div class="progress-summary"
+                 th:if="${task.totalSubTaskCount() > 0}"
+                 th:text="|${task.completedSubTaskCount()} / ${task.totalSubTaskCount()} タスク完了|">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- タスクの説明 -->
+    <section class="detail-panel">
+
+        <h3>タスクの説明</h3>
+
+        <p class="task-description"
+           th:if="${!#strings.isEmpty(task.description())}"
+           th:text="${task.description()}">
+        </p>
+
+        <p class="empty-message"
+           th:if="${#strings.isEmpty(task.description())}">
+            説明はありません
+        </p>
+
+    </section>
+
+    <!-- 小タスク一覧 -->
+    <section class="detail-panel">
+
+        <h3>小タスク一覧</h3>
+
+        <p class="empty-message"
+           th:if="${task.subTasks().isEmpty()}">
+            小タスクはありません
+        </p>
+
+        <div class="subtask-list">
+
+            <div class="subtask-row"
+                 th:each="subTask : ${task.subTasks()}"
+                 th:classappend="${subTask.completed()}
+                     ? 'is-completed' : ''">
+
+                <label class="subtask-label">
+
+                    <input type="checkbox"
+                           th:checked="${subTask.completed()}"
+                           disabled>
+
+                    <span th:text="${subTask.taskName()}">
+                    </span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </main>
 

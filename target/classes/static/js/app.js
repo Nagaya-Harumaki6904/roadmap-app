@@ -44,7 +44,7 @@ function updateRemainingTimes() {
 
             element.textContent = "期限切れ";
 
-            const card = element.closest(".task-card");
+            const card = element.closest(".task-card, .task-detail");
 
             if (card) {
 

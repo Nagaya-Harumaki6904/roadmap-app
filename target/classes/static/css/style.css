@@ -128,29 +128,39 @@ main {
 /* ========================================
 優先度別の配色
 ======================================== */
-
-/* 優先度：高 */
-
-.task-card[data-priority="H"] {
+.task-card[data-priority="H"],
+.task-detail[data-priority="H"] {
     --card-bg: #fce8e9;
     --card-border: #f5cbd0;
     --accent: #f33540;
 }
 
-/* 優先度：中 */
-
-.task-card[data-priority="M"] {
+.task-card[data-priority="M"],
+.task-detail[data-priority="M"] {
     --card-bg: #fff7e4;
     --card-border: #f4dfac;
     --accent: #efa30b;
 }
 
-/* 優先度：低 */
-
-.task-card[data-priority="L"] {
+.task-card[data-priority="L"],
+.task-detail[data-priority="L"] {
     --card-bg: #eaf7ed;
     --card-border: #c5e5ce;
     --accent: #30a35b;
+}
+
+.task-card[data-expired="true"],
+.task-detail[data-expired="true"] {
+    --card-bg: #edf0f4;
+    --card-border: #cbd5e1;
+    --accent: #94a3b8;
+}
+
+.task-card[data-completed="true"],
+.task-detail[data-completed="true"] {
+    --card-bg: #e8f3ff;
+    --card-border: #bfdbfe;
+    --accent: #438dcf;
 }
 
 
@@ -453,6 +463,231 @@ main {
 
     .cheer-effect {
         animation: none;
+    }
+}
+
+/* =========================
+   タスク詳細画面
+   ========================= */
+
+.detail-main {
+    max-width: 800px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #527fae;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.task-detail {
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --accent: #527fae;
+
+    padding: 24px;
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+}
+
+/* タスク名・優先度 */
+
+.detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.detail-heading .priority-mark {
+    flex-shrink: 0;
+}
+
+.detail-heading .task-name {
+    font-size: 22px;
+}
+
+/* 締切・応援 */
+
+.detail-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.detail-deadline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-label {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.detail-deadline .deadline-date {
+    font-size: 16px;
+}
+
+.detail-deadline .remaining-time {
+    font-size: 16px;
+}
+
+.task-detail .cheer-button {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 4px;
+}
+
+.task-detail .cheer-image {
+    width: 90px;
+    height: 90px;
+}
+
+.task-detail .cheer-count {
+    font-size: 22px;
+}
+
+/* 進捗グラフ */
+
+.detail-progress {
+    padding-top: 16px;
+    border-top: 1px solid var(--card-border);
+}
+
+.detail-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.detail-progress-value {
+    color: var(--accent);
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-bar {
+    display: flex;
+    gap: 5px;
+}
+
+.progress-segment {
+    flex: 1;
+    height: 14px;
+    background: rgba(100, 116, 139, 0.18);
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.progress-segment.filled {
+    background: var(--accent);
+}
+
+.progress-summary {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* 説明・小タスクのパネル */
+
+.detail-panel {
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.detail-panel h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+.task-description {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 小タスク一覧 */
+
+.subtask-row {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.subtask-row:last-child {
+    border-bottom: none;
+}
+
+.subtask-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.subtask-label input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #527fae;
+}
+
+.subtask-row.is-completed .subtask-label span {
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .task-detail {
+        padding: 16px;
+    }
+
+    .detail-heading .task-name {
+        font-size: 18px;
+    }
+
+    .detail-panel {
+        padding: 16px;
+    }
+
+    .task-detail .cheer-image {
+        width: 76px;
+        height: 76px;
+    }
+
+    .detail-deadline .deadline-date {
+        font-size: 14px;
+    }
+
+    .detail-deadline .remaining-time {
+        font-size: 14px;
     }
 }
 /* ========================================
