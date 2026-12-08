@@ -843,3 +843,161 @@ main {
         transform: none;
     }
 }
+/* ========================================
+   管理者ログイン画面
+======================================== */
+
+.login-main {
+    max-width: 440px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.login-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(51, 65, 85, 0.06);
+    text-align: center;
+}
+
+/* ウェルカムイラスト */
+
+.login-image {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 16px;
+}
+
+.login-card h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #334155;
+}
+
+.login-welcome {
+    margin: 8px 0 24px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ログインフォーム */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.login-field label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.login-field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-field input::placeholder {
+    color: #94a3b8;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: #527fae;
+    box-shadow: 0 0 0 3px rgba(82, 127, 174, 0.15);
+}
+
+/* ログインボタン */
+
+.login-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 8px;
+    background: #527fae;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-button:hover {
+    background: #416d9c;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.login-button:focus-visible {
+    outline: 3px solid #94b8df;
+    outline-offset: 3px;
+}
+
+/* エラーメッセージ */
+
+.login-error {
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #f5cbd0;
+    border-radius: 8px;
+    background: #fce8e9;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+/* 一覧へ戻るリンク */
+
+.login-back-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: #527fae;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.login-back-link:hover {
+    text-decoration: underline;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 480px) {
+    .login-main {
+        margin: 20px auto;
+    }
+
+    .login-card {
+        padding: 24px 20px;
+    }
+
+    .login-image {
+        width: 180px;
+    }
+
+    .login-card h2 {
+        font-size: 20px;
+    }
+}

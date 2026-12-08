@@ -48,6 +48,8 @@ public class SecurityConfig {
                 )
                 // ログイン
                 .formLogin(form -> form
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
                         .defaultSuccessUrl("/tasks", true)
                         .permitAll()
                 )
