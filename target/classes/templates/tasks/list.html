@@ -16,12 +16,23 @@
 </head>
 <body>
 
-<header>
-    <h1>My Roadmap</h1>
-    <p>小さな一歩を、積み重ねよう。</p>
-</header>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
 
 <main>
+    <!-- 管理者専用メニュー -->
+    <div class="admin-toolbar" th:if="${isAdmin}">
+
+    <span class="admin-mode-label">
+        管理者モード
+    </span>
+
+        <button type="button"
+                class="new-task-button"
+                disabled>
+            ＋ 新規投稿
+        </button>
+
+    </div>
 
     <!-- 進行中のタスク -->
     <section class="active-tasks">
@@ -58,5 +69,6 @@
     </section>
 
 </main>
+
 </body>
 </html>

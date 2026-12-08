@@ -1001,3 +1001,160 @@ main {
         font-size: 20px;
     }
 }
+/* ========================================
+   共通ヘッダー
+======================================== */
+
+.site-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.header-title {
+    grid-column: 2;
+    text-align: center;
+}
+
+.header-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header-actions {
+    grid-column: 3;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* 管理者ログイン */
+
+.admin-login-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #527fae;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.admin-login-link img {
+    display: block;
+    width: 90px;
+    height: auto;
+    transition: transform 0.2s;
+}
+
+.admin-login-link:hover img {
+    transform: scale(1.08);
+}
+
+.admin-login-link:hover span {
+    text-decoration: underline;
+}
+
+/* ログアウト */
+
+.logout-button {
+    padding: 9px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.logout-button:hover {
+    background: #f1f5f9;
+}
+
+/* ========================================
+   管理者専用メニュー
+======================================== */
+
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-mode-label {
+    padding: 6px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background: #e8f3ff;
+    color: #527fae;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.new-task-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #527fae;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.new-task-button:hover {
+    background: #416d9c;
+}
+
+.new-task-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    .header-title {
+        grid-column: 1;
+        text-align: left;
+    }
+
+    .header-title h1 {
+        font-size: 22px;
+    }
+
+    .header-title p {
+        font-size: 11px;
+    }
+
+    .header-actions {
+        grid-column: 2;
+    }
+
+    .admin-login-link img {
+        width: 65px;
+    }
+
+    .admin-login-link {
+        font-size: 10px;
+    }
+
+    .logout-button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
