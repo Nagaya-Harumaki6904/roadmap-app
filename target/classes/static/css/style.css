@@ -1107,6 +1107,9 @@ main {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
 }
 
 .new-task-button:hover {
@@ -1156,5 +1159,274 @@ main {
     .logout-button {
         padding: 8px 10px;
         font-size: 12px;
+    }
+}
+/* ========================================
+   タスク登録・編集フォーム
+======================================== */
+
+.task-form-main {
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 0 20px;
+}
+
+.task-form-card {
+    margin-top: 16px;
+    padding: 28px 32px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(51, 65, 85, 0.04);
+}
+
+.task-form-card h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #334155;
+}
+
+.form-intro {
+    margin: 8px 0 24px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* 入力項目 */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-field label,
+.priority-field legend {
+    font-size: 14px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.required-mark,
+.optional-mark {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.required-mark {
+    color: #dc2626;
+}
+
+.optional-mark {
+    color: #94a3b8;
+}
+
+.form-field input,
+.form-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.7;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: #527fae;
+    box-shadow: 0 0 0 3px rgba(82, 127, 174, 0.15);
+}
+
+/* 優先度選択 */
+
+.priority-field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.priority-field legend {
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.priority-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.priority-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.priority-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.priority-option span {
+    display: block;
+    padding: 14px 8px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    opacity: 0.55;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.priority-high span {
+    background: #fce8e9;
+    color: #f33540;
+}
+
+.priority-medium span {
+    background: #fff7e4;
+    color: #b77900;
+}
+
+.priority-low span {
+    background: #eaf7ed;
+    color: #30a35b;
+}
+
+.priority-option:hover span {
+    opacity: 0.85;
+}
+
+.priority-option input:checked + span {
+    opacity: 1;
+    border-color: currentColor;
+}
+
+.priority-option input:focus-visible + span {
+    outline: 2px solid #527fae;
+    outline-offset: 3px;
+}
+
+/* 締切日時 */
+
+.deadline-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-help {
+    margin: -14px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* 入力エラー */
+
+.field-error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* 操作ボタン */
+
+.form-actions {
+    display: flex;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.form-cancel-button,
+.form-submit-button {
+    box-sizing: border-box;
+    flex: 1;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.form-cancel-button {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #64748b;
+}
+
+.form-cancel-button:hover {
+    background: #f1f5f9;
+}
+
+.form-submit-button {
+    border: 1px solid #527fae;
+    background: #527fae;
+    color: #ffffff;
+}
+
+.form-submit-button:hover {
+    background: #416d9c;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .task-form-main {
+        padding: 0 16px;
+    }
+
+    .task-form-card {
+        padding: 20px 16px;
+    }
+
+    .task-form-card h2 {
+        font-size: 20px;
+    }
+
+    .priority-options {
+        gap: 8px;
+    }
+
+    .deadline-fields {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-actions {
+        gap: 10px;
     }
 }
