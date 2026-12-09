@@ -5,16 +5,16 @@ import com.liptodon6904.roadmap_app.entity.Task;
 import com.liptodon6904.roadmap_app.entity.User;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.service.TaskService;
+import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 
 import jakarta.validation.Valid;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.security.Principal;
 
@@ -50,20 +50,18 @@ public class AdminTaskController {
             BindingResult bindingResult,
             Principal principal,
             Model model) {
-
         if (bindingResult.hasErrors()) {
 
             model.addAttribute("editMode", false);
 
             return "tasks/form";
         }
-
         User user = userRepository
                 .findByUsername(principal.getName())
                 .orElseThrow(() ->
                         new IllegalStateException(
-                                "ログインユーザーが見つかりません"));
-
+                                "ログインユーザーが見つかりません")
+                );
         Task task = taskService.createTask(
                 user.getId(),
                 taskForm.getTaskName().strip(),
@@ -71,7 +69,59 @@ public class AdminTaskController {
                 taskForm.toDeadline(),
                 taskForm.getDescription()
         );
-
         return "redirect:/tasks/" + task.getId();
+    }
+    // タスク編集画面
+    @GetMapping("/{id}/edit")
+    public String editTask(
+            @PathVariable("id") Long id,
+            Model model) {
+
+        TaskDetailDto task;
+        try {
+            task = taskService.getTaskDetailDto(id);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクが見つかりません",
+                    e
+            );
+        }
+
+        model.addAttribute("taskForm", TaskForm.from(task));
+        model.addAttribute("editMode", true);
+        model.addAttribute("taskId", id);
+
+        return "task/form";
+    }
+    // タスク更新処理
+    @PostMapping("/{id}/edit")
+    public String updateTask(
+            @PathVariable("id") Long id,
+            @Valid @ModelAttribute("taskForm") TaskForm taskForm,
+            BindingResult bindingResult,
+            Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("editMode", true);
+            model.addAttribute("taskId", id);
+
+            return "task/form";
+        }
+        try {
+            taskService.updateTask(
+                    id,
+                    taskForm.getTaskName().strip(),
+                    taskForm.getPriority(),
+                    taskForm.toDeadline(),
+                    taskForm.getDescription()
+            );
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクが見つかりません",
+                    e
+            );
+        }
+        return "redirect:/tasks/" + id;
     }
 }

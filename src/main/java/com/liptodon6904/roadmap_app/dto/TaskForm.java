@@ -1,11 +1,12 @@
 package com.liptodon6904.roadmap_app.dto;
 
 import com.liptodon6904.roadmap_app.entity.Priority;
+import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.security.core.parameters.P;
+
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -14,7 +15,7 @@ import java.time.LocalTime;
 public class TaskForm {
 
     @NotBlank(message = "タスク名を入力してください")
-    @Size(max = 200, message = "タスク名は200文字以内で入力してください")
+    @Size(max = 50, message = "タスク名は50文字以内で入力してください")
     private String taskName;
 
     @NotNull(message = "優先度を選択してください")
@@ -27,7 +28,7 @@ public class TaskForm {
     @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
     private LocalTime deadlineTime;
 
-    @Size(max = 5000, message = "説明は5000文字以内で入力してください")
+    @Size(max = 500, message = "説明は500文字以内で入力してください")
     private String description;
 
     public TaskForm() {
@@ -79,6 +80,18 @@ public class TaskForm {
                 : LocalTime.of(23, 59);
 
         return LocalDateTime.of(deadlineDate, time);
+    }
+    public static TaskForm from(TaskDetailDto task) {
+
+        TaskForm form = new TaskForm();
+
+        form.setTaskName(task.taskName());
+        form.setPriority(task.priority());
+        form.setDeadlineDate(task.deadline().toLocalDate());
+        form.setDeadlineTime(task.deadline().toLocalTime());
+        form.setDescription(task.description());
+
+        return form;
     }
 
 }
