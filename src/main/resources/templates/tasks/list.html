@@ -2,72 +2,55 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Roadmap</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <!-- CSRF対策 -->
-    <meta name="_csrf"
-          th:content="${_csrf.token}">
-
-    <meta name="_csrf_header"
-          th:content="${_csrf.headerName}">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
     <script th:src="@{/js/app.js}" defer></script>
 </head>
 <body>
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
+    <main>
+        <!-- 管理者専用メニュー -->
+        <div class="admin-toolbar" th:if="${isAdmin}">
+            <span class="admin-mode-label">管理者モード</span>
+            <a class="new-task-button"
+            th:href="@{/admin/tasks/new}">
+                ＋ 新規投稿
+            </a>
+        </div>
 
-<header th:replace="~{fragments/header :: siteHeader}"></header>
+        <!-- 進行中のタスク -->
+        <section class="active-tasks">
+            <th:block th:replace="~{fragments/task-group
+                :: taskGroup('', ${highTasks}, false)}">
+            </th:block>
+            <th:block th:replace="~{fragments/task-group
+                :: taskGroup('', ${mediumTasks}, false)}">
+            </th:block>
+            <th:block th:replace="~{fragments/task-group
+                :: taskGroup('', ${lowTasks}, false)}">
+            </th:block>
 
-<main>
-    <!-- 管理者専用メニュー -->
-    <div class="admin-toolbar" th:if="${isAdmin}">
+            <p class="empty-message"
+                th:if="${highTasks.isEmpty()
+                    and mediumTasks.isEmpty()
+                    and lowTasks.isEmpty()}">
+                    進行中のタスクはありません
+            </p>
+        </section>
 
-    <span class="admin-mode-label">
-        管理者モード
-    </span>
+        <!-- 期限切れ -->
+        <section th:replace="~{fragments/task-group
+            :: taskGroup('期限切れ', ${expiredTasks}, true)}">
+        </section>
 
-        <a class="new-task-button"
-           th:href="@{/admin/tasks/new}">
-            ＋ 新規投稿
-        </a>
-
-    </div>
-
-    <!-- 進行中のタスク -->
-    <section class="active-tasks">
-
-        <th:block th:replace="~{fragments/task-group
-            :: taskGroup('', ${highTasks}, false)}">
-        </th:block>
-
-        <th:block th:replace="~{fragments/task-group
-            :: taskGroup('', ${mediumTasks}, false)}">
-        </th:block>
-
-        <th:block th:replace="~{fragments/task-group
-            :: taskGroup('', ${lowTasks}, false)}">
-        </th:block>
-
-        <p class="empty-message"
-           th:if="${highTasks.isEmpty()
-               and mediumTasks.isEmpty()
-               and lowTasks.isEmpty()}">
-            進行中のタスクはありません
-        </p>
-
-    </section>
-
-    <!-- 期限切れ -->
-    <section th:replace="~{fragments/task-group
-        :: taskGroup('期限切れ', ${expiredTasks}, true)}">
-    </section>
-
-    <!-- 完了済み -->
-    <section th:replace="~{fragments/task-group
-        :: taskGroup('完了済み', ${completedTasks}, true)}">
-    </section>
-
-</main>
-
+        <!-- 完了済み -->
+        <section th:replace="~{fragments/task-group
+            :: taskGroup('完了済み', ${completedTasks}, true)}">
+        </section>
+    </main>
 </body>
 </html>

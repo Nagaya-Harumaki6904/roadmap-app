@@ -3,187 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title th:text="${editMode} ? 'タスク編集 - My Roadmap' : '新規投稿 - My Roadmap'">
-    </title>
-
+    <title th:text="${editMode} ? 'タスク編集 - My Roadmap' : '新規投稿 - My Roadmap'"></title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-
 <body>
-
-<header th:replace="~{fragments/header :: siteHeader}">
-</header>
-
-<main class="task-form-main">
-
-    <a class="back-link" th:href="@{/tasks}">
-        ← ロードマップへ戻る
-    </a>
-
-    <section class="task-form-card">
-
-        <h2 th:text="${editMode} ? 'タスク編集' : '新規タスク登録'">
-        </h2>
-
-        <p class="form-intro">
-            小さな一歩から始めましょう。
-        </p>
-
-        <form class="task-form"
-              th:action="@{/admin/tasks}"
-              th:object="${taskForm}"
-              method="post">
-
-            <!-- タスク名 -->
-            <div class="form-field">
-
-                <label for="taskName">
-                    タスク名
-                    <span class="required-mark">必須</span>
-                </label>
-
-                <input type="text"
-                       th:field="*{taskName}"
-                       placeholder="タスク名を入力してください"
-                       maxlength="200"
-                       required>
-
-                <p class="field-error"
-                   th:if="${#fields.hasErrors('taskName')}"
-                   th:errors="*{taskName}">
-                </p>
-
-            </div>
-
-            <!-- 優先度 -->
-            <fieldset class="priority-field">
-
-                <legend>
-                    優先度
-                    <span class="required-mark">必須</span>
-                </legend>
-
-                <div class="priority-options">
-
-                    <label class="priority-option priority-high">
-                        <input type="radio"
-                               th:field="*{priority}"
-                               value="H"
-                               required>
-                        <span>H（高）</span>
-                    </label>
-
-                    <label class="priority-option priority-medium">
-                        <input type="radio"
-                               th:field="*{priority}"
-                               value="M"
-                               required>
-                        <span>M（中）</span>
-                    </label>
-
-                    <label class="priority-option priority-low">
-                        <input type="radio"
-                               th:field="*{priority}"
-                               value="L"
-                               required>
-                        <span>L（低）</span>
-                    </label>
-
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
+    <main class="task-form-main">
+        <a class="back-link"
+            th:href="${editMode}
+                ? @{/tasks/{id}(id=${taskId})}
+                : @{/tasks}"
+            th:text="${editMode}
+                ? '← 詳細画面へ戻る'
+                : '← ロードマップへ戻る'">
+        </a>
+        <section class="task-form-card">
+            <h2 th:text="${editMode} ? 'タスク編集' : '新規タスク登録'"></h2>
+            <p class="form-intro"
+                th:text="${editMode}
+                    ? '登録済みのタスク内容を変更できます。'
+                    : '小さな一歩から始めましょう。'">
+            </p>
+            <form class="task-form"
+                th:action="${editMode}
+                ? @{/admin/tasks/{id}/edit(id=${taskId})}
+                : @{/admin/tasks}"
+                th:object="${taskForm}"
+                method="post">
+                <!-- タスク名 -->
+                <div class="form-field">
+                    <label for="taskName">タスク名<span class="required-mark">必須</span></label>
+                    <input type="text"
+                        th:field="*{taskName}"
+                        placeholder="タスク名を入力してください"
+                        maxlength="200"
+                        required />
+                    <p class="field-error" th:if="${#fields.hasErrors('taskName')}" th:errors="*{taskName}"></p>
                 </div>
 
-                <p class="field-error"
-                   th:if="${#fields.hasErrors('priority')}"
-                   th:errors="*{priority}">
-                </p>
-
-            </fieldset>
-
-            <!-- 締切日時 -->
-            <div class="deadline-fields">
-
-                <div class="form-field">
-
-                    <label for="deadlineDate">
-                        締切日
+                <!-- 優先度 -->
+                <fieldset class="priority-field">
+                    <legend>優先度
                         <span class="required-mark">必須</span>
-                    </label>
-
-                    <input type="date"
-                           th:field="*{deadlineDate}"
-                           required>
-
+                    </legend>
+                    <div class="priority-options">
+                        <label class="priority-option priority-high">
+                            <input type="radio"
+                                th:field="*{priority}"
+                                value="H"
+                                required />
+                                <span>H（高）</span>
+                        </label>
+                        <label class="priority-option priority-medium">
+                            <input type="radio"
+                                th:field="*{priority}"
+                                value="M"
+                                required />
+                                <span>M（中）</span>
+                        </label>
+                        <label class="priority-option priority-low">
+                            <input type="radio"
+                                th:field="*{priority}"
+                                value="L"
+                                required>
+                            <span>L（低）</span>
+                        </label>
+                    </div>
                     <p class="field-error"
-                       th:if="${#fields.hasErrors('deadlineDate')}"
-                       th:errors="*{deadlineDate}">
+                        th:if="${#fields.hasErrors('priority')}"
+                        th:errors="*{priority}">
                     </p>
-
+                </fieldset>
+                <!-- 締切日時 -->
+                <div class="deadline-fields">
+                    <div class="form-field">
+                        <label for="deadlineDate">締切日
+                            <span class="required-mark">必須</span>
+                        </label>
+                        <input type="date"
+                            th:field="*{deadlineDate}"
+                            required />
+                        <p class="field-error"
+                            th:if="${#fields.hasErrors('deadlineDate')}"
+                            th:errors="*{deadlineDate}">
+                        </p>
+                    </div>
+                    <div class="form-field">
+                        <label for="deadlineTime">締切時刻
+                            <span class="optional-mark">任意</span>
+                        </label>
+                        <input type="time" th:field="*{deadlineTime}" />
+                        <p class="field-error"
+                            th:if="${#fields.hasErrors('deadlineTime')}"
+                            th:errors="*{deadlineTime}">
+                        </p>
+                    </div>
                 </div>
-
+                <p class="form-help">
+                    ※ 時刻を指定しない場合は23:59になります。
+                </p>
+                <!-- タスクの説明 -->
                 <div class="form-field">
-
-                    <label for="deadlineTime">
-                        締切時刻
+                    <label for="description">タスクの説明
                         <span class="optional-mark">任意</span>
                     </label>
-
-                    <input type="time"
-                           th:field="*{deadlineTime}">
-
+                    <textarea th:field="*{description}"
+                        rows="6"
+                        maxlength="5000"
+                        placeholder="目標や作業内容などを入力してください">
+                    </textarea>
                     <p class="field-error"
-                       th:if="${#fields.hasErrors('deadlineTime')}"
-                       th:errors="*{deadlineTime}">
+                        th:if="${#fields.hasErrors('description')}"
+                        th:errors="*{description}">
                     </p>
-
                 </div>
 
-            </div>
-
-            <p class="form-help">
-                ※ 時刻を指定しない場合は23:59になります。
-            </p>
-
-            <!-- タスクの説明 -->
-            <div class="form-field">
-
-                <label for="description">
-                    タスクの説明
-                    <span class="optional-mark">任意</span>
-                </label>
-
-                <textarea th:field="*{description}"
-                          rows="6"
-                          maxlength="5000"
-                          placeholder="目標や作業内容などを入力してください">
-                </textarea>
-
-                <p class="field-error"
-                   th:if="${#fields.hasErrors('description')}"
-                   th:errors="*{description}">
-                </p>
-
-            </div>
-
-            <!-- 操作ボタン -->
-            <div class="form-actions">
-
-                <a class="form-cancel-button"
-                   th:href="@{/tasks}">
-                    キャンセル
-                </a>
-
-                <button type="submit"
+                <!-- 操作ボタン -->
+                <div class="form-actions">
+                    <a class="form-cancel-button"
+                        th:href="${editMode}
+                            ? @{/tasks/{id}(id=${taskId})}
+                            : @{/tasks}">
+                            キャンセル
+                    </a>
+                    <button type="submit"
                         class="form-submit-button"
                         th:text="${editMode} ? '更新する' : '登録する'">
-                </button>
-
-            </div>
-
-        </form>
-
-    </section>
-
-</main>
-
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
 </body>
 </html>

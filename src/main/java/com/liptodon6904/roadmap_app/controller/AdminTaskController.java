@@ -92,7 +92,7 @@ public class AdminTaskController {
         model.addAttribute("editMode", true);
         model.addAttribute("taskId", id);
 
-        return "task/form";
+        return "tasks/form";
     }
     // タスク更新処理
     @PostMapping("/{id}/edit")
@@ -105,7 +105,7 @@ public class AdminTaskController {
             model.addAttribute("editMode", true);
             model.addAttribute("taskId", id);
 
-            return "task/form";
+            return "tasks/form";
         }
         try {
             taskService.updateTask(

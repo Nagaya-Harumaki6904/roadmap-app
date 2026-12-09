@@ -1,42 +1,29 @@
 <header xmlns:th="http://www.thymeleaf.org"
-        th:fragment="siteHeader"
-        class="site-header">
+    th:fragment="siteHeader"
+    class="site-header">
 
     <!-- サイトタイトル -->
     <div class="header-title">
-        <a th:href="@{/tasks}">
-            <h1>My Roadmap</h1>
-        </a>
+        <a th:href="@{/tasks}"><h1>My Roadmap</h1></a>
         <p>小さな一歩を、積み重ねよう。</p>
     </div>
 
     <!-- 管理者メニュー -->
     <div class="header-actions">
-
         <!-- 未ログイン時 -->
         <a class="admin-login-link"
-           th:unless="${isLoggedIn}"
-           th:href="@{/login}">
-
+            th:unless="${isLoggedIn}"
+            th:href="@{/login}">
             <img th:src="@{/images/admin/welcome.png}"
-                 alt="がんもとはるまき">
-
+                alt="がんもとはるまき" />
             <span>管理者ログイン</span>
-
         </a>
 
         <!-- ログイン済み -->
         <form th:if="${isLoggedIn}"
-              th:action="@{/logout}"
-              method="post">
-
-            <button type="submit"
-                    class="logout-button">
-                ログアウト
-            </button>
-
+            th:action="@{/logout}"
+            method="post">
+            <button type="submit" class="logout-button">ログアウト</button>
         </form>
-
     </div>
-
 </header>

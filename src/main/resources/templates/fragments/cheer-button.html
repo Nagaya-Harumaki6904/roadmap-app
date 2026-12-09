@@ -1,22 +1,21 @@
 <button xmlns:th="http://www.thymeleaf.org"
-        th:fragment="cheerButton(task)"
-        type="button"
-        class="cheer-button"
-        th:disabled="${!task.canCheer()}"
-        th:attr="data-can-cheer=${task.canCheer()},
-                 data-task-id=${task.id()},
-                 data-cheer-url=@{/tasks/{id}/cheer(id=${task.id()})}">
+    th:fragment="cheerButton(task)"
+    type="button"
+    class="cheer-button"
+    th:disabled="${!task.canCheer()}"
+    th:attr="data-can-cheer=${task.canCheer()},
+        data-task-id=${task.id()},
+        data-cheer-url=@{/tasks/{id}/cheer(id=${task.id()})}">
 
     <span class="cheer-text">
         <span class="cheer-label">応援</span>
         <span class="cheer-count"
-              th:text="${task.cheerCount()}"></span>
+            th:text="${task.cheerCount()}"></span>
     </span>
 
     <img class="cheer-image"
-         th:src="${task.completed()} ? @{/images/birds/happy.png}
-             : (${task.expired()} ? @{/images/birds/sad.png}
-             : @{/images/birds/blue.png})"
-         alt="はるまき">
-
+        th:src="${task.completed()} ? @{/images/birds/happy.png}
+            : (${task.expired()} ? @{/images/birds/sad.png}
+            : @{/images/birds/blue.png})"
+        alt="はるまき" />
 </button>

@@ -387,7 +387,7 @@ main {
     padding: 0;
 }
 /* ========================================
-   応援エフェクト
+応援エフェクト
 ======================================== */
 
 .cheer-button {
@@ -1428,5 +1428,43 @@ main {
 
     .form-actions {
         gap: 10px;
+    }
+}
+/* ========================================
+   親タスク編集ボタン
+======================================== */
+
+.detail-heading .task-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 7px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #527fae;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.task-edit-button:hover {
+    background: #f1f5f9;
+}
+
+@media (max-width: 600px) {
+
+    .task-edit-button {
+        padding: 6px 10px;
+        font-size: 12px;
     }
 }
