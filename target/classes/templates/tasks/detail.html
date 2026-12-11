@@ -9,6 +9,7 @@
     <meta name="_csrf" th:content="${_csrf.token}">
     <meta name="_csrf_header" th:content="${_csrf.headerName}">
     <script th:src="@{/js/app.js}" defer></script>
+    <script th:src="@{/js/subtask.js}" defer></script>
 </head>
 <body>
     <header th:replace="~{fragments/header :: siteHeader}"></header>
@@ -79,8 +80,8 @@
                     </span>
                 </div>
                 <div class="progress-summary"
-                    th:if="${task.totalSubTaskCount() > 0}"
-                    th:text="|${task.completedSubTaskCount()} / ${task.totalSubTaskCount()} タスク完了|">
+                     th:hidden="${task.totalSubTaskCount() == 0}"
+                     th:text="|${task.completedSubTaskCount()} / ${task.totalSubTaskCount()} タスク完了|">
                 </div>
             </div>
         </section>
@@ -99,25 +100,66 @@
         </section>
 
         <!-- 小タスク一覧 -->
-        <section class="detail-panel">
+        <section class="detail-panel"
+                 id="subtask-panel"
+                 th:attr="data-is-admin=${isAdmin}">
+
             <h3>小タスク一覧</h3>
-            <p class="empty-message"
-            th:if="${task.subTasks().isEmpty()}">
+
+            <p id="subtask-empty"
+               class="empty-message"
+               th:hidden="${!task.subTasks().isEmpty()}">
                 小タスクはありません
             </p>
-            <div class="subtask-list">
+
+            <div class="subtask-list" id="subtask-list">
+
                 <div class="subtask-row"
-                    th:each="subTask : ${task.subTasks()}"
-                    th:classappend="${subTask.completed()}
-                        ? 'is-completed' : ''">
+                     th:each="subTask : ${task.subTasks()}"
+                     th:classappend="${subTask.completed()} ? 'is-completed' : ''"
+                     th:attr="data-subtask-id=${subTask.id()}">
+
                     <label class="subtask-label">
+
                         <input type="checkbox"
-                            th:checked="${subTask.completed()}"
-                            disabled />
+                               th:checked="${subTask.completed()}"
+                               disabled>
+
                         <span th:text="${subTask.taskName()}"></span>
+
                     </label>
+
                 </div>
+
             </div>
+
+            <!-- 管理者専用：小タスク追加フォーム -->
+            <form id="subtask-add-form"
+                  class="subtask-add-form"
+                  th:if="${isAdmin}"
+                  th:action="@{/admin/tasks/{id}/subtasks(id=${task.id()})}"
+                  method="post">
+
+                <input type="text"
+                       id="subtask-name"
+                       placeholder="新しい小タスクを入力..."
+                       aria-label="新しい小タスク名"
+                       maxlength="200"
+                       required>
+
+                <button type="submit"
+                        class="subtask-add-button">
+                    ＋ 追加
+                </button>
+
+            </form>
+
+            <p id="subtask-error"
+               class="subtask-error"
+               role="alert"
+               hidden>
+            </p>
+
         </section>
         <!-- 管理者専用：親タスク削除 -->
         <div class="task-delete-area" th:if="${isAdmin}">

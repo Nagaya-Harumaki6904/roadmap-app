@@ -1507,3 +1507,77 @@ main {
         font-size: 12px;
     }
 }
+/* ========================================
+   小タスク追加フォーム
+======================================== */
+
+.subtask-add-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.subtask-add-form input {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 16px;
+}
+
+.subtask-add-form input:focus {
+    outline: none;
+    border-color: #527fae;
+    box-shadow: 0 0 0 3px rgba(82, 127, 174, 0.15);
+}
+
+.subtask-add-button {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #527fae;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.subtask-add-button:hover:not(:disabled) {
+    background: #416d9c;
+}
+
+.subtask-add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.subtask-error {
+    margin-top: 10px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* JavaScriptによる表示・非表示の切替 */
+#subtask-panel [hidden],
+.progress-summary[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .subtask-add-form {
+        gap: 8px;
+    }
+
+    .subtask-add-button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
