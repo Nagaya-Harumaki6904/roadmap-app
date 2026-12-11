@@ -137,6 +137,6 @@ public class AdminTaskController {
                     e
             );
         }
-        return "redirect/tasks";
+        return "redirect:/tasks";
     }
 }

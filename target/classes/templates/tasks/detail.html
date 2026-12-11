@@ -119,6 +119,18 @@
                 </div>
             </div>
         </section>
+        <!-- 管理者専用：親タスク削除 -->
+        <div class="task-delete-area" th:if="${isAdmin}">
+            <form th:action="@{/admin/tasks/{id}/delete(id=${task.id()})}"
+                  method="post"
+                  onsubmit="return confirm('このタスクを削除しますか？\n小タスクや応援数も削除されます。\nこの操作は取り消せません。');">
+
+                <button type="submit" class="task-delete-button">
+                    タスクを削除
+                </button>
+
+            </form>
+        </div>
     </main>
 </body>
 </html>
