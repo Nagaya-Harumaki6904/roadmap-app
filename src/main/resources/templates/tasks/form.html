@@ -37,6 +37,7 @@
                         th:field="*{taskName}"
                         placeholder="タスク名を入力してください"
                         maxlength="200"
+                           id="taskName"
                         required />
                     <p class="field-error" th:if="${#fields.hasErrors('taskName')}" th:errors="*{taskName}"></p>
                 </div>
@@ -80,7 +81,7 @@
                         <label for="deadlineDate">締切日
                             <span class="required-mark">必須</span>
                         </label>
-                        <input type="date"
+                        <input type="date" id="deadlineDate"
                             th:field="*{deadlineDate}"
                             required />
                         <p class="field-error"
@@ -92,7 +93,7 @@
                         <label for="deadlineTime">締切時刻
                             <span class="optional-mark">任意</span>
                         </label>
-                        <input type="time" th:field="*{deadlineTime}" />
+                        <input type="time" th:field="*{deadlineTime}" id="deadlineTime" />
                         <p class="field-error"
                             th:if="${#fields.hasErrors('deadlineTime')}"
                             th:errors="*{deadlineTime}">
@@ -108,7 +109,7 @@
                         <span class="optional-mark">任意</span>
                     </label>
                     <textarea th:field="*{description}"
-                        rows="6"
+                        rows="6" id="description"
                         maxlength="5000"
                         placeholder="目標や作業内容などを入力してください">
                     </textarea>
