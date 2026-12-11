@@ -124,4 +124,19 @@ public class AdminTaskController {
         }
         return "redirect:/tasks/" + id;
     }
+    // タスク削除処理
+    @PostMapping("/{id}/delete")
+    public String deleteTask(
+            @PathVariable("id") Long id) {
+        try {
+            taskService.deleteTask(id);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクが見つかりません",
+                    e
+            );
+        }
+        return "redirect/tasks";
+    }
 }
