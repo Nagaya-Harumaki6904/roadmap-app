@@ -1,11 +1,13 @@
 com/liptodon6904/roadmap_app/entity/User.class
 com/liptodon6904/roadmap_app/controller/AdminTaskController.class
+com/liptodon6904/roadmap_app/dto/SubTaskRequest.class
 com/liptodon6904/roadmap_app/entity/SubTask.class
 com/liptodon6904/roadmap_app/entity/Priority.class
 com/liptodon6904/roadmap_app/dto/TaskListDto.class
 com/liptodon6904/roadmap_app/controller/GlobalControllerAdvice.class
 com/liptodon6904/roadmap_app/dto/TaskDetailDto.class
 com/liptodon6904/roadmap_app/RoadmapAppApplication.class
+com/liptodon6904/roadmap_app/controller/AdminSubTaskController.class
 com/liptodon6904/roadmap_app/dto/CheerResponse.class
 com/liptodon6904/roadmap_app/repository/TaskRepository.class
 com/liptodon6904/roadmap_app/config/SecurityConfig.class
