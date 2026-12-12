@@ -16,7 +16,7 @@ public class SubTask {
     @JoinColumn(name = "task_id", nullable = false)
     private Task task;
 
-    @Column(nullable = false, length = 200)
+    @Column(nullable = false, length = 50)
     private String taskName;
 
     @Column(nullable = false)

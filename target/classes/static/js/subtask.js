@@ -66,9 +66,9 @@ async function addSubTask(event) {
     const input = document.getElementById("subtask-name");
     const taskName = input.value.trim();
     showSubTaskError();
-    if (!taskName || taskName.length > 200) {
+    if (!taskName || taskName.length >　50) {
         showSubTaskError(
-            "小タスク名は1〜200文字で入力してください。"
+            "小タスク名は1〜50文字で入力してください。"
         );
         return;
     }
@@ -191,7 +191,6 @@ function startSubTaskEdit(row) {
     input.type = "text";
     input.className = "subtask-edit-input";
     input.value = originalName;
-    input.maxLength = 200;
     input.required = true;
 
     input.setAttribute(
@@ -284,9 +283,9 @@ async function saveSubTaskEdit(row, input) {
     }
     const taskName = input.value.trim();
     showSubTaskError();
-    if (!taskName || taskName.length > 200) {
+    if (!taskName || taskName.length > 50) {
         showSubTaskError(
-            "小タスク名は1〜200文字で入力してください。"
+            "小タスク名は1〜50文字で入力してください。"
         );
         input.focus();
         return;
