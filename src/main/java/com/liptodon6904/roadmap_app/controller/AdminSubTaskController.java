@@ -59,7 +59,6 @@ public class AdminSubTaskController {
             );
         }
     }
-
     // 小タスクの完了状態を変更
     @PatchMapping("/{subTaskId}/status")
     public TaskDetailDto updateSubTaskStatus(
@@ -71,6 +70,25 @@ public class AdminSubTaskController {
                     taskId,
                     subTaskId,
                     request.completed()
+            );
+            return taskService.getTaskDetailDto(taskId);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクまたは小タスクが見つかりません",
+                    e
+            );
+        }
+    }
+    // 小タスクの削除
+    @DeleteMapping("/{subTaskId}")
+    public TaskDetailDto deleteSubTask(
+            @PathVariable("taskId") Long taskId,
+            @PathVariable("subTaskId") Long subTaskId) {
+        try {
+            taskService.deleteSubTask(
+                    taskId,
+                    subTaskId
             );
             return taskService.getTaskDetailDto(taskId);
         } catch (IllegalArgumentException e) {
