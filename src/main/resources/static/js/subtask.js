@@ -153,19 +153,39 @@ async function changeSubTaskStatus(event) {
 }
 // 小タスクのクリックイベント
 function handleSubTaskClick(event) {
-    const editButton =
-        event.target.closest(".subtask-edit-button");
-    if (!editButton) {
-        return;
-    }
+
     if (
         subTaskRequestInProgress ||
         editingSubTaskId !== null
     ) {
         return;
     }
-    const row = editButton.closest(".subtask-row");
-    startSubTaskEdit(row);
+
+    const editButton =
+        event.target.closest(".subtask-edit-button");
+
+    const deleteButton =
+        event.target.closest(".subtask-delete-button");
+
+    // 編集ボタン
+    if (editButton) {
+
+        const row =
+            editButton.closest(".subtask-row");
+
+        startSubTaskEdit(row);
+
+        return;
+    }
+
+    // 削除ボタン
+    if (deleteButton) {
+
+        const row =
+            deleteButton.closest(".subtask-row");
+
+        deleteSubTask(row);
+    }
 }
 
 // 小タスクの編集開始
@@ -325,6 +345,45 @@ async function saveSubTaskEdit(row, input) {
         setSubTaskBusy(false);
     }
 }
+
+// 小タスクの削除
+async function deleteSubTask(row) {
+    if (
+        subTaskRequestInProgress ||
+        editingSubTaskId !== null
+    ) {
+        return;
+    }
+    const taskName = row.querySelector(".subtask-name").textContent;
+    const confirmed = window.confirm(
+        `「${taskName}」を削除しますか？\n`
+        + "この操作は取り消せません。"
+    );
+    if (!confirmed) {
+        return;
+    }
+    const form = document.getElementById("subtask-add-form");
+    const subTaskId = row.dataset.subtaskId;
+    const url = `${form.action}/${subTaskId}`;
+    showSubTaskError();
+    setSubTaskBusy(true);
+
+    try {
+        const task = await requestSubTask(
+            url,
+            "DELETE"
+        );
+        applyTaskUpdate(task);
+    } catch (e) {
+        console.error(e);
+        showSubTaskError(
+            "小タスクの削除結果を確認できませんでした。"
+            + "再操作の前に画面を更新してください。"
+        );
+    } finally {
+        setSubTaskBusy(false);
+    }
+}
 // ___小タスク操作ここまで___
 
 // ___画面描画・実行___
@@ -377,7 +436,22 @@ function renderSubTasks(subTasks) {
 
             editButton.disabled = subTaskRequestInProgress;
 
-            actions.append(editButton);
+            // 削除ボタン
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.className = "subtask-delete-button";
+            deleteButton.textContent = "🗑";
+            deleteButton.title = "小タスクを削除";
+
+            deleteButton.setAttribute(
+                "aria-label",
+                "小タスクを削除"
+            );
+
+            deleteButton.disabled = subTaskRequestInProgress;
+
+            actions.append(editButton, deleteButton);
             row.append(actions);
         }
 

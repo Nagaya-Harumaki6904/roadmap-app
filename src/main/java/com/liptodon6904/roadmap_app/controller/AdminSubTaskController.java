@@ -38,7 +38,7 @@ public class AdminSubTaskController {
         }
     }
     // 小タスク名の編集
-    @PostMapping("/{subTaskId}")
+    @PatchMapping("/{subTaskId}")
     public  TaskDetailDto updateSubTask(
             @PathVariable("taskId") Long taskId,
             @PathVariable("subTaskId") Long subTaskId,
