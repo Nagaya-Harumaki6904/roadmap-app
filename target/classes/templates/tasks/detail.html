@@ -122,8 +122,9 @@
                     <label class="subtask-label">
 
                         <input type="checkbox"
+                               class="subtask-checkbox"
                                th:checked="${subTask.completed()}"
-                               disabled>
+                               th:disabled="${!isAdmin}">
 
                         <span th:text="${subTask.taskName()}"></span>
 

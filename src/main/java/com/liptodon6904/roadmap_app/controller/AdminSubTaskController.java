@@ -37,6 +37,29 @@ public class AdminSubTaskController {
             );
         }
     }
+    // 小タスク名の編集
+    @PostMapping("/{subTaskId}")
+    public  TaskDetailDto updateSubTask(
+            @PathVariable("taskId") Long taskId,
+            @PathVariable("subTaskId") Long subTaskId,
+            @Valid @RequestBody SubTaskRequest request) {
+
+        try {
+            taskService.updateSubTask(
+                    taskId,
+                    subTaskId,
+                    request.taskName().strip()
+            );
+            return taskService.getTaskDetailDto(taskId);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクまたは小タスクが見つかりません",
+                    e
+            );
+        }
+    }
+
     // 小タスクの完了状態を変更
     @PatchMapping("/{subTaskId}/status")
     public TaskDetailDto updateSubTaskStatus(

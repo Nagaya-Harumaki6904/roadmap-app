@@ -101,6 +101,17 @@ public class TaskService {
                                 "小タスクが見つかりません" + subTaskId));
     }
 
+    // 小タスクの更新
+    @Transactional
+    public void updateSubTask(
+            Long taskId,
+            Long subTaskId,
+            String taskName) {
+        Task task = getTask(taskId);
+        SubTask subTask = getSubTask(task, subTaskId);
+        subTask.setTaskName(taskName);
+    }
+
     // 小タスクの削除・名前の変更
     @Transactional
     public void deleteSubTask(Long taskId, Long subTaskId) {
