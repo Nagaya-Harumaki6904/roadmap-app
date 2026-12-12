@@ -290,6 +290,17 @@ function synchronizeOperationState() {
     const subTaskEditing =
         typeof editingSubTaskId !== "undefined"
         && editingSubTaskId !== null;
+    // 親タスクの手動完了ボタン
+    const statusButton =
+        document.getElementById("task-status-button");
+
+    if (statusButton) {
+
+        statusButton.disabled =
+            cheerRequestInProgress
+            || subTaskBusy
+            || subTaskEditing;
+    }
 
     if (button) {
 

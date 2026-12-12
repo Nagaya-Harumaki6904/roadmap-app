@@ -1744,3 +1744,50 @@ main {
 .deadline-status [hidden] {
     display: none;
 }
+
+/* 親タスクの手動完了・再開 */
+.task-status-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.task-status-actions[hidden] {
+    display: none;
+}
+
+.task-status-button {
+    padding: 10px 20px;
+    border: 1px solid #527fae;
+    border-radius: 8px;
+    background: #527fae;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.task-status-button:not(:disabled):hover {
+    background: #426b96;
+}
+
+/* 未完了に戻すボタン */
+.task-status-button[data-completed="true"] {
+    background: #ffffff;
+    color: #527fae;
+}
+
+.task-status-button[data-completed="true"]:not(:disabled):hover {
+    background: #eef5fc;
+}
+
+.task-status-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.task-status-button:focus-visible {
+    outline: 2px solid #527fae;
+    outline-offset: 3px;
+}

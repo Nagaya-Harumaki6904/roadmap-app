@@ -83,6 +83,25 @@
                      th:hidden="${task.totalSubTaskCount() == 0}"
                      th:text="|${task.completedSubTaskCount()} / ${task.totalSubTaskCount()} タスク完了|">
                 </div>
+                <!-- 親タスクの手動完了・再開 -->
+                <div class="task-status-actions"
+                     id="task-status-actions"
+                     th:if="${isAdmin}"
+                     th:hidden="${task.totalSubTaskCount() != 0}">
+
+                    <button type="button"
+                            id="task-status-button"
+                            class="task-status-button"
+                            th:attr="
+                data-status-url=@{/admin/tasks/{id}/status(id=${task.id()})},
+                data-completed=${task.completed()}
+            "
+                            th:text="${task.completed()}
+                ? '未完了に戻す'
+                : '✓ タスクを完了する'">
+                    </button>
+
+                </div>
             </div>
         </section>
         

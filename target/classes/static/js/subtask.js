@@ -52,6 +52,7 @@ function applyTaskUpdate(task) {
     updateTaskProgress(task);
     updateTaskDeadline(task);
     updateCheerStatus(task);
+    updateManualTaskStatus(task);
 }
 // ___共通処理ここまで___
 
@@ -538,5 +539,88 @@ function initializeSubTasks() {
         list.addEventListener("change", changeSubTaskStatus);
         list.addEventListener("click", handleSubTaskClick);
     }
+    const statusButton = document.getElementById("task-status-button");
+
+    if (statusButton) {
+        statusButton.addEventListener(
+            "click",
+            changeTaskStatus
+        );
+    }
+}
+
+// 親タスクの完了・再開
+async function changeTaskStatus(event) {
+
+    const button = event.currentTarget;
+
+    if (
+        button.disabled ||
+        subTaskRequestInProgress ||
+        cheerRequestInProgress ||
+        editingSubTaskId !== null
+    ) {
+        return;
+    }
+
+    // 現在の完了状態を反転
+    const completed =
+        button.dataset.completed !== "true";
+
+    const url = button.dataset.statusUrl;
+
+    showSubTaskError();
+
+    setSubTaskBusy(true);
+
+    try {
+
+        const task = await requestSubTask(
+            url,
+            "PATCH",
+            {
+                completed: completed
+            }
+        );
+
+        applyTaskUpdate(task);
+
+    } catch (error) {
+
+        console.error(error);
+
+        showSubTaskError(
+            "タスクの完了状態の更新結果を確認できませんでした。" +
+            "再操作の前に画面を更新してください。"
+        );
+
+    } finally {
+
+        setSubTaskBusy(false);
+    }
+}
+// 手動完了ボタンの表示と状態を更新
+function updateManualTaskStatus(task) {
+
+    const actions =
+        document.getElementById("task-status-actions");
+
+    const button =
+        document.getElementById("task-status-button");
+
+    if (!actions || !button) {
+        return;
+    }
+
+    // 小タスクが存在する場合は非表示
+    actions.hidden =
+        task.totalSubTaskCount !== 0;
+
+    button.dataset.completed =
+        String(task.completed);
+
+    button.textContent = task.completed
+        ? "未完了に戻す"
+        : "✓ タスクを完了する";
 }
 // ___画面描画・実行ここまで___
