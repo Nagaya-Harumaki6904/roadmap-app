@@ -1,6 +1,7 @@
 package com.liptodon6904.roadmap_app.controller;
 
 import com.liptodon6904.roadmap_app.dto.TaskForm;
+import com.liptodon6904.roadmap_app.dto.TaskStatusRequest;
 import com.liptodon6904.roadmap_app.entity.Task;
 import com.liptodon6904.roadmap_app.entity.User;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
@@ -138,5 +139,26 @@ public class AdminTaskController {
             );
         }
         return "redirect:/tasks";
+    }
+    // 親タスクの完了状態を変更
+    @PatchMapping("/{id}/status")
+    @ResponseBody
+    public TaskDetailDto updateTaskSatus(
+            @PathVariable("id") Long id,
+            @Valid @RequestBody TaskStatusRequest request
+            ) {
+        try {
+            taskService.updateTaskStatus(
+                    id,
+                    request.completed()
+            );
+            return taskService.getTaskDetailDto(id);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "小タスクが存在するため手動変更できません",
+                    e
+            );
+        }
     }
 }
