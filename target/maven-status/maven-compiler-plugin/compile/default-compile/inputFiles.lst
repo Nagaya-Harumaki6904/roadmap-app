@@ -8,6 +8,7 @@
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/CheerResponse.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/SubTaskDto.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/SubTaskRequest.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/SubTaskStatusRequest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/TaskDetailDto.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/TaskForm.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/main/java/com/liptodon6904/roadmap_app/dto/TaskListDto.java

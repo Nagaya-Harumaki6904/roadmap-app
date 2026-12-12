@@ -1,6 +1,7 @@
 package com.liptodon6904.roadmap_app.controller;
 
 import com.liptodon6904.roadmap_app.dto.SubTaskRequest;
+import com.liptodon6904.roadmap_app.dto.SubTaskStatusRequest;
 import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import com.liptodon6904.roadmap_app.service.TaskService;
 import jakarta.validation.Valid;
@@ -32,6 +33,27 @@ public class AdminSubTaskController {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "タスクが見つかりません",
+                    e
+            );
+        }
+    }
+    // 小タスクの完了状態を変更
+    @PatchMapping("/{subTaskId}/status")
+    public TaskDetailDto updateSubTaskStatus(
+            @PathVariable("taskId") Long taskId,
+            @PathVariable("subTaskId") Long subTaskId,
+            @Valid @RequestBody SubTaskStatusRequest request) {
+        try {
+            taskService.updateSubTaskStatus(
+                    taskId,
+                    subTaskId,
+                    request.completed()
+            );
+            return taskService.getTaskDetailDto(taskId);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクまたは小タスクが見つかりません",
                     e
             );
         }
