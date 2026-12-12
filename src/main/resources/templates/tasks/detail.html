@@ -48,11 +48,11 @@
                     </div>
                     <div class="deadline-status">
                         <span class="remaining-time"
-                            th:unless="${task.completed()}"
-                            th:attr="data-deadline=${task.deadline()}">
+                              th:hidden="${task.completed()}"
+                              th:attr="data-deadline=${task.deadline()}">
                         </span>
                         <span class="completed-label"
-                            th:if="${task.completed()}">
+                              th:hidden="${!task.completed()}">
                             完了済み
                         </span>
                     </div>

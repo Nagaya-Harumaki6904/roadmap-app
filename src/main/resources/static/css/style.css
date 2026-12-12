@@ -1740,3 +1740,7 @@ main {
     opacity: 0.5;
     cursor: default;
 }
+/* 締切表示の切り替え */
+.deadline-status [hidden] {
+    display: none;
+}

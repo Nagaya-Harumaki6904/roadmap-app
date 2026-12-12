@@ -31,21 +31,10 @@ async function requestSubTask(url, method, body) {
     return await response.json();
 }
 // 操作制御・エラー表示の共通関数
+// 小タスクの操作状態を管理
 function setSubTaskBusy(busy) {
     subTaskRequestInProgress = busy;
-    const panel = document.getElementById("subtask-panel");
-    const isAdmin = panel.dataset.isAdmin === "true";
-    const controls = panel.querySelectorAll("input, button");
-
-    controls.forEach(control => {
-        const isEditControl = control.closest(
-            ".subtask-edit-form"
-        ) !== null;
-        control.disabled =
-            busy ||
-            !isAdmin ||
-            (editingSubTaskId !== null && !isEditControl);
-    });
+    synchronizeOperationState();
 }
 
 function showSubTaskError(message = "") {
@@ -55,19 +44,14 @@ function showSubTaskError(message = "") {
 }
 
 //画面更新処理の共通化
+// タスク情報を画面に反映
 function applyTaskUpdate(task) {
-    const detail =
-        document.querySelector(".task-detail");
-    if (
-        detail.dataset.completed !== String(task.completed) ||
-        detail.dataset.expired !== String(task.expired)
-    ) {
-        window.location.reload();
-        return;
-    }
 
+    updateTaskStatus(task);
     renderSubTasks(task.subTasks);
     updateTaskProgress(task);
+    updateTaskDeadline(task);
+    updateCheerStatus(task);
 }
 // ___共通処理ここまで___
 
@@ -384,6 +368,55 @@ async function deleteSubTask(row) {
         setSubTaskBusy(false);
     }
 }
+
+// 親タスクの状態を更新
+function updateTaskStatus(task) {
+
+    const detail = document.querySelector(".task-detail");
+    detail.dataset.priority = task.priority;
+    detail.dataset.completed = String(task.completed);
+    detail.dataset.expired = String(task.expired);
+}
+
+// 締切表示を更新
+function updateTaskDeadline(task) {
+    const detail = document.querySelector(".task-detail");
+    const remainingTime = detail.querySelector(".remaining-time");
+    const completedLabel = detail.querySelector(".completed-label");
+
+    remainingTime.dataset.deadline = task.deadline;
+    remainingTime.hidden = task.completed;
+    completedLabel.hidden = !task.completed;
+
+    // カウントダウンを即時更新
+    updateRemainingTimes();
+}
+// 応援ボタンの状態を更新
+function updateCheerStatus(task) {
+
+    const detail = document.querySelector(".task-detail");
+    const button = detail.querySelector(".cheer-button");
+    const image = button.querySelector(".cheer-image");
+    const count = button.querySelector(".cheer-count");
+
+    // 締切を通信中に過ぎた場合も考慮
+    const expired = detail.dataset.expired === "true";
+    const canCheer = task.canCheer && !expired;
+    const wasCanCheer = button.dataset.canCheer === "true";
+
+    button.dataset.canCheer = String(canCheer);
+    count.textContent = task.cheerCount;
+
+    if (task.completed) {
+        image.src = button.dataset.happyImage;
+    } else if (expired) {
+        image.src = button.dataset.sadImage;
+    } else if (!wasCanCheer) {
+        image.src = button.dataset.blueImage;
+    }
+    synchronizeOperationState();
+}
+
 // ___小タスク操作ここまで___
 
 // ___画面描画・実行___
