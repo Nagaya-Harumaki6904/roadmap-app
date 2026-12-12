@@ -126,9 +126,22 @@
                                th:checked="${subTask.completed()}"
                                th:disabled="${!isAdmin}">
 
-                        <span th:text="${subTask.taskName()}"></span>
+                        <span class="subtask-name"
+                              th:text="${subTask.taskName()}">
+                        </span>
 
                     </label>
+
+                    <div class="subtask-actions" th:if="${isAdmin}">
+
+                        <button type="button"
+                                class="subtask-edit-button"
+                                title="小タスクを編集"
+                                aria-label="小タスクを編集">
+                            ✎
+                        </button>
+
+                    </div>
 
                 </div>
 

@@ -1,22 +1,77 @@
 "use strict";
+// ★初期化・状態管理
 let subTaskRequestInProgress = false;
+let editingSubTaskId = null;
+initializeSubTasks();
 
-function initializeSubTasks() {
+// ___共通処理___
+// 非同期通信の共通関数
+async function requestSubTask(url, method, body) {
+    const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+    const headers = {
+        "Accept": "application/json",
+        [csrfHeader]: csrfToken
+    };
+    const options = {
+        method: method,
+        headers: headers
+    };
+    if (body !== undefined) {
+        headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+    }
+    const response = await fetch(url, options);
+
+    if (!response.ok || response.redirected) {
+        throw new Error(
+            `リクエストに失敗しました: ${response.status}`
+        );
+    }
+    return await response.json();
+}
+// 操作制御・エラー表示の共通関数
+function setSubTaskBusy(busy) {
+    subTaskRequestInProgress = busy;
     const panel = document.getElementById("subtask-panel");
-    const form = document.getElementById("subtask-add-form");
-    const list = document.getElementById("subtask-list");
+    const isAdmin = panel.dataset.isAdmin === "true";
+    const controls = panel.querySelectorAll("input, button");
 
-    if (!panel || panel.dataset.isAdmin !== "true") {
-        return;
-    }
-    if (form) {
-        form.addEventListener("submit", addSubTask);
-    }
-    if (list) {
-        list.addEventListener("change", changeSubTaskStatus);
-    }
+    controls.forEach(control => {
+        const isEditControl = control.closest(
+            ".subtask-edit-form"
+        ) !== null;
+        control.disabled =
+            busy ||
+            !isAdmin ||
+            (editingSubTaskId !== null && !isEditControl);
+    });
 }
 
+function showSubTaskError(message = "") {
+    const error = document.getElementById("subtask-error");
+    error.textContent = message;
+    error.hidden = !message;
+}
+
+//画面更新処理の共通化
+function applyTaskUpdate(task) {
+    const detail =
+        document.querySelector(".task-detail");
+    if (
+        detail.dataset.completed !== String(task.completed) ||
+        detail.dataset.expired !== String(task.expired)
+    ) {
+        window.location.reload();
+        return;
+    }
+
+    renderSubTasks(task.subTasks);
+    updateTaskProgress(task);
+}
+// ___共通処理ここまで___
+
+// ___小タスク操作___
 async function addSubTask(event) {
     event.preventDefault();
     if (subTaskRequestInProgress) {
@@ -55,134 +110,6 @@ async function addSubTask(event) {
         input.focus();
     }
 }
-
-// 小タスク一覧の再描画
-function renderSubTasks(subTasks) {
-    const panel = document.getElementById("subtask-panel");
-    const isAdmin = panel.dataset.isAdmin === "true";
-    const list = document.getElementById("subtask-list");
-    const empty = document.getElementById("subtask-empty");
-
-    // 現在の一覧を初期化
-    list.replaceChildren();
-    empty.hidden = subTasks.length !== 0;
-    
-    subTasks.forEach(subTask => {
-        const row = document.createElement("div");
-        row.className = "subtask-row";
-        row.dataset.subtaskId = subTask.id;
-        if (subTask.completed) {
-            row.classList.add("is-completed");
-        }
-        const label = document.createElement("label");
-        label.className = "subtask-label";
-        const checkbox = document.createElement("input");
-
-        checkbox.type = "checkbox";
-        checkbox.className = "subtask-checkbox";
-        checkbox.checked = subTask.completed;
-        checkbox.disabled =
-            !isAdmin || subTaskRequestInProgress;
-
-        const name = document.createElement("span");
-
-        name.textContent = subTask.taskName;
-
-        label.append(checkbox, name);
-        row.append(label);
-        list.append(row);
-    });
-}
-function updateTaskProgress(task) {
-    const progressValue = document.querySelector(".detail-progress-value");
-    const progressBar = document.querySelector(".progress-bar");
-    const segments = progressBar.querySelectorAll(".progress-segment");
-    const summary = document.querySelector(".progress-summary");
-
-    // 進捗率
-    progressValue.textContent = `${task.progressPercentage}%`;
-
-    // アクセシビリティ用の属性
-    progressBar.setAttribute(
-        "aria-valuenow",
-        task.progressPercentage
-    );
-
-    // 進捗グラフ
-    segments.forEach((segment, index) => {
-        segment.classList.toggle(
-            "filled",
-            index < task.progressLevel
-        );
-    });
-
-    // 完了数 / 全小タスク数
-    summary.textContent =
-        `${task.completedSubTaskCount} / `
-        + `${task.totalSubTaskCount} タスク完了`;
-
-    summary.hidden = task.totalSubTaskCount === 0;
-}
-
-// 非同期通信の共通関数
-async function requestSubTask(url, method, body) {
-    const csrfToken = document.querySelector('meta[name="_csrf"]').content;
-    const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
-    const headers = {
-        "Accept": "application/json",
-        [csrfHeader]: csrfToken
-    };
-    const options = {
-        method: method,
-        headers: headers
-    };
-    if (body !== undefined) {
-        headers["Content-Type"] = "application/json";
-        options.body = JSON.stringify(body);
-    }
-    const response = await fetch(url, options);
-
-    if (!response.ok || response.redirected) {
-        throw new Error(
-            `リクエストに失敗しました: ${response.status}`
-        );
-    }
-    return await response.json();
-}
-
-// 操作制御・エラー表示の共通関数
-function setSubTaskBusy(busy) {
-    subTaskRequestInProgress = busy;
-    const panel = document.getElementById("subtask-panel");
-    const isAdmin = panel.dataset.isAdmin === "true";
-    const controls = panel.querySelectorAll("input, button");
-    controls.forEach(control => {
-        control.disabled = busy || !isAdmin;
-    });
-}
-
-function showSubTaskError(message = "") {
-    const error = document.getElementById("subtask-error");
-    error.textContent = message;
-    error.hidden = !message;
-}
-
-//画面更新処理の共通化
-function applyTaskUpdate(task) {
-    const detail =
-        document.querySelector(".task-detail");
-    if (
-        detail.dataset.completed !== String(task.completed) ||
-        detail.dataset.expired !== String(task.expired)
-    ) {
-        window.location.reload();
-        return;
-    }
-
-    renderSubTasks(task.subTasks);
-    updateTaskProgress(task);
-}
-
 async function changeSubTaskStatus(event) {
     const checkbox = event.target;
     if (!checkbox.matches(".subtask-checkbox")) {
@@ -224,5 +151,285 @@ async function changeSubTaskStatus(event) {
         setSubTaskBusy(false);
     }
 }
+// 小タスクのクリックイベント
+function handleSubTaskClick(event) {
+    const editButton =
+        event.target.closest(".subtask-edit-button");
+    if (!editButton) {
+        return;
+    }
+    if (
+        subTaskRequestInProgress ||
+        editingSubTaskId !== null
+    ) {
+        return;
+    }
+    const row = editButton.closest(".subtask-row");
+    startSubTaskEdit(row);
+}
 
-initializeSubTasks();
+// 小タスクの編集開始
+function startSubTaskEdit(row) {
+    editingSubTaskId = row.dataset.subtaskId;
+    showSubTaskError();
+    const name = row.querySelector(".subtask-name");
+    const actions = row.querySelector(".subtask-actions");
+    const originalName = name.textContent;
+
+    name.hidden = true;
+    actions.hidden = true;
+
+    const form = document.createElement("form");
+    form.className = "subtask-edit-form";
+    const input = document.createElement("input");
+
+    input.type = "text";
+    input.className = "subtask-edit-input";
+    input.value = originalName;
+    input.maxLength = 200;
+    input.required = true;
+
+    input.setAttribute(
+        "aria-label",
+        "小タスク名"
+    );
+
+    // 保存ボタン
+    const saveButton = document.createElement("button");
+
+    saveButton.type = "submit";
+    saveButton.className = "subtask-save-button";
+    saveButton.textContent = "✓";
+    saveButton.title = "保存";
+    
+    saveButton.setAttribute("aria-label", "保存");
+
+    // キャンセルボタン
+    const cancelButton = document.createElement("button");
+
+    cancelButton.type = "button";
+    cancelButton.className = "subtask-cancel-button";
+    cancelButton.textContent = "×";
+    cancelButton.title = "キャンセル";
+
+    cancelButton.setAttribute(
+        "aria-label",
+        "キャンセル"
+    );
+
+    form.append(input, saveButton, cancelButton);
+    row.append(form);
+
+    // 保存処理
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        saveSubTaskEdit(row, input);
+    });
+
+    // キャンセル処理
+    cancelButton.addEventListener("click", () => {
+        cancelSubTaskEdit(row);
+    });
+
+    // Escキーでキャンセル
+    form.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape" &&
+            !subTaskRequestInProgress
+        ) {
+            event.preventDefault();
+            cancelSubTaskEdit(row);
+        }
+    });
+
+    row.classList.add("is-editing");
+
+    setSubTaskBusy(false);
+
+    input.focus();
+    input.select();
+}
+
+// 小タスクの編集キャンセル
+function cancelSubTaskEdit(row) {
+    if (subTaskRequestInProgress) {
+        return;
+    }
+    const form = row.querySelector(".subtask-edit-form");
+    const name = row.querySelector(".subtask-name");
+    const actions = row.querySelector(".subtask-actions");
+
+    form.remove();
+
+    name.hidden = false;
+    actions.hidden = false;
+    row.classList.remove("is-editing");
+
+    editingSubTaskId = null;
+
+    showSubTaskError();
+    setSubTaskBusy(false);
+    actions.querySelector(".subtask-edit-button").focus();
+}
+
+// 小タスク名の保存
+async function saveSubTaskEdit(row, input) {
+    if (subTaskRequestInProgress) {
+        return;
+    }
+    const taskName = input.value.trim();
+    showSubTaskError();
+    if (!taskName || taskName.length > 200) {
+        showSubTaskError(
+            "小タスク名は1〜200文字で入力してください。"
+        );
+        input.focus();
+        return;
+    }
+
+    const originalName = row.querySelector(".subtask-name").textContent;
+    
+    // 変更がなければ通信しない
+    if (taskName === originalName) {
+        cancelSubTaskEdit(row);
+        return;
+    }
+
+    const form = document.getElementById("subtask-add-form");
+    const subTaskId = row.dataset.subtaskId;
+    const url = `${form.action}/${subTaskId}`;
+    setSubTaskBusy(true);
+    
+    try {
+        const task = await requestSubTask(
+            url,
+            "PATCH",
+            { taskName: taskName }
+        );
+
+        editingSubTaskId = null;
+
+        applyTaskUpdate(task);
+
+    } catch (e) {
+
+        console.error(e);
+
+        showSubTaskError(
+            "小タスク名の更新結果を確認できませんでした。"
+            + "再操作の前に画面を更新してください。"
+        );
+
+    } finally {
+
+        setSubTaskBusy(false);
+    }
+}
+// ___小タスク操作ここまで___
+
+// ___画面描画・実行___
+// 小タスク一覧の再描画
+function renderSubTasks(subTasks) {
+    const panel = document.getElementById("subtask-panel");
+    const isAdmin = panel.dataset.isAdmin === "true";
+    const list = document.getElementById("subtask-list");
+    const empty = document.getElementById("subtask-empty");
+
+    list.replaceChildren();
+    empty.hidden = subTasks.length !== 0;
+    subTasks.forEach(subTask => {
+        const row = document.createElement("div");
+        row.className = "subtask-row";
+        row.dataset.subtaskId = subTask.id;
+
+        if (subTask.completed) {
+            row.classList.add("is-completed");
+        }
+        const label = document.createElement("label");
+        label.className = "subtask-label";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "subtask-checkbox";
+        checkbox.checked = subTask.completed;
+        checkbox.disabled =
+            !isAdmin || subTaskRequestInProgress;
+        const name = document.createElement("span");
+
+        name.className = "subtask-name";
+        name.textContent = subTask.taskName;
+
+        label.append(checkbox, name);
+        row.append(label);
+
+        // 管理者用の操作ボタン
+        if (isAdmin) {
+            const actions = document.createElement("div");
+            actions.className = "subtask-actions";
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "subtask-edit-button";
+            editButton.textContent = "✎";
+            editButton.title = "小タスクを編集";
+            editButton.setAttribute(
+                "aria-label",
+                "小タスクを編集"
+            );
+
+            editButton.disabled = subTaskRequestInProgress;
+
+            actions.append(editButton);
+            row.append(actions);
+        }
+
+        list.append(row);
+    });
+}
+
+function updateTaskProgress(task) {
+    const progressValue = document.querySelector(".detail-progress-value");
+    const progressBar = document.querySelector(".progress-bar");
+    const segments = progressBar.querySelectorAll(".progress-segment");
+    const summary = document.querySelector(".progress-summary");
+
+    // 進捗率
+    progressValue.textContent = `${task.progressPercentage}%`;
+
+    // アクセシビリティ用の属性
+    progressBar.setAttribute(
+        "aria-valuenow",
+        task.progressPercentage
+    );
+
+    // 進捗グラフ
+    segments.forEach((segment, index) => {
+        segment.classList.toggle(
+            "filled",
+            index < task.progressLevel
+        );
+    });
+
+    // 完了数 / 全小タスク数
+    summary.textContent =
+        `${task.completedSubTaskCount} / `
+        + `${task.totalSubTaskCount} タスク完了`;
+
+    summary.hidden = task.totalSubTaskCount === 0;
+}
+
+function initializeSubTasks() {
+    const panel = document.getElementById("subtask-panel");
+    const form = document.getElementById("subtask-add-form");
+    const list = document.getElementById("subtask-list");
+
+    if (!panel || panel.dataset.isAdmin !== "true") {
+        return;
+    }
+    if (form) {
+        form.addEventListener("submit", addSubTask);
+    }
+    if (list) {
+        list.addEventListener("change", changeSubTaskStatus);
+        list.addEventListener("click", handleSubTaskClick);
+    }
+}
+// ___画面描画・実行ここまで___
