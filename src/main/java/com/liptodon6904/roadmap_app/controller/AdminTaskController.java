@@ -143,17 +143,26 @@ public class AdminTaskController {
     // 親タスクの完了状態を変更
     @PatchMapping("/{id}/status")
     @ResponseBody
-    public TaskDetailDto updateTaskSatus(
+    public TaskDetailDto updateTaskStatus(
             @PathVariable("id") Long id,
             @Valid @RequestBody TaskStatusRequest request
-            ) {
+    ) {
         try {
             taskService.updateTaskStatus(
                     id,
                     request.completed()
             );
+
             return taskService.getTaskDetailDto(id);
+
         } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "タスクが見つかりません",
+                    e
+            );
+
+        } catch (IllegalStateException e) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "小タスクが存在するため手動変更できません",
