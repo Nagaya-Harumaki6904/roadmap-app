@@ -1,3 +1,4 @@
+/* 全体 */
 * {
     box-sizing: border-box;
 }
@@ -29,41 +30,27 @@ main {
     margin: 24px auto;
     padding: 0 20px;
 }
-
-
-/* ========================================
-タスクグループ
-======================================== */
-
+/* タスクグループ */
 .task-group {
     margin-bottom: 20px;
 }
-
 .task-group summary {
     padding: 12px 4px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
-
 .empty-message {
     padding: 8px 16px;
     color: #94a3b8;
     font-size: 13px;
 }
-
-
-/* ========================================
-タスクカード
-======================================== */
-
+/* タスクカード */
 .task-card {
     --card-bg: #ffffff;
     --card-border: #e2e8f0;
     --accent: #527fae;
-
     display: grid;
-
     grid-template-columns:
         36px
         minmax(0, 1fr)
@@ -72,69 +59,50 @@ main {
         70px
         130px
         32px;
-
     align-items: center;
     gap: 16px;
-
     padding: 6px 16px;
     margin-bottom: 4px;
-
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
-
     transition: box-shadow 0.2s;
 }
-
 .task-card:hover {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
 }
 
-/* ========================================
-詳細ボタン
-======================================== */
-
+/* 詳細ボタン */
 .detail-button {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 32px;
     height: 32px;
-
     background: rgba(255, 255, 255, 0.6);
     border-radius: 8px;
-
     color: #64748b;
     font-size: 28px;
     text-decoration: none;
-
-    transition:
-            background 0.2s,
-            color 0.2s,
-            transform 0.2s;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
 }
-
 .detail-button:hover {
     background: #ffffff;
     color: var(--accent);
     transform: translateX(2px);
 }
-
 .detail-button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
-/* ========================================
-優先度別の配色
-======================================== */
+
+/* 優先度別の配色 */
 .task-card[data-priority="H"],
 .task-detail[data-priority="H"] {
     --card-bg: #fce8e9;
     --card-border: #f5cbd0;
     --accent: #f33540;
 }
-
 .task-card[data-priority="M"],
 .task-detail[data-priority="M"] {
     --card-bg: #fff7e4;
@@ -148,14 +116,12 @@ main {
     --card-border: #c5e5ce;
     --accent: #30a35b;
 }
-
 .task-card[data-expired="true"],
 .task-detail[data-expired="true"] {
     --card-bg: #edf0f4;
     --card-border: #cbd5e1;
     --accent: #94a3b8;
 }
-
 .task-card[data-completed="true"],
 .task-detail[data-completed="true"] {
     --card-bg: #e8f3ff;
@@ -163,221 +129,149 @@ main {
     --accent: #438dcf;
 }
 
-
-/* ========================================
-状態別の配色
-======================================== */
-
 /* 期限切れ */
-
 .task-card[data-expired="true"] {
     --card-bg: #edf0f4;
     --card-border: #cbd5e1;
     --accent: #94a3b8;
 }
-
 /* 完了済み */
-
 .task-card[data-completed="true"] {
     --card-bg: #e8f3ff;
     --card-border: #bfdbfe;
     --accent: #438dcf;
 }
 
-
-/* ========================================
-優先度マーク
-======================================== */
-
+/* 優先度マーク */
 .priority-mark {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 36px;
     height: 36px;
-
     background: var(--accent);
     color: #ffffff;
     border-radius: 9px;
-
     font-size: 22px;
     font-weight: bold;
 }
 
-
-/* ========================================
-タスク名
-======================================== */
-
+/* タスク名 */
 .task-name {
     margin: 0;
     min-width: 0;
-
     color: #263344;
     font-size: 17px;
     font-weight: bold;
-
     overflow-wrap: anywhere;
 }
 
-
-/* ========================================
-締切日時・残り時間
-======================================== */
-
+/* 締切日時・残り時間 */
 .deadline-date,
 .deadline-status {
     font-size: 13px;
     color: #64748b;
-
     text-align: left;
     white-space: nowrap;
-
     font-variant-numeric: tabular-nums;
 }
-
 .remaining-time {
     color: #64748b;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
-
 /* 残り7日以内・期限切れ */
-
 .remaining-time.urgent {
     color: #dc2626;
 }
-
 /* 完了済み */
-
 .completed-label {
     color: #438dcf;
     font-weight: bold;
 }
-
-
-/* ========================================
-進捗率
-======================================== */
-
+/* 進捗率 */
 .progress-info {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2px;
 }
-
 .progress-label {
     color: #64748b;
     font-size: 11px;
 }
-
 .progress-value {
     color: #475569;
     font-size: 20px;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
-
-
-/* ========================================
-応援ボタン
-======================================== */
-
+/* 応援ボタン */
 .cheer-button {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
-
     min-width: 0;
     padding: 0;
-
     background: transparent;
     border: none;
     color: #475569;
-
     font-family: inherit;
 }
-
 /* 応援ラベルと応援数 */
-
 .cheer-text {
     display: flex;
     align-items: center;
     gap: 4px;
-
     white-space: nowrap;
 }
-
 .cheer-label {
     font-size: 13px;
     font-weight: bold;
 }
-
 .cheer-count {
     font-size: 18px;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
-
 /* はるまき画像 */
-
 .cheer-image {
     display: block;
     flex-shrink: 0;
-
     width: 60px;
     height: 60px;
-
     object-fit: contain;
-
     transition:
         transform 0.25s,
         opacity 0.3s;
 }
 
-
-/* ========================================
-   応援ボタンのアニメーション
-======================================== */
-
-/* 応援可能 */
-
+/* 応援ボタンのアニメーション */
 .cheer-button:not(:disabled) {
     cursor: pointer;
 }
-
 /* マウスを乗せたとき */
-
 .cheer-button:not(:disabled):hover .cheer-image {
     transform: translateY(-4px) scale(1.1);
 }
-
 /* クリックしたとき */
-
 .cheer-button:not(:disabled):active .cheer-image {
     transform: scale(0.9);
 }
-
 /* キーボード操作 */
-
 .cheer-button:focus-visible {
     outline: 2px solid #527fae;
     outline-offset: 4px;
     border-radius: 8px;
 }
-
 /* 応援不可 */
-
 .cheer-button[data-can-cheer="false"] {
     cursor: default;
     color: #64748b;
 }
 /* 進行中のタスク一覧 */
-
 .active-tasks {
     margin-bottom: 24px;
 }
