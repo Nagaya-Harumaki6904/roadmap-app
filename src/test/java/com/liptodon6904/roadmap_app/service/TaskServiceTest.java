@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.test.context.ActiveProfiles;
 
 import jakarta.persistence.EntityManager;
 
@@ -17,9 +18,9 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
+@ActiveProfiles("test")
 @Transactional
 class TaskServiceTest {
 
@@ -97,7 +98,7 @@ class TaskServiceTest {
 
     // タスクの削除テスト
     @Test
-    void deleteTaskTast() {
+    void deleteTaskTest() {
         Task task = createTestTask();
         Long taskId = task.getId();
 
@@ -111,7 +112,7 @@ class TaskServiceTest {
 
     // タスクの検索テスト
     @Test
-    void GetTaskTest() {
+    void getTaskTest() {
         Task task = createTestTask();
         Long taskId = task.getId();
 
