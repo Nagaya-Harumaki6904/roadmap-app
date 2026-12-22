@@ -1,9 +1,6 @@
 package com.liptodon6904.roadmap_app.service;
 
-import com.liptodon6904.roadmap_app.entity.Task;
-import com.liptodon6904.roadmap_app.entity.User;
-import com.liptodon6904.roadmap_app.entity.Role;
-import com.liptodon6904.roadmap_app.entity.Priority;
+import com.liptodon6904.roadmap_app.entity.*;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import org.junit.jupiter.api.Test;
@@ -321,6 +318,45 @@ class TaskServiceTest {
         assertFalse(savedTask.isCompleted());
         assertFalse(savedTask.canCheer());
         assertEquals(0, savedTask.getCheerCount());
+    }
+    /** 小タスク名の更新 */
+    @Test
+    void updateSubTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "更新前の小タスク");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+        SubTask subTask = savedTask.getSubTasks().get(0);
+
+        Long subTaskId = subTask.getId();
+        int sortOrder = subTask.getSortOrder();
+
+        // 小タスク名を更新
+        taskService.updateSubTask(
+                taskId,
+                subTaskId,
+                "更新後の小タスク"
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        assertEquals(1, updatedTask.getSubTasks().size());
+
+        SubTask updatedSubTask = updatedTask.getSubTasks().get(0);
+
+        assertEquals(subTaskId, updatedSubTask.getId());
+        assertEquals("更新後の小タスク", updatedSubTask.getTaskName());
+        assertEquals(sortOrder, updatedSubTask.getSortOrder());
+        assertFalse(updatedSubTask.isCompleted());
+        assertFalse(updatedTask.isCompleted());
     }
 
 }
