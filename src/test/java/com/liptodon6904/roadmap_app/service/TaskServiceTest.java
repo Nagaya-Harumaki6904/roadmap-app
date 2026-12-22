@@ -288,5 +288,39 @@ class TaskServiceTest {
         assertFalse(completedTask.canCheer());
         assertEquals(1, completedTask.getCheerCount());
     }
+    /** 期限切れタスクへの応援拒否 */
+    @Test
+    void cheerExpiredTaskTest() {
+        User user = createTestUser();
+
+        Task task = taskService.createTask(
+                user.getId(),
+                "期限切れテストタスク",
+                Priority.H,
+                LocalDateTime.now().minusDays(1),
+                "期限切れタスクの応援テスト"
+        );
+
+        Long taskId = task.getId();
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 期限切れタスクへの応援は拒否される
+        assertThrows(
+                IllegalStateException.class,
+                () -> taskService.cheerTask(taskId)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        assertTrue(savedTask.isExpired());
+        assertFalse(savedTask.isCompleted());
+        assertFalse(savedTask.canCheer());
+        assertEquals(0, savedTask.getCheerCount());
+    }
 
 }
