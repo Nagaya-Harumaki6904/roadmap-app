@@ -384,4 +384,41 @@ class TaskServiceTest {
         assertEquals(1, savedTask.getCheerCount());
     }
 
+    /** 親タスクの手動再開 */
+    @Test
+    void reopenTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        // 応援してから完了状態にする
+        taskService.cheerTask(taskId);
+        taskService.updateTaskStatus(taskId, true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 再開前の状態を確認
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertFalse(completedTask.canCheer());
+
+        // 未完了状態に戻す
+        taskService.updateTaskStatus(taskId, false);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task reopenedTask = taskService.getTask(taskId);
+
+        assertFalse(reopenedTask.isCompleted());
+        assertNull(reopenedTask.getCompletedAt());
+        assertEquals(0, reopenedTask.getTotalSubTaskCount());
+        assertEquals(0, reopenedTask.getProgressPercentage());
+        assertEquals(0, reopenedTask.getProgressLevel());
+        assertTrue(reopenedTask.canCheer());
+        assertEquals(1, reopenedTask.getCheerCount());
+    }
+
 }
