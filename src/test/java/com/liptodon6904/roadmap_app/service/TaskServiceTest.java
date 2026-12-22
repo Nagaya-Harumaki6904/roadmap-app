@@ -420,5 +420,37 @@ class TaskServiceTest {
         assertTrue(reopenedTask.canCheer());
         assertEquals(1, reopenedTask.getCheerCount());
     }
+    /** 小タスクがある場合の手動完了拒否 */
+    @Test
+    void completeTaskWithSubTasksTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "未完了の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 小タスクがある場合は手動完了できない
+        assertThrows(
+                IllegalStateException.class,
+                () -> taskService.updateTaskStatus(taskId, true)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        assertFalse(savedTask.isCompleted());
+        assertNull(savedTask.getCompletedAt());
+        assertEquals(1, savedTask.getTotalSubTaskCount());
+        assertFalse(savedTask.getSubTasks().get(0).isCompleted());
+        assertEquals(0, savedTask.getProgressPercentage());
+        assertEquals(0, savedTask.getProgressLevel());
+        assertEquals(1, savedTask.getCheerCount());
+        assertTrue(savedTask.canCheer());
+    }
 
 }
