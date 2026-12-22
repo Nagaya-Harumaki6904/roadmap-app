@@ -358,5 +358,30 @@ class TaskServiceTest {
         assertFalse(updatedSubTask.isCompleted());
         assertFalse(updatedTask.isCompleted());
     }
+    /** 親タスクの手動完了 */
+    @Test
+    void completeTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        // 完了前に応援する
+        taskService.cheerTask(taskId);
+
+        // 手動で完了状態に変更
+        taskService.updateTaskStatus(taskId, true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        assertTrue(savedTask.isCompleted());
+        assertNotNull(savedTask.getCompletedAt());
+        assertEquals(0, savedTask.getTotalSubTaskCount());
+        assertEquals(100, savedTask.getProgressPercentage());
+        assertEquals(5, savedTask.getProgressLevel());
+        assertFalse(savedTask.canCheer());
+        assertEquals(1, savedTask.getCheerCount());
+    }
 
 }
