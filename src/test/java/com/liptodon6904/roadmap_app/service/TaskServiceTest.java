@@ -554,5 +554,64 @@ class TaskServiceTest {
         assertFalse(savedTask.getSubTasks().get(0).isCompleted());
         assertFalse(savedTask.isCompleted());
     }
+    /** 存在しない小タスクの操作 */
+    @Test
+    void operateNonExistentSubTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "既存の小タスク");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+        Long existingSubTaskId = savedTask.getSubTasks().get(0).getId();
+        Long subTaskId = Long.MAX_VALUE;
+
+        assertNotEquals(existingSubTaskId, subTaskId);
+
+        // 存在しない小タスクの名前更新を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.updateSubTask(
+                        taskId, subTaskId, "不正な更新"
+                )
+        );
+
+        // 存在しない小タスクの状態変更を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.updateSubTaskStatus(
+                        taskId, subTaskId, true
+                )
+        );
+
+        // 存在しない小タスクの削除を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.deleteSubTask(taskId, subTaskId)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        // 既存の小タスクへの影響を確認
+        assertEquals(1, updatedTask.getTotalSubTaskCount());
+
+        SubTask subTask = updatedTask.getSubTasks().get(0);
+
+        assertEquals(existingSubTaskId, subTask.getId());
+        assertEquals("既存の小タスク", subTask.getTaskName());
+        assertFalse(subTask.isCompleted());
+
+        // 親タスクへの影響を確認
+        assertFalse(updatedTask.isCompleted());
+        assertNull(updatedTask.getCompletedAt());
+        assertEquals(0, updatedTask.getProgressPercentage());
+        assertTrue(updatedTask.canCheer());
+    }
 
 }
