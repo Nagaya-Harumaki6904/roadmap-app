@@ -513,5 +513,46 @@ class TaskServiceTest {
         assertEquals("テスト用の説明", savedTask.getDescription());
         assertFalse(savedTask.isCompleted());
     }
+    /** 存在しないタスクの削除 */
+    @Test
+    void deleteNonExistentTaskTest() {
+        Task task = createTestTask();
+        Long existingTaskId = task.getId();
+        Long taskId = Long.MAX_VALUE;
+
+        taskService.addSubTask(existingTaskId, "削除されてはいけない小タスク");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        long taskCount = taskRepository.count();
+
+        assertFalse(taskRepository.existsById(taskId));
+
+        // 存在しないタスクの削除を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.deleteTask(taskId)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // タスク件数と既存タスクの存在を確認
+        assertEquals(taskCount, taskRepository.count());
+        assertTrue(taskRepository.existsById(existingTaskId));
+
+        // 既存タスクと小タスクへの影響を確認
+        Task savedTask = taskService.getTask(existingTaskId);
+
+        assertEquals("テストタスク", savedTask.getTaskName());
+        assertEquals(1, savedTask.getTotalSubTaskCount());
+        assertEquals(
+                "削除されてはいけない小タスク",
+                savedTask.getSubTasks().get(0).getTaskName()
+        );
+        assertFalse(savedTask.getSubTasks().get(0).isCompleted());
+        assertFalse(savedTask.isCompleted());
+    }
 
 }
