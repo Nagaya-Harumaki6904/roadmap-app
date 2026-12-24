@@ -452,5 +452,26 @@ class TaskServiceTest {
         assertEquals(1, savedTask.getCheerCount());
         assertTrue(savedTask.canCheer());
     }
+    /** 存在しないタスクの取得 */
+    @Test
+    void getNonExistentTaskTest() {
+        Long taskId = Long.MAX_VALUE;
+
+        long taskCount = taskRepository.count();
+
+        // 指定したIDが存在しないことを確認
+        assertFalse(taskRepository.existsById(taskId));
+
+        // 存在しないタスクの取得を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.getTask(taskId)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        assertEquals(taskCount, taskRepository.count());
+    }
 
 }
