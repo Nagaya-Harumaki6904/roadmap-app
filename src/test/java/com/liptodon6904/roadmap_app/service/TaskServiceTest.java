@@ -1,6 +1,7 @@
 package com.liptodon6904.roadmap_app.service;
 
 import com.liptodon6904.roadmap_app.entity.*;
+import com.liptodon6904.roadmap_app.repository.SubTaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import org.junit.jupiter.api.Test;
@@ -32,6 +33,9 @@ class TaskServiceTest {
 
     @Autowired
     private EntityManager entityManager;
+
+    @Autowired
+    private SubTaskRepository subTaskRepository;
 
     // テストユーザーの作成
     private User createTestUser() {
@@ -689,6 +693,72 @@ class TaskServiceTest {
         assertNull(updatedTaskB.getCompletedAt());
         assertEquals(0, updatedTaskA.getProgressPercentage());
         assertEquals(0, updatedTaskB.getProgressPercentage());
+    }
+
+    /** 親タスク削除時の小タスク連動削除 */
+    @Test
+    void deleteTaskWithSubTasksTest() {
+        Task taskA = createTestTask();
+        Task taskB = createTestTask();
+
+        Long taskAId = taskA.getId();
+        Long taskBId = taskB.getId();
+
+        taskService.addSubTask(taskAId, "小タスクA-1");
+        taskService.addSubTask(taskAId, "小タスクA-2");
+        taskService.addSubTask(taskAId, "小タスクA-3");
+        taskService.addSubTask(taskBId, "小タスクB-1");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTaskA = taskService.getTask(taskAId);
+        Task savedTaskB = taskService.getTask(taskBId);
+
+        Long subTaskA1Id = savedTaskA.getSubTasks().get(0).getId();
+        Long subTaskA2Id = savedTaskA.getSubTasks().get(1).getId();
+        Long subTaskA3Id = savedTaskA.getSubTasks().get(2).getId();
+        Long subTaskB1Id = savedTaskB.getSubTasks().get(0).getId();
+
+        long taskCount = taskRepository.count();
+        long subTaskCount = subTaskRepository.count();
+
+        // 削除前の件数を確認
+        assertEquals(3, savedTaskA.getTotalSubTaskCount());
+        assertEquals(1, savedTaskB.getTotalSubTaskCount());
+
+        // 親タスクAを削除
+        taskService.deleteTask(taskAId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 親タスクAと小タスクの削除を確認
+        assertFalse(taskRepository.existsById(taskAId));
+        assertFalse(subTaskRepository.existsById(subTaskA1Id));
+        assertFalse(subTaskRepository.existsById(subTaskA2Id));
+        assertFalse(subTaskRepository.existsById(subTaskA3Id));
+
+        // データベース全体の件数を確認
+        assertEquals(taskCount - 1, taskRepository.count());
+        assertEquals(subTaskCount - 3, subTaskRepository.count());
+
+        // 親タスクBへの影響を確認
+        assertTrue(taskRepository.existsById(taskBId));
+        assertTrue(subTaskRepository.existsById(subTaskB1Id));
+
+        Task remainingTask = taskService.getTask(taskBId);
+
+        assertEquals(1, remainingTask.getTotalSubTaskCount());
+        assertEquals(
+                subTaskB1Id,
+                remainingTask.getSubTasks().get(0).getId()
+        );
+        assertEquals(
+                "小タスクB-1",
+                remainingTask.getSubTasks().get(0).getTaskName()
+        );
+        assertFalse(remainingTask.isCompleted());
     }
 
 }
