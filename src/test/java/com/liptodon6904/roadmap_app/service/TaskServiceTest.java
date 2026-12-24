@@ -613,5 +613,82 @@ class TaskServiceTest {
         assertEquals(0, updatedTask.getProgressPercentage());
         assertTrue(updatedTask.canCheer());
     }
+    /** 異なる親タスクの小タスク操作拒否 */
+    @Test
+    void operateOtherTaskSubTaskTest() {
+        Task taskA = createTestTask();
+        Task taskB = createTestTask();
+
+        Long taskAId = taskA.getId();
+        Long taskBId = taskB.getId();
+
+        taskService.addSubTask(taskAId, "小タスクA");
+        taskService.addSubTask(taskBId, "小タスクB");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTaskA = taskService.getTask(taskAId);
+        Task savedTaskB = taskService.getTask(taskBId);
+
+        Long subTaskAId = savedTaskA.getSubTasks().get(0).getId();
+        Long subTaskBId = savedTaskB.getSubTasks().get(0).getId();
+
+        assertNotEquals(taskAId, taskBId);
+        assertNotEquals(subTaskAId, subTaskBId);
+
+        // 異なる親タスクの小タスク名更新を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.updateSubTask(
+                        taskAId, subTaskBId, "不正な更新"
+                )
+        );
+
+        // 異なる親タスクの小タスク状態変更を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.updateSubTaskStatus(
+                        taskAId, subTaskBId, true
+                )
+        );
+
+        // 異なる親タスクの小タスク削除を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.deleteSubTask(taskAId, subTaskBId)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task updatedTaskA = taskService.getTask(taskAId);
+        Task updatedTaskB = taskService.getTask(taskBId);
+
+        // 小タスクの件数を確認
+        assertEquals(1, updatedTaskA.getTotalSubTaskCount());
+        assertEquals(1, updatedTaskB.getTotalSubTaskCount());
+
+        SubTask subTaskA = updatedTaskA.getSubTasks().get(0);
+        SubTask subTaskB = updatedTaskB.getSubTasks().get(0);
+
+        // 小タスクAへの影響を確認
+        assertEquals(subTaskAId, subTaskA.getId());
+        assertEquals("小タスクA", subTaskA.getTaskName());
+        assertFalse(subTaskA.isCompleted());
+
+        // 小タスクBへの影響を確認
+        assertEquals(subTaskBId, subTaskB.getId());
+        assertEquals("小タスクB", subTaskB.getTaskName());
+        assertFalse(subTaskB.isCompleted());
+
+        // 親タスクへの影響を確認
+        assertFalse(updatedTaskA.isCompleted());
+        assertFalse(updatedTaskB.isCompleted());
+        assertNull(updatedTaskA.getCompletedAt());
+        assertNull(updatedTaskB.getCompletedAt());
+        assertEquals(0, updatedTaskA.getProgressPercentage());
+        assertEquals(0, updatedTaskB.getProgressPercentage());
+    }
 
 }
