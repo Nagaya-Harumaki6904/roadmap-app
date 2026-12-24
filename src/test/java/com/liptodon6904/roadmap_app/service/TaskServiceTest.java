@@ -473,5 +473,45 @@ class TaskServiceTest {
 
         assertEquals(taskCount, taskRepository.count());
     }
+    /** 存在しないタスクの更新 */
+    @Test
+    void updateNonExistentTaskTest() {
+        Task task = createTestTask();
+        Long existingTaskId = task.getId();
+        Long taskId = Long.MAX_VALUE;
+
+        entityManager.flush();
+        entityManager.clear();
+
+        long taskCount = taskRepository.count();
+
+        assertFalse(taskRepository.existsById(taskId));
+
+        // 存在しないタスクの更新を拒否
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> taskService.updateTask(
+                        taskId,
+                        "不正な更新",
+                        Priority.L,
+                        LocalDateTime.now().plusDays(30),
+                        "不正な更新内容"
+                )
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        assertEquals(taskCount, taskRepository.count());
+        assertFalse(taskRepository.existsById(taskId));
+
+        // 既存タスクへの影響を確認
+        Task savedTask = taskService.getTask(existingTaskId);
+
+        assertEquals("テストタスク", savedTask.getTaskName());
+        assertEquals(Priority.H, savedTask.getPriority());
+        assertEquals("テスト用の説明", savedTask.getDescription());
+        assertFalse(savedTask.isCompleted());
+    }
 
 }
