@@ -1002,4 +1002,79 @@ class TaskServiceTest {
         assertEquals(lowA.getId(), lowTasks.getFirst().id());
     }
 
+    /** 進行中・期限切れ・完了済みタスクの分類 */
+    @Test
+    void classifyTasksByStatusTest() {
+        User user = createTestUser();
+        Long userId = user.getId();
+
+        LocalDateTime now = LocalDateTime.now();
+
+        // 進行中のタスク
+        Task activeTask = taskService.createTask(
+                userId, "進行中のタスク", Priority.H,
+                now.plusDays(10), "テスト用の説明"
+        );
+
+        // 期限切れの未完了タスク
+        Task expiredTask = taskService.createTask(
+                userId, "期限切れのタスク", Priority.H,
+                now.minusDays(10), "テスト用の説明"
+        );
+
+        // 締切前の完了済みタスク
+        Task completedTask = taskService.createTask(
+                userId, "完了済みのタスク", Priority.H,
+                now.plusDays(5), "テスト用の説明"
+        );
+
+        // 締切を過ぎた完了済みタスク
+        Task expiredCompletedTask = taskService.createTask(
+                userId, "締切経過後の完了済みタスク", Priority.H,
+                now.minusDays(5), "テスト用の説明"
+        );
+
+        taskService.updateTaskStatus(completedTask.getId(), true);
+        taskService.updateTaskStatus(expiredCompletedTask.getId(), true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 各一覧を取得
+        List<TaskListDto> activeTasks =
+                taskService.getActiveTaskDtosByPriority(Priority.H);
+
+        List<TaskListDto> expiredTasks =
+                taskService.getExpiredTaskDtos();
+
+        List<TaskListDto> completedTasks =
+                taskService.getCompletedTaskDtos();
+
+        // 各一覧の件数を確認
+        assertEquals(1, activeTasks.size());
+        assertEquals(1, expiredTasks.size());
+        assertEquals(2, completedTasks.size());
+
+        // 進行中のタスクを確認
+        assertEquals(
+                activeTask.getId(),
+                activeTasks.getFirst().id()
+        );
+
+        // 期限切れタスクを確認
+        assertEquals(
+                expiredTask.getId(),
+                expiredTasks.getFirst().id()
+        );
+
+        // 完了済みタスクのID一覧を取得
+        List<Long> completedTaskIds = completedTasks.stream()
+                .map(TaskListDto::id)
+                .toList();
+
+        // 締切に関係なく完了済み一覧に含まれることを確認
+        assertTrue(completedTaskIds.contains(completedTask.getId()));
+        assertTrue(completedTaskIds.contains(expiredCompletedTask.getId()));
+    }
+
 }
