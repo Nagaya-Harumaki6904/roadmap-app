@@ -8,6 +8,7 @@ import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.dto.TaskForm;
 import com.liptodon6904.roadmap_app.service.TaskService;
+import com.liptodon6904.roadmap_app.repository.SubTaskRepository;
 import jakarta.persistence.EntityManager;
 
 import org.junit.jupiter.api.Test;
@@ -46,6 +47,8 @@ public class AdminTaskControllerTest {
     private UserRepository userRepository;
     @Autowired
     private EntityManager entityManager;
+    @Autowired
+    private SubTaskRepository subTaskRepository;
 
     private User createTestUser() {
         return userRepository.save(new User(
@@ -234,5 +237,65 @@ public class AdminTaskControllerTest {
         assertNull(updatedTask.getCompletedAt());
         assertEquals(0, updatedTask.getProgressPercentage());
         assertTrue(updatedTask.canCheer());
+    }
+    /** 管理者による親タスクの削除 */
+    @Test
+    void deleteTaskTest() throws Exception {
+        Task task = createTestTask();
+        Task otherTask = createTestTask();
+
+        Long taskId = task.getId();
+        Long otherTaskId = otherTask.getId();
+
+        // 削除対象の小タスクを追加
+        taskService.addSubTask(taskId, "削除対象の小タスク1");
+        taskService.addSubTask(taskId, "削除対象の小タスク2");
+
+        // 削除対象外の小タスクを追加
+        taskService.addSubTask(otherTaskId, "削除対象外の小タスク");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+        Task savedOtherTask = taskService.getTask(otherTaskId);
+
+        Long subTaskId1 = savedTask.getSubTasks().getFirst().getId();
+        Long subTaskId2 = savedTask.getSubTasks().getLast().getId();
+        Long otherSubTaskId = savedOtherTask.getSubTasks().getFirst().getId();
+
+        long taskCountBefore = taskRepository.count();
+        long subTaskCountBefore = subTaskRepository.count();
+
+        // 削除リクエスト
+        mockMvc.perform(post("/admin/tasks/{id}/delete", taskId)
+                        .with(user("admin").roles("ADMIN"))
+                        .with(csrf()))
+                .andExpect(status().isFound())
+                .andExpect(redirectedUrl("/tasks"));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 削除対象の確認
+        assertFalse(taskRepository.existsById(taskId));
+        assertFalse(subTaskRepository.existsById(subTaskId1));
+        assertFalse(subTaskRepository.existsById(subTaskId2));
+
+        // 削除後の登録件数を確認
+        assertEquals(taskCountBefore - 1, taskRepository.count());
+        assertEquals(subTaskCountBefore - 2, subTaskRepository.count());
+
+        // 削除対象外のデータが維持されていることを確認
+        assertTrue(taskRepository.existsById(otherTaskId));
+        assertTrue(subTaskRepository.existsById(otherSubTaskId));
+
+        Task remainingTask = taskService.getTask(otherTaskId);
+
+        assertEquals(1, remainingTask.getTotalSubTaskCount());
+        assertEquals(
+                "削除対象外の小タスク",
+                remainingTask.getSubTasks().getFirst().getTaskName()
+        );
     }
 }
