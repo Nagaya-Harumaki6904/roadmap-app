@@ -70,7 +70,6 @@ class AdminSubTaskControllerTest {
         );
     }
     /** 管理者による小タスクの追加 */
-    /** 管理者による小タスクの追加 */
     @Test
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     void addSubTaskTest() throws Exception {
@@ -250,5 +249,129 @@ class AdminSubTaskControllerTest {
         assertEquals(2, updatedTask.getProgressLevel());
         assertEquals(1, updatedTask.getCheerCount());
         assertTrue(updatedTask.canCheer());
+    }
+    /** 管理者による小タスクの完了状態変更 */
+    @Test
+    void updateSubTaskStatusTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "小タスク1");
+        taskService.addSubTask(taskId, "小タスク2");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        Long firstSubTaskId =
+                savedTask.getSubTasks().getFirst().getId();
+
+        Long secondSubTaskId =
+                savedTask.getSubTasks().getLast().getId();
+
+        // 1件目の小タスクを完了させる
+        taskService.updateSubTaskStatus(
+                taskId, firstSubTaskId, true
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 2件目の小タスクを完了させる
+        mockMvc.perform(
+                        patch(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}/status",
+                                taskId,
+                                secondSubTaskId
+                        )
+                                .with(user("admin").roles("ADMIN"))
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("""
+                                    {"completed": true}
+                                    """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(taskId))
+                .andExpect(jsonPath("$.completed").value(true))
+                .andExpect(jsonPath("$.totalSubTaskCount").value(2))
+                .andExpect(jsonPath("$.completedSubTaskCount").value(2))
+                .andExpect(jsonPath("$.progressPercentage").value(100))
+                .andExpect(jsonPath("$.progressLevel").value(5))
+                .andExpect(jsonPath("$.canCheer").value(false))
+                .andExpect(jsonPath("$.cheerCount").value(1))
+                .andExpect(jsonPath("$.subTasks[0].completed").value(true))
+                .andExpect(jsonPath("$.subTasks[1].completed").value(true));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 親タスクの完了状態をDBから確認
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertEquals(2, completedTask.getTotalSubTaskCount());
+        assertEquals(2L, completedTask.getCompletedSubTaskCount());
+        assertEquals(100, completedTask.getProgressPercentage());
+        assertEquals(5, completedTask.getProgressLevel());
+        assertEquals(1, completedTask.getCheerCount());
+        assertFalse(completedTask.canCheer());
+
+        assertTrue(completedTask.getSubTasks().getFirst().isCompleted());
+        assertTrue(completedTask.getSubTasks().getLast().isCompleted());
+
+        // 2件目の小タスクを未完了に戻す
+        mockMvc.perform(
+                        patch(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}/status",
+                                taskId,
+                                secondSubTaskId
+                        )
+                                .with(user("admin").roles("ADMIN"))
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("""
+                                    {"completed": false}
+                                    """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(taskId))
+                .andExpect(jsonPath("$.completed").value(false))
+                .andExpect(jsonPath("$.totalSubTaskCount").value(2))
+                .andExpect(jsonPath("$.completedSubTaskCount").value(1))
+                .andExpect(jsonPath("$.progressPercentage").value(50))
+                .andExpect(jsonPath("$.progressLevel").value(2))
+                .andExpect(jsonPath("$.canCheer").value(true))
+                .andExpect(jsonPath("$.cheerCount").value(1))
+                .andExpect(jsonPath("$.subTasks[0].completed").value(true))
+                .andExpect(jsonPath("$.subTasks[1].completed").value(false));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 親タスクの未完了状態をDBから確認
+        Task reopenedTask = taskService.getTask(taskId);
+
+        assertFalse(reopenedTask.isCompleted());
+        assertNull(reopenedTask.getCompletedAt());
+        assertEquals(2, reopenedTask.getTotalSubTaskCount());
+        assertEquals(1L, reopenedTask.getCompletedSubTaskCount());
+        assertEquals(50, reopenedTask.getProgressPercentage());
+        assertEquals(2, reopenedTask.getProgressLevel());
+        assertEquals(1, reopenedTask.getCheerCount());
+        assertTrue(reopenedTask.canCheer());
+
+        assertTrue(reopenedTask.getSubTasks().getFirst().isCompleted());
+        assertFalse(reopenedTask.getSubTasks().getLast().isCompleted());
+
+        assertEquals(
+                firstSubTaskId,
+                reopenedTask.getSubTasks().getFirst().getId()
+        );
+        assertEquals(
+                secondSubTaskId,
+                reopenedTask.getSubTasks().getLast().getId()
+        );
     }
 }
