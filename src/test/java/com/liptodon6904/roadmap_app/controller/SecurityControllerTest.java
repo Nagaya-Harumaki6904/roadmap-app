@@ -117,4 +117,33 @@ public class SecurityControllerTest {
         assertFalse(savedTask.isCompleted());
         assertEquals(0, savedTask.getCheerCount());
     }
+    /** 一般ユーザーによるタスク削除の拒否 */
+    @Test
+    void generalUserDeleteTaskTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        entityManager.flush();
+        entityManager.clear();
+
+        long countBefore = taskRepository.count();
+        // 一般ユーザーとして削除リクエストを送信
+        mockMvc.perform(
+                post("/admin/tasks/{id}/delete", taskId)
+                        .with(user("viewer").roles("USER"))
+                        .with(csrf()))
+                .andExpect(status().isForbidden());
+        entityManager.flush();
+        entityManager.clear();
+
+        // タスクが削除されていないことを確認
+        assertTrue(taskRepository.existsById(taskId));
+        assertEquals(countBefore, taskRepository.count());
+
+        Task savedTask = taskService.getTask(taskId);
+
+        assertEquals("テストタスク", savedTask.getTaskName());
+        assertFalse(savedTask.isCompleted());
+        assertEquals(0, savedTask.getCheerCount());
+    }
 }
