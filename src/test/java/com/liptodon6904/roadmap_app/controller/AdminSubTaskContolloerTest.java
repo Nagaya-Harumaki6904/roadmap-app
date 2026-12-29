@@ -374,4 +374,119 @@ class AdminSubTaskControllerTest {
                 reopenedTask.getSubTasks().getLast().getId()
         );
     }
+    /** 管理者による小タスクの削除 */
+    @Test
+    void deleteSubTaskTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "完了する小タスク");
+        taskService.addSubTask(taskId, "削除する小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        Long firstSubTaskId =
+                savedTask.getSubTasks().getFirst().getId();
+
+        Long secondSubTaskId =
+                savedTask.getSubTasks().getLast().getId();
+
+        // 1件目の小タスクを完了させる
+        taskService.updateSubTaskStatus(
+                taskId, firstSubTaskId, true
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        long countBefore = subTaskRepository.count();
+
+        // 未完了の小タスクを削除する
+        mockMvc.perform(
+                        delete(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}",
+                                taskId,
+                                secondSubTaskId
+                        )
+                                .with(user("admin").roles("ADMIN"))
+                                .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(
+                        MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").value(taskId))
+                .andExpect(jsonPath("$.completed").value(true))
+                .andExpect(jsonPath("$.totalSubTaskCount").value(1))
+                .andExpect(jsonPath("$.completedSubTaskCount").value(1))
+                .andExpect(jsonPath("$.progressPercentage").value(100))
+                .andExpect(jsonPath("$.progressLevel").value(5))
+                .andExpect(jsonPath("$.canCheer").value(false))
+                .andExpect(jsonPath("$.cheerCount").value(1))
+                .andExpect(jsonPath("$.subTasks.length()").value(1))
+                .andExpect(jsonPath("$.subTasks[0].id").value(firstSubTaskId))
+                .andExpect(jsonPath("$.subTasks[0].completed").value(true));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 削除結果と親タスクの完了状態を確認
+        Task completedTask = taskService.getTask(taskId);
+
+        assertFalse(subTaskRepository.existsById(secondSubTaskId));
+        assertTrue(subTaskRepository.existsById(firstSubTaskId));
+        assertEquals(countBefore - 1, subTaskRepository.count());
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertEquals(1, completedTask.getTotalSubTaskCount());
+        assertEquals(1L, completedTask.getCompletedSubTaskCount());
+        assertEquals(100, completedTask.getProgressPercentage());
+        assertEquals(5, completedTask.getProgressLevel());
+        assertEquals(1, completedTask.getCheerCount());
+        assertFalse(completedTask.canCheer());
+
+        // 最後の小タスクを削除する
+        mockMvc.perform(
+                        delete(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}",
+                                taskId,
+                                firstSubTaskId
+                        )
+                                .with(user("admin").roles("ADMIN"))
+                                .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(taskId))
+                .andExpect(jsonPath("$.completed").value(false))
+                .andExpect(jsonPath("$.totalSubTaskCount").value(0))
+                .andExpect(jsonPath("$.completedSubTaskCount").value(0))
+                .andExpect(jsonPath("$.progressPercentage").value(0))
+                .andExpect(jsonPath("$.progressLevel").value(0))
+                .andExpect(jsonPath("$.canCheer").value(true))
+                .andExpect(jsonPath("$.cheerCount").value(1))
+                .andExpect(jsonPath("$.subTasks.length()").value(0));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 全小タスクの削除と親タスクの未完了状態を確認
+        Task reopenedTask = taskService.getTask(taskId);
+
+        assertFalse(subTaskRepository.existsById(firstSubTaskId));
+        assertFalse(subTaskRepository.existsById(secondSubTaskId));
+        assertEquals(countBefore - 2, subTaskRepository.count());
+
+        assertEquals(taskId, reopenedTask.getId());
+        assertTrue(reopenedTask.getSubTasks().isEmpty());
+        assertFalse(reopenedTask.isCompleted());
+        assertNull(reopenedTask.getCompletedAt());
+        assertEquals(0, reopenedTask.getTotalSubTaskCount());
+        assertEquals(0L, reopenedTask.getCompletedSubTaskCount());
+        assertEquals(0, reopenedTask.getProgressPercentage());
+        assertEquals(0, reopenedTask.getProgressLevel());
+        assertEquals(1, reopenedTask.getCheerCount());
+        assertTrue(reopenedTask.canCheer());
+    }
 }
