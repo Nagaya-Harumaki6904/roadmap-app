@@ -1,4 +1,182 @@
 package com.liptodon6904.roadmap_app.controller;
 
+import com.liptodon6904.roadmap_app.entity.Task;
+import com.liptodon6904.roadmap_app.entity.User;
+import com.liptodon6904.roadmap_app.entity.Priority;
+import com.liptodon6904.roadmap_app.entity.Role;
+import com.liptodon6904.roadmap_app.repository.TaskRepository;
+import com.liptodon6904.roadmap_app.repository.UserRepository;
+import com.liptodon6904.roadmap_app.dto.TaskForm;
+import com.liptodon6904.roadmap_app.service.TaskService;
+import jakarta.persistence.EntityManager;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.UUID;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+@Transactional
 public class AdminTaskControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+    @Autowired
+    private TaskService taskService;
+    @Autowired
+    private TaskRepository taskRepository;
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private EntityManager entityManager;
+
+    private User createTestUser() {
+        return userRepository.save(new User(
+                "test_" + UUID.randomUUID(),
+                null,
+                "dummy-passwowd-hash",
+                Role.ADMIN
+        ));
+    }
+    private Task createTestTask() {
+        User admin = createTestUser();
+        return taskService.createTask(
+                admin.getId(),
+                "テストタスク",
+                Priority.H,
+                LocalDateTime.now().plusDays(10),
+                "テスト用の説明"
+        );
+    }
+
+    /** 管理者による新規登録画面の取得 */
+    @Test
+    void getCreateTaskFormTest() throws Exception {
+        mockMvc.perform(get("/admin/tasks/new")
+                        .with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("tasks/form"))
+                .andExpect(model().attributeExists("taskForm"))
+                .andExpect(model().attribute("editMode", false));
+    }
+    /** 管理者による親タスクの新規登録 */
+    @Test
+    void createTaskTest() throws Exception {
+        User admin = createTestUser();
+
+        Long userId = admin.getId();
+        String username = admin.getUsername();
+        LocalDate deadlineDate = LocalDate.now().plusDays(10);
+        LocalTime deadlineTime = LocalTime.of(18, 0);
+
+        entityManager.flush();
+        entityManager.clear();
+        long countBefore = taskRepository.count();
+
+        // 新規登録リクエスト
+        var result = mockMvc.perform(post("/admin/tasks")
+                        .with(user(username).roles("ADMIN"))
+                        .with(csrf())
+                        .param("taskName", "新規登録テスト")
+                        .param("priority", "H")
+                        .param("deadlineDate", deadlineDate.toString())
+                        .param("deadlineTime", deadlineTime.toString())
+                        .param("description", "新規登録の確認用"))
+                .andExpect(status().isFound())
+                .andExpect(redirectedUrlPattern("/tasks/*"))
+                .andReturn();
+        // リダイレクト先からタスクIDを取得
+        String redirectUrl = result.getResponse().getRedirectedUrl();
+
+        assertNotNull(redirectUrl);
+        Long taskId = Long.valueOf(
+                redirectUrl.substring(redirectUrl.lastIndexOf("/") + 1)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+        // DBへの登録結果を確認
+        assertEquals(countBefore + 1, taskRepository.count());
+        Task savedTask = taskService.getTask(taskId);
+
+        assertEquals("新規登録テスト", savedTask.getTaskName());
+        assertEquals(Priority.H, savedTask.getPriority());
+        assertEquals(
+                LocalDateTime.of(deadlineDate, deadlineTime),
+                savedTask.getDeadline()
+        );
+        assertEquals("新規登録の確認用", savedTask.getDescription());
+        assertEquals(userId, savedTask.getUser().getId());
+
+        assertFalse(savedTask.isCompleted());
+        assertNull(savedTask.getCompletedAt());
+        assertEquals(0, savedTask.getCheerCount());
+        assertEquals(0, savedTask.getTotalSubTaskCount());
+        assertEquals(0, savedTask.getProgressPercentage());
+        assertTrue(savedTask.canCheer());
+    }
+    /** 管理者による編集画面の取得 */
+    @Test
+    void getEditTaskFormTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        // 編集画面へのアクセス
+        var result = mockMvc.perform(
+                        get("/admin/tasks/{id}/edit", taskId)
+                                .with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("tasks/form"))
+                .andExpect(model().attributeExists("taskForm"))
+                .andExpect(model().attribute("taskId", taskId))
+                .andExpect(model().attribute("editMode", true))
+                .andReturn();
+
+        // Modelから編集フォームを取得
+        var modelAndView = result.getModelAndView();
+
+        assertNotNull(modelAndView);
+
+        TaskForm taskForm = assertInstanceOf(
+                TaskForm.class,
+                modelAndView.getModel().get("taskForm")
+        );
+
+        // 編集フォームの初期値を確認
+        assertEquals(savedTask.getTaskName(), taskForm.getTaskName());
+        assertEquals(savedTask.getPriority(), taskForm.getPriority());
+        assertEquals(savedTask.getDescription(), taskForm.getDescription());
+
+        assertEquals(
+                savedTask.getDeadline().toLocalDate(),
+                taskForm.getDeadlineDate()
+        );
+
+        assertEquals(
+                savedTask.getDeadline().toLocalTime(),
+                taskForm.getDeadlineTime()
+        );
+    }
 }
