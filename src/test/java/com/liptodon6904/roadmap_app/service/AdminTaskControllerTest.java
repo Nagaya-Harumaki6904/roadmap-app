@@ -6,6 +6,7 @@ import com.liptodon6904.roadmap_app.entity.Priority;
 import com.liptodon6904.roadmap_app.entity.Role;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
+import com.liptodon6904.roadmap_app.dto.TaskForm;
 import jakarta.persistence.EntityManager;
 
 import org.junit.jupiter.api.Test;
@@ -52,6 +53,16 @@ public class AdminTaskControllerTest {
                 "dummy-passwowd-hash",
                 Role.ADMIN
         ));
+    }
+    private Task createTestTask() {
+        User admin = createTestUser();
+        return taskService.createTask(
+                admin.getId(),
+                "テストタスク",
+                Priority.H,
+                LocalDateTime.now().plusDays(10),
+                "テスト用の説明"
+        );
     }
 
     /** 管理者による新規登録画面の取得 */
@@ -119,5 +130,52 @@ public class AdminTaskControllerTest {
         assertEquals(0, savedTask.getTotalSubTaskCount());
         assertEquals(0, savedTask.getProgressPercentage());
         assertTrue(savedTask.canCheer());
+    }
+    /** 管理者による編集画面の取得 */
+    @Test
+    void getEditTaskFormTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        // 編集画面へのアクセス
+        var result = mockMvc.perform(
+                        get("/admin/tasks/{id}/edit", taskId)
+                                .with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("tasks/form"))
+                .andExpect(model().attributeExists("taskForm"))
+                .andExpect(model().attribute("taskId", taskId))
+                .andExpect(model().attribute("editMode", true))
+                .andReturn();
+
+        // Modelから編集フォームを取得
+        var modelAndView = result.getModelAndView();
+
+        assertNotNull(modelAndView);
+
+        TaskForm taskForm = assertInstanceOf(
+                TaskForm.class,
+                modelAndView.getModel().get("taskForm")
+        );
+
+        // 編集フォームの初期値を確認
+        assertEquals(savedTask.getTaskName(), taskForm.getTaskName());
+        assertEquals(savedTask.getPriority(), taskForm.getPriority());
+        assertEquals(savedTask.getDescription(), taskForm.getDescription());
+
+        assertEquals(
+                savedTask.getDeadline().toLocalDate(),
+                taskForm.getDeadlineDate()
+        );
+
+        assertEquals(
+                savedTask.getDeadline().toLocalTime(),
+                taskForm.getDeadlineTime()
+        );
     }
 }
