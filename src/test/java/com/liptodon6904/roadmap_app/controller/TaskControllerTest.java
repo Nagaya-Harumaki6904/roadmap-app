@@ -4,6 +4,7 @@ import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import com.liptodon6904.roadmap_app.entity.Task;
 import com.liptodon6904.roadmap_app.entity.User;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
+import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import com.liptodon6904.roadmap_app.entity.Priority;
 import com.liptodon6904.roadmap_app.entity.Role;
 import com.liptodon6904.roadmap_app.service.TaskService;
@@ -38,6 +39,8 @@ public class TaskControllerTest {
     private UserRepository userRepository;
     @Autowired
     private EntityManager entityManager;
+    @Autowired
+    private TaskRepository taskRepository;
 
     private User createTestUser() {
         return userRepository.save(new User(
@@ -118,5 +121,17 @@ public class TaskControllerTest {
                 "テスト用の小タスク",
                 dto.subTasks().getFirst().taskName()
         );
+    }
+    /** 存在しないタスクの詳細取得 */
+    @Test
+    void getNonExistentTaskDetailTest() throws Exception {
+        Long taskId = Long.MAX_VALUE;
+
+        // 指定したIDが存在しないことを確認
+        assertFalse(taskRepository.existsById(taskId));
+
+        // 存在しないタスクへのアクセス
+        mockMvc.perform(get("/tasks/{id}", taskId))
+                .andExpect(status().isNotFound());
     }
 }
