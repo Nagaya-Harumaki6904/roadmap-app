@@ -27,4 +27,19 @@ public class TaskControllerTest {
                 .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/tasks"));
     }
+
+    /** タスク一覧画面の取得 */
+    @Test
+    void getTaskListTest() throws Exception {
+        mockMvc.perform(get("/tasks"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("tasks/list"))
+                .andExpect(model().attributeExists(
+                        "highTasks",
+                        "mediumTasks",
+                        "lowTasks",
+                        "expiredTasks",
+                        "completedTasks"
+                ));
+    }
 }
