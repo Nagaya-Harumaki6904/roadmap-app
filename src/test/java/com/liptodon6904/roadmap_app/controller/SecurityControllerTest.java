@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -31,4 +32,17 @@ public class SecurityControllerTest {
                 .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/login"));
     }
+    /** 一般ユーザーによる管理画面へのアクセス制限 */
+    @Test
+    void generalUserAdminAccessTest() throws Exception {
+        // 新規登録画面へのアクセス
+        mockMvc.perform(get("/admin/tasks/new")
+                        .with(user("viewer").roles("USER")))
+                .andExpect(status().isForbidden());
+        // 編集画面へのアクセス
+        mockMvc.perform(get("/admin/tasks/{id}/edit", 1L)
+                        .with(user("viewer").roles("USER")))
+                .andExpect(status().isForbidden());
+    }
+
 }
