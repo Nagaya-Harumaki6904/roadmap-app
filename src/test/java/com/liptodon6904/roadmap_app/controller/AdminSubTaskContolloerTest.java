@@ -154,4 +154,101 @@ class AdminSubTaskControllerTest {
             userRepository.deleteById(admin.getId());
         }
     }
+    /** 管理者による小タスクの名称変更 */
+    @Test
+    void updateSubTaskTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "更新前の小タスク");
+        taskService.addSubTask(taskId, "変更対象外の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        Long subTaskId =
+                savedTask.getSubTasks().getFirst().getId();
+
+        Long otherSubTaskId =
+                savedTask.getSubTasks().getLast().getId();
+
+        int sortOrder =
+                savedTask.getSubTasks().getFirst().getSortOrder();
+
+        // 更新対象の小タスクを完了させる
+        taskService.updateSubTaskStatus(taskId, subTaskId, true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        long countBefore = subTaskRepository.count();
+
+        // 小タスク名称変更リクエスト
+        mockMvc.perform(
+                        patch(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}",
+                                taskId,
+                                subTaskId
+                        )
+                                .with(user("admin").roles("ADMIN"))
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("""
+                                    {"taskName": "更新後の小タスク"}
+                                    """))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(
+                        MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").value(taskId))
+                .andExpect(jsonPath("$.completed").value(false))
+                .andExpect(jsonPath("$.totalSubTaskCount").value(2))
+                .andExpect(jsonPath("$.completedSubTaskCount").value(1))
+                .andExpect(jsonPath("$.progressPercentage").value(50))
+                .andExpect(jsonPath("$.progressLevel").value(2))
+                .andExpect(jsonPath("$.cheerCount").value(1))
+                .andExpect(jsonPath("$.canCheer").value(true))
+                .andExpect(jsonPath("$.subTasks[0].id").value(subTaskId))
+                .andExpect(jsonPath("$.subTasks[0].taskName")
+                        .value("更新後の小タスク"))
+                .andExpect(jsonPath("$.subTasks[0].completed").value(true))
+                .andExpect(jsonPath("$.subTasks[0].sortOrder").value(sortOrder))
+                .andExpect(jsonPath("$.subTasks[1].id").value(otherSubTaskId))
+                .andExpect(jsonPath("$.subTasks[1].taskName")
+                        .value("変更対象外の小タスク"))
+                .andExpect(jsonPath("$.subTasks[1].completed").value(false));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // DBへの反映を確認
+        Task updatedTask = taskService.getTask(taskId);
+
+        assertEquals(countBefore, subTaskRepository.count());
+        assertEquals(2, updatedTask.getTotalSubTaskCount());
+        assertEquals(1L, updatedTask.getCompletedSubTaskCount());
+
+        var updatedSubTask = updatedTask.getSubTasks().getFirst();
+        var otherSubTask = updatedTask.getSubTasks().getLast();
+
+        assertEquals(subTaskId, updatedSubTask.getId());
+        assertEquals("更新後の小タスク", updatedSubTask.getTaskName());
+        assertEquals(sortOrder, updatedSubTask.getSortOrder());
+        assertTrue(updatedSubTask.isCompleted());
+
+        // 変更対象外の小タスクを確認
+        assertEquals(otherSubTaskId, otherSubTask.getId());
+        assertEquals("変更対象外の小タスク", otherSubTask.getTaskName());
+        assertFalse(otherSubTask.isCompleted());
+
+        // 親タスクの状態が維持されていることを確認
+        assertFalse(updatedTask.isCompleted());
+        assertNull(updatedTask.getCompletedAt());
+        assertEquals(50, updatedTask.getProgressPercentage());
+        assertEquals(2, updatedTask.getProgressLevel());
+        assertEquals(1, updatedTask.getCheerCount());
+        assertTrue(updatedTask.canCheer());
+    }
 }
