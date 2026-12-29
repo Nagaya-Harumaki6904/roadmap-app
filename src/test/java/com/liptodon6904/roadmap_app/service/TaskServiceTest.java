@@ -1,6 +1,7 @@
 package com.liptodon6904.roadmap_app.service;
 
 import com.liptodon6904.roadmap_app.entity.*;
+import com.liptodon6904.roadmap_app.dto.TaskListDto;
 import com.liptodon6904.roadmap_app.repository.SubTaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
@@ -14,6 +15,7 @@ import jakarta.persistence.EntityManager;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -924,6 +926,80 @@ class TaskServiceTest {
         assertEquals(0, updatedTask.getProgressLevel());
         assertTrue(updatedTask.canCheer());
         assertEquals(1, updatedTask.getCheerCount());
+    }
+    /** 優先度別のタスク取得と締切順の確認 */
+    @Test
+    void getActiveTasksByPriorityTest() {
+        User user = createTestUser();
+        Long userId = user.getId();
+
+        LocalDateTime now = LocalDateTime.now();
+
+        // あえて締切順ではない順序で登録
+        Task highA = taskService.createTask(
+                userId, "高優先度A", Priority.H,
+                now.plusDays(10), "テスト用の説明"
+        );
+
+        Task mediumA = taskService.createTask(
+                userId, "中優先度A", Priority.M,
+                now.plusDays(5), "テスト用の説明"
+        );
+
+        Task highB = taskService.createTask(
+                userId, "高優先度B", Priority.H,
+                now.plusDays(3), "テスト用の説明"
+        );
+
+        Task lowA = taskService.createTask(
+                userId, "低優先度A", Priority.L,
+                now.plusDays(1), "テスト用の説明"
+        );
+
+        Task highC = taskService.createTask(
+                userId, "高優先度C", Priority.H,
+                now.plusDays(7), "テスト用の説明"
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 優先度別にDTOを取得
+        List<TaskListDto> highTasks =
+                taskService.getActiveTaskDtosByPriority(Priority.H);
+
+        List<TaskListDto> mediumTasks =
+                taskService.getActiveTaskDtosByPriority(Priority.M);
+
+        List<TaskListDto> lowTasks =
+                taskService.getActiveTaskDtosByPriority(Priority.L);
+
+        // 優先度別の件数を確認
+        assertEquals(3, highTasks.size());
+        assertEquals(1, mediumTasks.size());
+        assertEquals(1, lowTasks.size());
+
+        // 優先度による分類を確認
+        assertTrue(highTasks.stream()
+                .allMatch(t -> t.priority() == Priority.H));
+
+        assertTrue(mediumTasks.stream()
+                .allMatch(t -> t.priority() == Priority.M));
+
+        assertTrue(lowTasks.stream()
+                .allMatch(t -> t.priority() == Priority.L));
+
+        // 高優先度タスクの締切順を確認
+        assertEquals(
+                List.of(highB.getId(), highC.getId(), highA.getId()),
+                highTasks.stream()
+                        .map(TaskListDto::id)
+                        .toList()
+        );
+
+        // 中・低優先度タスクの取得結果を確認
+        assertEquals(mediumA.getId(), mediumTasks.getFirst().id());
+        assertEquals(lowA.getId(), lowTasks.getFirst().id());
     }
 
 }
