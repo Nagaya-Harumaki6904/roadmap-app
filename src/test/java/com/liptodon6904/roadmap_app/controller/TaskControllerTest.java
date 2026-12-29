@@ -175,4 +175,47 @@ public class TaskControllerTest {
         assertFalse(savedTask.isCompleted());
         assertTrue(savedTask.canCheer());
     }
+
+    /** 期限切れタスクへの応援拒否 */
+    @Test
+    void cheerExpiredTaskTest() throws Exception {
+        User user = createTestUser();
+
+        Task task = taskService.createTask(
+                user.getId(),
+                "期限切れのテストタスク",
+                Priority.H,
+                LocalDateTime.now().minusDays(1),
+                "テスト用の説明"
+        );
+
+        Long taskId = task.getId();
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 応援前の状態を確認
+        Task expiredTask = taskService.getTask(taskId);
+
+        assertTrue(expiredTask.isExpired());
+        assertFalse(expiredTask.isCompleted());
+        assertFalse(expiredTask.canCheer());
+        assertEquals(0, expiredTask.getCheerCount());
+
+        // 期限切れタスクへの応援
+        mockMvc.perform(post("/tasks/{id}/cheer", taskId)
+                        .with(csrf()))
+                .andExpect(status().isConflict());
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 応援数とタスク状態が変化していないことを確認
+        Task savedTask = taskService.getTask(taskId);
+
+        assertEquals(0, savedTask.getCheerCount());
+        assertTrue(savedTask.isExpired());
+        assertFalse(savedTask.isCompleted());
+        assertFalse(savedTask.canCheer());
+    }
 }
