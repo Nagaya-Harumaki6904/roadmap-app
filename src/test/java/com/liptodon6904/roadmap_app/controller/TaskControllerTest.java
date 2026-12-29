@@ -218,4 +218,43 @@ public class TaskControllerTest {
         assertFalse(savedTask.isCompleted());
         assertFalse(savedTask.canCheer());
     }
+    /** 完了済みタスクへの応援拒否 */
+    @Test
+    void cheerCompletedTaskTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        // 応援してからタスクを完了
+        taskService.cheerTask(taskId);
+        taskService.updateTaskStatus(taskId, true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 応援前の状態を確認
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertFalse(completedTask.canCheer());
+        assertEquals(1, completedTask.getCheerCount());
+
+        // 完了済みタスクへの応援
+        mockMvc.perform(post("/tasks/{id}/cheer", taskId)
+                        .with(csrf()))
+                .andExpect(status().isConflict());
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 応援数とタスク状態が変化していないことを確認
+        Task savedTask = taskService.getTask(taskId);
+
+        assertTrue(savedTask.isCompleted());
+        assertNotNull(savedTask.getCompletedAt());
+        assertFalse(savedTask.isExpired());
+        assertFalse(savedTask.canCheer());
+        assertEquals(1, savedTask.getCheerCount());
+        assertEquals(100, savedTask.getProgressPercentage());
+    }
 }
