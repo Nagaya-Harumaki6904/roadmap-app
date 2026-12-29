@@ -760,5 +760,50 @@ class TaskServiceTest {
         );
         assertFalse(remainingTask.isCompleted());
     }
+    /** 完了済みタスクへの小タスク追加 */
+    @Test
+    void addSubTaskToCompletedTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        // 応援してから親タスクを完了させる
+        taskService.cheerTask(taskId);
+        taskService.updateTaskStatus(taskId, true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 小タスク追加前の状態を確認
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertEquals(0, completedTask.getTotalSubTaskCount());
+        assertFalse(completedTask.canCheer());
+
+        // 完了済みタスクに小タスクを追加
+        taskService.addSubTask(taskId, "追加の小タスク");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        // 小タスクの確認
+        assertEquals(1, updatedTask.getTotalSubTaskCount());
+
+        SubTask subTask = updatedTask.getSubTasks().get(0);
+
+        assertEquals("追加の小タスク", subTask.getTaskName());
+        assertFalse(subTask.isCompleted());
+
+        // 親タスクの状態を確認
+        assertFalse(updatedTask.isCompleted());
+        assertNull(updatedTask.getCompletedAt());
+        assertEquals(0, updatedTask.getProgressPercentage());
+        assertEquals(0, updatedTask.getProgressLevel());
+        assertTrue(updatedTask.canCheer());
+        assertEquals(1, updatedTask.getCheerCount());
+    }
 
 }
