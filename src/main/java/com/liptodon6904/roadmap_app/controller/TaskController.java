@@ -24,7 +24,7 @@ public class TaskController {
 
     @GetMapping
     public String index() {
-        return "redirect/tasks";
+        return "redirect:/tasks";
     }
 
     @GetMapping("/tasks")

@@ -1,3 +1,6 @@
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/RoadmapAppApplicationTests.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/controller/AdminSubTaskContolloerTest.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/controller/AdminTaskControllerTest.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/controller/TaskControllerTest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/service/TaskServiceTest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/tools/PasswordGenerator.java

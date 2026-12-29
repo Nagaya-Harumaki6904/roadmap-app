@@ -1,3 +1,6 @@
+com/liptodon6904/roadmap_app/controller/AdminTaskControllerTest.class
+com/liptodon6904/roadmap_app/tools/PasswordGenerator.class
+com/liptodon6904/roadmap_app/controller/AdminSubTaskContolloerTest.class
 com/liptodon6904/roadmap_app/service/TaskServiceTest.class
 com/liptodon6904/roadmap_app/RoadmapAppApplicationTests.class
-com/liptodon6904/roadmap_app/tools/PasswordGenerator.class
+com/liptodon6904/roadmap_app/controller/TaskControllerTest.class
