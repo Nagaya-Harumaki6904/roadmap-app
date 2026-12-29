@@ -2,6 +2,7 @@ package com.liptodon6904.roadmap_app.service;
 
 import com.liptodon6904.roadmap_app.entity.*;
 import com.liptodon6904.roadmap_app.dto.TaskListDto;
+import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import com.liptodon6904.roadmap_app.repository.SubTaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
@@ -1075,6 +1076,92 @@ class TaskServiceTest {
         // 締切に関係なく完了済み一覧に含まれることを確認
         assertTrue(completedTaskIds.contains(completedTask.getId()));
         assertTrue(completedTaskIds.contains(expiredCompletedTask.getId()));
+    }
+    /** タスク詳細DTOへの変換 */
+    @Test
+    void getTaskDetailDtoTest() {
+        User user = createTestUser();
+
+        LocalDateTime deadline =
+                LocalDateTime.now().plusDays(10).withNano(0);
+
+        Task task = taskService.createTask(
+                user.getId(),
+                "DTO変換テスト",
+                Priority.M,
+                deadline,
+                "DTO変換確認用の説明"
+        );
+
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "完了済みの小タスク");
+        taskService.addSubTask(taskId, "未完了の小タスク");
+
+        taskService.cheerTask(taskId);
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        Long firstSubTaskId =
+                savedTask.getSubTasks().getFirst().getId();
+
+        Long secondSubTaskId =
+                savedTask.getSubTasks().getLast().getId();
+
+        taskService.updateSubTaskStatus(
+                taskId, firstSubTaskId, true
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 詳細DTOを取得
+        TaskDetailDto dto = taskService.getTaskDetailDto(taskId);
+
+        // 基本情報
+        assertEquals(taskId, dto.id());
+        assertEquals("DTO変換テスト", dto.taskName());
+        assertEquals(Priority.M, dto.priority());
+        assertEquals(deadline, dto.deadline());
+        assertEquals("DTO変換確認用の説明", dto.description());
+
+        // タスクの状態
+        assertFalse(dto.completed());
+        assertFalse(dto.expired());
+        assertTrue(dto.canCheer());
+
+        // 応援数と進捗情報
+        assertEquals(2, dto.cheerCount());
+        assertEquals(50, dto.progressPercentage());
+        assertEquals(2, dto.progressLevel());
+        assertEquals(2, dto.totalSubTaskCount());
+        assertEquals(1L, dto.completedSubTaskCount());
+
+        // 小タスクの件数
+        assertEquals(2, dto.subTasks().size());
+
+        // 1件目の小タスク
+        var firstSubTask = dto.subTasks().getFirst();
+
+        assertEquals(firstSubTaskId, firstSubTask.id());
+        assertEquals("完了済みの小タスク", firstSubTask.taskName());
+        assertTrue(firstSubTask.completed());
+
+        // 2件目の小タスク
+        var secondSubTask = dto.subTasks().getLast();
+
+        assertEquals(secondSubTaskId, secondSubTask.id());
+        assertEquals("未完了の小タスク", secondSubTask.taskName());
+        assertFalse(secondSubTask.completed());
+
+        // 小タスクの並び順
+        assertTrue(
+                firstSubTask.sortOrder() < secondSubTask.sortOrder()
+        );
     }
 
 }
