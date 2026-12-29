@@ -156,7 +156,7 @@ class TaskServiceTest {
         entityManager.clear();
 
         Task foundTask = taskService.getTask(taskId);
-        Long subTaskId = foundTask.getSubTasks().get(0).getId();
+        Long subTaskId = foundTask.getSubTasks().getFirst().getId();
 
         taskService.deleteSubTask(taskId, subTaskId);
 
@@ -335,7 +335,7 @@ class TaskServiceTest {
         entityManager.clear();
 
         Task savedTask = taskService.getTask(taskId);
-        SubTask subTask = savedTask.getSubTasks().get(0);
+        SubTask subTask = savedTask.getSubTasks().getFirst();
 
         Long subTaskId = subTask.getId();
         int sortOrder = subTask.getSortOrder();
@@ -354,7 +354,7 @@ class TaskServiceTest {
 
         assertEquals(1, updatedTask.getSubTasks().size());
 
-        SubTask updatedSubTask = updatedTask.getSubTasks().get(0);
+        SubTask updatedSubTask = updatedTask.getSubTasks().getFirst();
 
         assertEquals(subTaskId, updatedSubTask.getId());
         assertEquals("更新後の小タスク", updatedSubTask.getTaskName());
@@ -450,7 +450,7 @@ class TaskServiceTest {
         assertFalse(savedTask.isCompleted());
         assertNull(savedTask.getCompletedAt());
         assertEquals(1, savedTask.getTotalSubTaskCount());
-        assertFalse(savedTask.getSubTasks().get(0).isCompleted());
+        assertFalse(savedTask.getSubTasks().getFirst().isCompleted());
         assertEquals(0, savedTask.getProgressPercentage());
         assertEquals(0, savedTask.getProgressLevel());
         assertEquals(1, savedTask.getCheerCount());
@@ -553,9 +553,9 @@ class TaskServiceTest {
         assertEquals(1, savedTask.getTotalSubTaskCount());
         assertEquals(
                 "削除されてはいけない小タスク",
-                savedTask.getSubTasks().get(0).getTaskName()
+                savedTask.getSubTasks().getFirst().getTaskName()
         );
-        assertFalse(savedTask.getSubTasks().get(0).isCompleted());
+        assertFalse(savedTask.getSubTasks().getFirst().isCompleted());
         assertFalse(savedTask.isCompleted());
     }
     /** 存在しない小タスクの操作 */
@@ -570,10 +570,10 @@ class TaskServiceTest {
         entityManager.clear();
 
         Task savedTask = taskService.getTask(taskId);
-        Long existingSubTaskId = savedTask.getSubTasks().get(0).getId();
+        Long existingSubTaskId = savedTask.getSubTasks().getFirst().getId();
         Long subTaskId = Long.MAX_VALUE;
 
-        assertNotEquals(existingSubTaskId, subTaskId);
+        assertNotEquals(subTaskId, existingSubTaskId);
 
         // 存在しない小タスクの名前更新を拒否
         assertThrows(
@@ -605,7 +605,7 @@ class TaskServiceTest {
         // 既存の小タスクへの影響を確認
         assertEquals(1, updatedTask.getTotalSubTaskCount());
 
-        SubTask subTask = updatedTask.getSubTasks().get(0);
+        SubTask subTask = updatedTask.getSubTasks().getFirst();
 
         assertEquals(existingSubTaskId, subTask.getId());
         assertEquals("既存の小タスク", subTask.getTaskName());
@@ -635,8 +635,8 @@ class TaskServiceTest {
         Task savedTaskA = taskService.getTask(taskAId);
         Task savedTaskB = taskService.getTask(taskBId);
 
-        Long subTaskAId = savedTaskA.getSubTasks().get(0).getId();
-        Long subTaskBId = savedTaskB.getSubTasks().get(0).getId();
+        Long subTaskAId = savedTaskA.getSubTasks().getFirst().getId();
+        Long subTaskBId = savedTaskB.getSubTasks().getFirst().getId();
 
         assertNotEquals(taskAId, taskBId);
         assertNotEquals(subTaskAId, subTaskBId);
@@ -673,8 +673,8 @@ class TaskServiceTest {
         assertEquals(1, updatedTaskA.getTotalSubTaskCount());
         assertEquals(1, updatedTaskB.getTotalSubTaskCount());
 
-        SubTask subTaskA = updatedTaskA.getSubTasks().get(0);
-        SubTask subTaskB = updatedTaskB.getSubTasks().get(0);
+        SubTask subTaskA = updatedTaskA.getSubTasks().getFirst();
+        SubTask subTaskB = updatedTaskB.getSubTasks().getFirst();
 
         // 小タスクAへの影響を確認
         assertEquals(subTaskAId, subTaskA.getId());
@@ -718,7 +718,7 @@ class TaskServiceTest {
         Long subTaskA1Id = savedTaskA.getSubTasks().get(0).getId();
         Long subTaskA2Id = savedTaskA.getSubTasks().get(1).getId();
         Long subTaskA3Id = savedTaskA.getSubTasks().get(2).getId();
-        Long subTaskB1Id = savedTaskB.getSubTasks().get(0).getId();
+        Long subTaskB1Id = savedTaskB.getSubTasks().getFirst().getId();
 
         long taskCount = taskRepository.count();
         long subTaskCount = subTaskRepository.count();
@@ -752,11 +752,11 @@ class TaskServiceTest {
         assertEquals(1, remainingTask.getTotalSubTaskCount());
         assertEquals(
                 subTaskB1Id,
-                remainingTask.getSubTasks().get(0).getId()
+                remainingTask.getSubTasks().getFirst().getId()
         );
         assertEquals(
                 "小タスクB-1",
-                remainingTask.getSubTasks().get(0).getTaskName()
+                remainingTask.getSubTasks().getFirst().getTaskName()
         );
         assertFalse(remainingTask.isCompleted());
     }
@@ -792,7 +792,7 @@ class TaskServiceTest {
         // 小タスクの確認
         assertEquals(1, updatedTask.getTotalSubTaskCount());
 
-        SubTask subTask = updatedTask.getSubTasks().get(0);
+        SubTask subTask = updatedTask.getSubTasks().getFirst();
 
         assertEquals("追加の小タスク", subTask.getTaskName());
         assertFalse(subTask.isCompleted());
@@ -803,6 +803,70 @@ class TaskServiceTest {
         assertEquals(0, updatedTask.getProgressPercentage());
         assertEquals(0, updatedTask.getProgressLevel());
         assertTrue(updatedTask.canCheer());
+        assertEquals(1, updatedTask.getCheerCount());
+    }
+    /** 小タスク削除による親タスクの自動完了 */
+    @Test
+    void completeTaskByDeletingSubTaskTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "完了する小タスク");
+        taskService.addSubTask(taskId, "削除する小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        Long completedSubTaskId =
+                savedTask.getSubTasks().get(0).getId();
+        Long deletedSubTaskId =
+                savedTask.getSubTasks().get(1).getId();
+
+        // 1件目の小タスクを完了させる
+        taskService.updateSubTaskStatus(
+                taskId, completedSubTaskId, true
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 削除前の状態を確認
+        Task beforeTask = taskService.getTask(taskId);
+
+        assertFalse(beforeTask.isCompleted());
+        assertNull(beforeTask.getCompletedAt());
+        assertEquals(2, beforeTask.getTotalSubTaskCount());
+        assertEquals(1L, beforeTask.getCompletedSubTaskCount());
+        assertEquals(50, beforeTask.getProgressPercentage());
+        assertTrue(beforeTask.canCheer());
+
+        // 未完了の小タスクを削除
+        taskService.deleteSubTask(taskId, deletedSubTaskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        // 小タスクの状態を確認
+        assertFalse(subTaskRepository.existsById(deletedSubTaskId));
+        assertEquals(1, updatedTask.getTotalSubTaskCount());
+        assertEquals(1L, updatedTask.getCompletedSubTaskCount());
+
+        SubTask remainingSubTask = updatedTask.getSubTasks().getFirst();
+
+        assertEquals(completedSubTaskId, remainingSubTask.getId());
+        assertTrue(remainingSubTask.isCompleted());
+
+        // 親タスクの自動完了を確認
+        assertTrue(updatedTask.isCompleted());
+        assertNotNull(updatedTask.getCompletedAt());
+        assertEquals(100, updatedTask.getProgressPercentage());
+        assertEquals(5, updatedTask.getProgressLevel());
+        assertFalse(updatedTask.canCheer());
         assertEquals(1, updatedTask.getCheerCount());
     }
 
