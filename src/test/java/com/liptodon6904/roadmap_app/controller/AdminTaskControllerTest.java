@@ -179,4 +179,60 @@ public class AdminTaskControllerTest {
                 taskForm.getDeadlineTime()
         );
     }
+    /** 管理者による親タスクの編集 */
+    @Test
+    void updateTaskTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+        Long userId = task.getUser().getId();
+
+        // 更新前に応援を1回行う
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        long countBefore = taskRepository.count();
+
+        LocalDate deadlineDate = LocalDate.now().plusDays(20);
+        LocalTime deadlineTime = LocalTime.of(20, 30);
+
+        // 編集リクエスト
+        mockMvc.perform(post("/admin/tasks/{id}/edit", taskId)
+                        .with(user("admin").roles("ADMIN"))
+                        .with(csrf())
+                        .param("taskName", "更新後のタスク")
+                        .param("priority", "L")
+                        .param("deadlineDate", deadlineDate.toString())
+                        .param("deadlineTime", deadlineTime.toString())
+                        .param("description", "更新後の説明"))
+                .andExpect(status().isFound())
+                .andExpect(redirectedUrl("/tasks/" + taskId));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // DBへの更新結果を確認
+        Task updatedTask = taskService.getTask(taskId);
+
+        assertEquals(countBefore, taskRepository.count());
+        assertEquals(taskId, updatedTask.getId());
+        assertEquals(userId, updatedTask.getUser().getId());
+
+        assertEquals("更新後のタスク", updatedTask.getTaskName());
+        assertEquals(Priority.L, updatedTask.getPriority());
+        assertEquals("更新後の説明", updatedTask.getDescription());
+
+        assertEquals(
+                LocalDateTime.of(deadlineDate, deadlineTime),
+                updatedTask.getDeadline()
+        );
+
+        // 編集対象外の情報が維持されていることを確認
+        assertEquals(1, updatedTask.getCheerCount());
+        assertFalse(updatedTask.isCompleted());
+        assertNull(updatedTask.getCompletedAt());
+        assertEquals(0, updatedTask.getProgressPercentage());
+        assertTrue(updatedTask.canCheer());
+    }
 }
