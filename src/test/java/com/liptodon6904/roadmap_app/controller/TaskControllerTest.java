@@ -16,6 +16,8 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.MediaType;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -133,5 +135,44 @@ public class TaskControllerTest {
         // 存在しないタスクへのアクセス
         mockMvc.perform(get("/tasks/{id}", taskId))
                 .andExpect(status().isNotFound());
+    }
+    /** 応援ボタンの正常処理 */
+    @Test
+    void cheerTaskTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 応援前の状態を確認
+        assertEquals(0, taskService.getTask(taskId).getCheerCount());
+
+        // 1回目の応援
+        mockMvc.perform(post("/tasks/{id}/cheer", taskId)
+                        .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(
+                        MediaType.APPLICATION_JSON
+                ))
+                .andExpect(jsonPath("$.taskId").value(taskId))
+                .andExpect(jsonPath("$.cheerCount").value(1));
+
+        // 2回目の応援
+        mockMvc.perform(post("/tasks/{id}/cheer", taskId)
+                        .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.taskId").value(taskId))
+                .andExpect(jsonPath("$.cheerCount").value(2));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // DBに保存された応援数を確認
+        Task savedTask = taskService.getTask(taskId);
+
+        assertEquals(2, savedTask.getCheerCount());
+        assertFalse(savedTask.isCompleted());
+        assertTrue(savedTask.canCheer());
     }
 }
