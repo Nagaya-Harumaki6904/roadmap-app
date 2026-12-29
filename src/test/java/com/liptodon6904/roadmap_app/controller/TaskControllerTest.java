@@ -1,24 +1,63 @@
 package com.liptodon6904.roadmap_app.controller;
 
+import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
+import com.liptodon6904.roadmap_app.entity.Task;
+import com.liptodon6904.roadmap_app.entity.User;
+import com.liptodon6904.roadmap_app.repository.UserRepository;
+import com.liptodon6904.roadmap_app.entity.Priority;
+import com.liptodon6904.roadmap_app.entity.Role;
+import com.liptodon6904.roadmap_app.service.TaskService;
+import jakarta.persistence.EntityManager;
 
-import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 @Transactional
 public class TaskControllerTest {
+
     @Autowired
     private MockMvc mockMvc;
+    @Autowired
+    private TaskService taskService;
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private EntityManager entityManager;
+
+    private User createTestUser() {
+        return userRepository.save(new User(
+             "test_" + UUID.randomUUID(),
+                null,
+                "dummy-password-hash",
+                Role.ADMIN
+        ));
+    }
+
+    private Task createTestTask() {
+        User user = createTestUser();
+        return taskService.createTask(
+                user.getId(),
+                "テストタスク",
+                Priority.H,
+                LocalDateTime.now().plusDays(10),
+                "テスト用の説明"
+        );
+    }
 
     /** ルートURLからタスク一覧へのリダイレクト */
     @Test
@@ -41,5 +80,43 @@ public class TaskControllerTest {
                         "expiredTasks",
                         "completedTasks"
                 ));
+    }
+    /** タスク詳細画面の取得 */
+    @Test
+    void getTaskDetailTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "テスト用の小タスク");
+        entityManager.flush();
+        entityManager.clear();
+
+        var result = mockMvc.perform(get("/tasks/{id}", taskId))
+                .andExpect(status().isOk())
+                .andExpect(view().name("tasks/detail"))
+                .andExpect(model().attributeExists("task"))
+                .andReturn();
+        // Modelから詳細DTOを取得
+        var modelAndView = result.getModelAndView();
+        assertNotNull(modelAndView);
+        TaskDetailDto dto = assertInstanceOf(
+                TaskDetailDto.class,
+                modelAndView.getModel().get("task")
+        );
+
+        // タスク情報を確認
+        assertEquals(taskId, dto.id());
+        assertEquals("テストタスク", dto.taskName());
+        assertEquals(Priority.H, dto.priority());
+        assertEquals("テスト用の説明", dto.description());
+        assertFalse(dto.completed());
+        assertTrue(dto.canCheer());
+
+        // 小タスク情報を確認
+        assertEquals(1, dto.subTasks().size());
+        assertEquals(
+                "テスト用の小タスク",
+                dto.subTasks().getFirst().taskName()
+        );
     }
 }
