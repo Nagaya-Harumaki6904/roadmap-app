@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.liptodon6904.roadmap_app.service.TaskServiceTest
 -------------------------------------------------------------------------------
-Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.015 s -- in com.liptodon6904.roadmap_app.service.TaskServiceTest
+Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.474 s -- in com.liptodon6904.roadmap_app.service.TaskServiceTest
