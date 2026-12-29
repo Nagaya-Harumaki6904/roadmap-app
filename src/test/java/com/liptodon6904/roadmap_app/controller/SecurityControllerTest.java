@@ -7,6 +7,8 @@ import com.liptodon6904.roadmap_app.entity.Role;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.service.TaskService;
+import com.liptodon6904.roadmap_app.repository.SubTaskRepository;
+
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +17,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.MediaType;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -31,6 +34,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 @ActiveProfiles("test")
 @Transactional
 public class SecurityControllerTest {
+
     @Autowired
     private MockMvc mockMvc;
     @Autowired
@@ -41,6 +45,8 @@ public class SecurityControllerTest {
     private UserRepository userRepository;
     @Autowired
     private EntityManager entityManager;
+    @Autowired
+    private SubTaskRepository subTaskRepository;
 
     private User createTestUser() {
         return userRepository.save(
@@ -117,6 +123,7 @@ public class SecurityControllerTest {
         assertFalse(savedTask.isCompleted());
         assertEquals(0, savedTask.getCheerCount());
     }
+
     /** 一般ユーザーによるタスク削除の拒否 */
     @Test
     void generalUserDeleteTaskTest() throws Exception {
@@ -145,5 +152,102 @@ public class SecurityControllerTest {
         assertEquals("テストタスク", savedTask.getTaskName());
         assertFalse(savedTask.isCompleted());
         assertEquals(0, savedTask.getCheerCount());
+    }
+
+    /** 一般ユーザーによる小タスク操作の拒否 */
+    @Test
+    void generalUserSubTaskOperationTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "テスト用の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+        Long subTaskId = savedTask.getSubTasks().getFirst().getId();
+
+        long countBefore = subTaskRepository.count();
+
+        // 小タスクの追加を拒否
+        mockMvc.perform(
+                post("/admin/tasks/{taskId}/subtasks", taskId)
+                        .with(user("viewer").roles("USER"))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                    {"taskName": "不正な追加"}
+                                    """))
+                .andExpect(status().isForbidden());
+        // 小タスクの名称変更を拒否
+        mockMvc.perform(
+                        patch(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}",
+                                taskId,
+                                subTaskId
+                        )
+                                .with(user("viewer").roles("USER"))
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("""
+                                    {"taskName": "不正な名称変更"}
+                                    """))
+                .andExpect(status().isForbidden());
+
+        // 小タスクの完了状態変更を拒否
+        mockMvc.perform(
+                        patch(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}/status",
+                                taskId,
+                                subTaskId
+                        )
+                                .with(user("viewer").roles("USER"))
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("""
+                                    {"completed": true}
+                                    """))
+                .andExpect(status().isForbidden());
+
+        // 小タスクの削除を拒否
+        mockMvc.perform(
+                        delete(
+                                "/admin/tasks/{taskId}/subtasks/{subTaskId}",
+                                taskId,
+                                subTaskId
+                        )
+                                .with(user("viewer").roles("USER"))
+                                .with(csrf()))
+                .andExpect(status().isForbidden());
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 小タスクのデータが変更されていないことを確認
+        assertEquals(countBefore, subTaskRepository.count());
+        assertTrue(subTaskRepository.existsById(subTaskId));
+
+        Task unchangedTask = taskService.getTask(taskId);
+
+        assertEquals(1, unchangedTask.getTotalSubTaskCount());
+        assertEquals(0L, unchangedTask.getCompletedSubTaskCount());
+
+        var unchangedSubTask =
+                unchangedTask.getSubTasks().getFirst();
+
+        assertEquals(subTaskId, unchangedSubTask.getId());
+        assertEquals("テスト用の小タスク",
+                unchangedSubTask.getTaskName());
+        assertFalse(unchangedSubTask.isCompleted());
+
+        // 親タスクの状態も変更されていないことを確認
+        assertFalse(unchangedTask.isCompleted());
+        assertNull(unchangedTask.getCompletedAt());
+        assertEquals(0, unchangedTask.getProgressPercentage());
+        assertEquals(0, unchangedTask.getProgressLevel());
+        assertEquals(1, unchangedTask.getCheerCount());
+        assertTrue(unchangedTask.canCheer());
     }
 }
