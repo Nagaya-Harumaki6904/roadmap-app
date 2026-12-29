@@ -18,6 +18,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.MediaType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -297,5 +298,81 @@ public class AdminTaskControllerTest {
                 "削除対象外の小タスク",
                 remainingTask.getSubTasks().getFirst().getTaskName()
         );
+    }
+    /** 管理者による親タスクの完了状態変更 */
+    @Test
+    void updateTaskStatusTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        // 応援数を1にする
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 完了リクエスト
+        mockMvc.perform(patch("/admin/tasks/{id}/status", taskId)
+                    .with(user("admin").roles("ADMIN"))
+                    .with(csrf())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                            {"completed": true}
+                            """))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(
+                        MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").value(taskId))
+                .andExpect(jsonPath("$.completed").value(true))
+                .andExpect(jsonPath("$.progressPercentage").value(100))
+                .andExpect(jsonPath("$.progressLevel").value(5))
+                .andExpect(jsonPath("$.canCheer").value(false))
+                .andExpect(jsonPath("$.cheerCount").value(1));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 完了後のDB確認
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertEquals(100, completedTask.getProgressPercentage());
+        assertEquals(5, completedTask.getProgressLevel());
+        assertEquals(1, completedTask.getCheerCount());
+        assertEquals(0, completedTask.getTotalSubTaskCount());
+        assertFalse(completedTask.canCheer());
+
+        // 未完了に戻すリクエスト
+        mockMvc.perform(patch("/admin/tasks/{id}/status", taskId)
+                        .with(user("admin").roles("ADMIN"))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                            {"completed": false}
+                            """))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(
+                        MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").value(taskId))
+                .andExpect(jsonPath("$.completed").value(false))
+                .andExpect(jsonPath("$.progressPercentage").value(0))
+                .andExpect(jsonPath("$.progressLevel").value(0))
+                .andExpect(jsonPath("$.canCheer").value(true))
+                .andExpect(jsonPath("$.cheerCount").value(1));
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 未完了に戻した後のDB確認
+        Task reopenedTask = taskService.getTask(taskId);
+
+        assertFalse(reopenedTask.isCompleted());
+        assertNull(reopenedTask.getCompletedAt());
+        assertEquals(0, reopenedTask.getProgressPercentage());
+        assertEquals(0, reopenedTask.getProgressLevel());
+        assertEquals(1, reopenedTask.getCheerCount());
+        assertEquals(0, reopenedTask.getTotalSubTaskCount());
+        assertTrue(reopenedTask.canCheer());
     }
 }
