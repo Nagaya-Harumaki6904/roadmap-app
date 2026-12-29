@@ -869,5 +869,61 @@ class TaskServiceTest {
         assertFalse(updatedTask.canCheer());
         assertEquals(1, updatedTask.getCheerCount());
     }
+    /** 最後の小タスク削除時の進捗率と状態の確認 */
+    @Test
+    void deleteLastSubTaskProgressTest() {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "最後の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        Long subTaskId =
+                savedTask.getSubTasks().getFirst().getId();
+
+        // 小タスクを完了させる
+        taskService.updateSubTaskStatus(taskId, subTaskId, true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 削除前の状態を確認
+        Task completedTask = taskService.getTask(taskId);
+
+        assertTrue(completedTask.isCompleted());
+        assertNotNull(completedTask.getCompletedAt());
+        assertEquals(1, completedTask.getTotalSubTaskCount());
+        assertEquals(1L, completedTask.getCompletedSubTaskCount());
+        assertEquals(100, completedTask.getProgressPercentage());
+        assertEquals(5, completedTask.getProgressLevel());
+        assertFalse(completedTask.canCheer());
+
+        // 最後の小タスクを削除
+        taskService.deleteSubTask(taskId, subTaskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        // 小タスクの削除を確認
+        assertFalse(subTaskRepository.existsById(subTaskId));
+        assertTrue(updatedTask.getSubTasks().isEmpty());
+        assertEquals(0, updatedTask.getTotalSubTaskCount());
+        assertEquals(0L, updatedTask.getCompletedSubTaskCount());
+
+        // 親タスクの状態と進捗率を確認
+        assertFalse(updatedTask.isCompleted());
+        assertNull(updatedTask.getCompletedAt());
+        assertEquals(0, updatedTask.getProgressPercentage());
+        assertEquals(0, updatedTask.getProgressLevel());
+        assertTrue(updatedTask.canCheer());
+        assertEquals(1, updatedTask.getCheerCount());
+    }
 
 }
