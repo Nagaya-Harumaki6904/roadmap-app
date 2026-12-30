@@ -4,7 +4,7 @@
 @import url("components.css");
 @import url("task-list.css");
 @import url("task-detail.css");
-
+@import url("subtask.css");
 
 /* 締切日時・残り時間 */
 .deadline-date,
