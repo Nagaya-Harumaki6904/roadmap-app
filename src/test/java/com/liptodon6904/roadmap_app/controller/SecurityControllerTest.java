@@ -303,4 +303,58 @@ public class SecurityControllerTest {
                 unchangedSubTask.getTaskName());
         assertFalse(unchangedSubTask.isCompleted());
     }
+    /** 不正なCSRFトークンによるタスク削除の拒否 */
+    @Test
+    void deleteTaskWithInvalidCsrfTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "テスト用の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+        Long subTaskId = savedTask.getSubTasks().getFirst().getId();
+
+        long taskCountBefore = taskRepository.count();
+        long subTaskCountBefore = subTaskRepository.count();
+
+        // 不正なCSRFトークンで削除リクエストを送信
+        mockMvc.perform(
+                        post("/admin/tasks/{id}/delete", taskId)
+                                .with(user("admin").roles("ADMIN"))
+                                .with(csrf().useInvalidToken()))
+                .andExpect(status().isForbidden());
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 親タスクと小タスクが保持されていることを確認
+        assertTrue(taskRepository.existsById(taskId));
+        assertTrue(subTaskRepository.existsById(subTaskId));
+
+        assertEquals(taskCountBefore, taskRepository.count());
+        assertEquals(subTaskCountBefore, subTaskRepository.count());
+
+        Task unchangedTask = taskService.getTask(taskId);
+
+        assertEquals("テストタスク", unchangedTask.getTaskName());
+        assertEquals(1, unchangedTask.getTotalSubTaskCount());
+        assertEquals(0L, unchangedTask.getCompletedSubTaskCount());
+        assertFalse(unchangedTask.isCompleted());
+        assertNull(unchangedTask.getCompletedAt());
+        assertEquals(1, unchangedTask.getCheerCount());
+        assertEquals(0, unchangedTask.getProgressPercentage());
+        assertTrue(unchangedTask.canCheer());
+
+        var unchangedSubTask =
+                unchangedTask.getSubTasks().getFirst();
+
+        assertEquals(subTaskId, unchangedSubTask.getId());
+        assertEquals("テスト用の小タスク",
+                unchangedSubTask.getTaskName());
+        assertFalse(unchangedSubTask.isCompleted());
+    }
 }
