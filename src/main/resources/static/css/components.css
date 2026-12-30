@@ -1,0 +1,169 @@
+/* 優先度別の配色 */
+.task-card[data-priority="H"],
+.task-detail[data-priority="H"] {
+    --card-bg: var(--color-high-bg);
+    --card-border: var(--color-high-border);
+    --accent: var(--color-high-accent);
+}
+.task-card[data-priority="M"],
+.task-detail[data-priority="M"] {
+    --card-bg: var(--color-medium-bg);
+    --card-border: var(--color-medium-border);
+    --accent: var(--color-medium-accent);
+}
+.task-card[data-priority="L"],
+.task-detail[data-priority="L"] {
+    --card-bg: var(--color-low-bg);
+    --card-border: var(--color-low-border);
+    --accent: var(--color-low-accent);
+}
+
+/* 期限切れ */
+.task-card[data-expired="true"],
+.task-detail[data-expired="true"] {
+    --card-bg: var(--color-expired-bg);
+    --card-border: var(--color-expired-border);
+    --accent: var(--color-expired-accent);
+}
+
+/* 完了済み */
+.task-card[data-completed="true"],
+.task-detail[data-completed="true"] {
+    --card-bg: var(--color-completed-bg);
+    --card-border: var(--color-completed-border);
+    --accent: var(--color-completed-accent);
+}
+
+/* 優先度マーク */
+.priority-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    color: var(--color-surface);
+    border-radius: 9px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* タスク名 */
+.task-name {
+    margin: 0;
+    min-width: 0;
+    color: var(--color-text-heading);
+    font-size: 17px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* 締切日時・残り時間 */
+.deadline-date,
+.deadline-status {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-align: left;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.remaining-time {
+    color: var(--color-text-muted);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+.remaining-time.urgent {
+    color: var(--color-danger);
+}
+.completed-label {
+    color: var(--color-completed-accent);
+    font-weight: bold;
+}
+
+/* 締切表示の切り替え */
+.deadline-status [hidden] {
+    display: none;
+}
+
+/* 一覧へ戻るリンク */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+    font-size: 14px;
+    text-decoration: none;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.admin-mode-label {
+    padding: 6px 12px;
+    border: 1px solid var(--color-completed-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-completed-bg);
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: bold;
+}
+.new-task-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-surface);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+.new-task-button:hover {
+    background: var(--color-primary-hover);
+}
+.new-task-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .priority-mark {
+        grid-area: priority;
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+    .task-name {
+        grid-area: name;
+        font-size: 15px;
+    }
+    .deadline-date {
+        grid-area: date;
+        font-size: 12px;
+        white-space: normal;
+    }
+    .deadline-status {
+        grid-area: status;
+        font-size: 12px;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 400px) {
+    .priority-mark {
+        width: 24px;
+        height: 24px;
+        font-size: 16px;
+    }
+    .task-name {
+        font-size: 14px;
+    }
+}
