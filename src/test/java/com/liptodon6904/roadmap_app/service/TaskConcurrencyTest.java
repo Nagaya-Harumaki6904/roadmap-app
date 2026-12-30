@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -30,6 +32,8 @@ class TaskConcurrencyTest {
     private TaskService taskService;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private PlatformTransactionManager transactionManager;
 
     private User createTestUser() {
         return userRepository.save(
@@ -133,6 +137,129 @@ class TaskConcurrencyTest {
                 taskService.deleteTask(taskId);
             }
 
+        } finally {
+            userRepository.deleteById(admin.getId());
+        }
+    }
+    /** 応援処理と親タスク編集の競合 */
+    @Test
+    void concurrentCheerAndUpdateTaskTest() throws Exception {
+        User admin = createTestUser();
+
+        try {
+            Task task = taskService.createTask(
+                    admin.getId(),
+                    "編集前のタスク",
+                    Priority.H,
+                    LocalDateTime.now().plusDays(10),
+                    "編集前の説明"
+            );
+
+            Long taskId = task.getId();
+
+            try {
+                ExecutorService executor =
+                        Executors.newFixedThreadPool(2);
+
+                CountDownLatch taskLoadedLatch =
+                        new CountDownLatch(1);
+
+                CountDownLatch cheerCompletedLatch =
+                        new CountDownLatch(1);
+
+                TransactionTemplate transactionTemplate =
+                        new TransactionTemplate(transactionManager);
+
+                LocalDateTime newDeadline =
+                        LocalDateTime.now().plusDays(20)
+                                .withNano(0);
+
+                try {
+                    // 編集処理
+                    Future<?> updateFuture = executor.submit(() ->
+                            transactionTemplate.executeWithoutResult(status -> {
+
+                        Task loadedTask =
+                                taskService.getTask(taskId);
+                        assertEquals(0,
+                                loadedTask.getCheerCount());
+
+                        // 編集対象の取得完了を通知
+                        taskLoadedLatch.countDown();
+
+                        try {
+                            // 応援処理の完了を待つ
+                            assertTrue(cheerCompletedLatch.await(
+                                    30, TimeUnit.SECONDS));
+
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                            throw new IllegalStateException(e);
+                        }
+
+                        // 親タスクを編集
+                        taskService.updateTask(
+                                taskId,
+                                "編集後のタスク",
+                                Priority.L,
+                                newDeadline,
+                                "編集後の説明"
+                        );
+                    }));
+
+                    // 応援処理
+                    Future<?> cheerFuture = executor.submit(() -> {
+
+                        assertTrue(taskLoadedLatch.await(
+                                30, TimeUnit.SECONDS));
+
+                        taskService.cheerTask(taskId);
+
+                        // 応援処理のコミット完了を通知
+                        cheerCompletedLatch.countDown();
+
+                        return null;
+                    });
+
+                    // 両方の処理の終了を待つ
+                    cheerFuture.get(40, TimeUnit.SECONDS);
+                    updateFuture.get(40, TimeUnit.SECONDS);
+
+                    // 最新のデータを取得
+                    var savedTask =
+                            taskService.getTaskDetailDto(taskId);
+
+                    // 編集内容の確認
+                    assertEquals(taskId, savedTask.id());
+                    assertEquals("編集後のタスク",
+                            savedTask.taskName());
+                    assertEquals(Priority.L, savedTask.priority());
+                    assertEquals(newDeadline, savedTask.deadline());
+                    assertEquals("編集後の説明",
+                            savedTask.description());
+
+                    // 応援数が失われていないことを確認
+                    assertEquals(1, savedTask.cheerCount());
+
+                    // その他の状態維持
+                    assertFalse(savedTask.completed());
+                    assertFalse(savedTask.expired());
+                    assertTrue(savedTask.canCheer());
+                    assertEquals(0, savedTask.progressPercentage());
+                    assertEquals(0, savedTask.totalSubTaskCount());
+
+                } finally {
+                    taskLoadedLatch.countDown();
+                    cheerCompletedLatch.countDown();
+
+                    executor.shutdownNow();
+
+                    assertTrue(executor.awaitTermination(
+                            30, TimeUnit.SECONDS));
+                }
+            } finally {
+                taskService.deleteTask(taskId);
+            }
         } finally {
             userRepository.deleteById(admin.getId());
         }
