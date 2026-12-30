@@ -710,4 +710,105 @@ public class SecurityControllerTest {
             assertFalse(otherSubTask.isCompleted());
         }
     }
+    /** 完了状態変更時の入力値検証 */
+    @Test
+    void updateTaskStatusValidationTest() throws Exception {
+        // 小タスクを持たない親タスク
+        Task parentTask = createTestTask();
+        Long parentTaskId = parentTask.getId();
+
+        taskService.cheerTask(parentTaskId);
+        taskService.updateTaskStatus(parentTaskId, true);
+
+        // 小タスクを持つ親タスク
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "テスト用の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Long subTaskId = taskService.getTask(taskId)
+                .getSubTasks().getFirst().getId();
+
+        LocalDateTime originalCompletedAt =
+                taskService.getTask(parentTaskId).getCompletedAt();
+
+        assertNotNull(originalCompletedAt);
+
+        long taskCountBefore = taskRepository.count();
+        long subTaskCountBefore = subTaskRepository.count();
+
+        String[] invalidBodies = {
+                "{}",
+                "{\"completed\":null}"
+        };
+
+        for (String requestBody : invalidBodies) {
+
+            // 親タスクの完了状態変更
+            mockMvc.perform(
+                            patch("/admin/tasks/{id}/status", parentTaskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(requestBody))
+                    .andExpect(status().isBadRequest());
+
+            entityManager.flush();
+            entityManager.clear();
+
+            // 親タスクの完了状態が維持されていることを確認
+            Task unchangedParent =
+                    taskService.getTask(parentTaskId);
+
+            assertTrue(unchangedParent.isCompleted());
+            assertEquals(originalCompletedAt,
+                    unchangedParent.getCompletedAt());
+            assertEquals(100,
+                    unchangedParent.getProgressPercentage());
+            assertEquals(5, unchangedParent.getProgressLevel());
+            assertEquals(1, unchangedParent.getCheerCount());
+            assertEquals(0, unchangedParent.getTotalSubTaskCount());
+            assertFalse(unchangedParent.canCheer());
+
+            // 小タスクの完了状態変更
+            mockMvc.perform(
+                            patch("/admin/tasks/{taskId}/subtasks/{subTaskId}/status", taskId, subTaskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(requestBody))
+                    .andExpect(status().isBadRequest());
+
+            entityManager.flush();
+            entityManager.clear();
+
+            // 親タスクと小タスクの状態維持
+            Task unchangedTask = taskService.getTask(taskId);
+
+            assertFalse(unchangedTask.isCompleted());
+            assertNull(unchangedTask.getCompletedAt());
+            assertEquals(1, unchangedTask.getCheerCount());
+            assertEquals(1, unchangedTask.getTotalSubTaskCount());
+            assertEquals(0L, unchangedTask.getCompletedSubTaskCount());
+            assertEquals(0, unchangedTask.getProgressPercentage());
+            assertEquals(0, unchangedTask.getProgressLevel());
+            assertTrue(unchangedTask.canCheer());
+
+            var unchangedSubTask =
+                    unchangedTask.getSubTasks().getFirst();
+
+            assertEquals(subTaskId, unchangedSubTask.getId());
+            assertEquals("テスト用の小タスク",
+                    unchangedSubTask.getTaskName());
+            assertFalse(unchangedSubTask.isCompleted());
+
+            // 登録件数の維持
+            assertEquals(taskCountBefore, taskRepository.count());
+            assertEquals(subTaskCountBefore, subTaskRepository.count());
+        }
+    }
 }
