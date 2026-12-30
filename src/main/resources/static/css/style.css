@@ -1,37 +1,7 @@
 @import url("variables.css");
 @import url("base.css");
-/* 全体 */
-* {
-    box-sizing: border-box;
-}
-body {
-    margin: 0;
-    background: #f4f7fb;
-    color: #334155;
-    font-family: sans-serif;
-}
-header {
-    padding: 24px 20px;
-    text-align: center;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-}
-header h1 {
-    margin: 0;
-    color: #527fae;
-    letter-spacing: 2px;
-}
-header p {
-    margin-bottom: 0;
-    color: #94a3b8;
-    font-size: 14px;
-}
+@import url("header.css");
 
-main {
-    max-width: 1200px;
-    margin: 24px auto;
-    padding: 0 20px;
-}
 /* タスクグループ */
 .task-group {
     margin-bottom: 20px;
