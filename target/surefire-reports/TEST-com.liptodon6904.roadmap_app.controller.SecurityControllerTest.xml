@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.75" tests="15" errors="0" skipped="0" failures="0" flakes="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="1.016" tests="15" errors="0" skipped="0" failures="0" flakes="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="JP"/>
     <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/lib"/>
-    <property name="sun.java.command" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261230174512927_3.jar /Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire 2026-12-30T17-45-12_821-jvmRun1 surefire-20261230174512927_1tmp surefire_0-20261230174512927_2tmp"/>
+    <property name="sun.java.command" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261230205336716_3.jar /Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire 2026-12-30T20-53-36_604-jvmRun1 surefire-20261230205336716_1tmp surefire_0-20261230205336716_2tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/test-classes:/Users/nagayashiho/IdeaProjects/roadmap-app/target/classes:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/4.2.0/spring-boot-starter-data-jpa-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter/4.2.0/spring-boot-starter-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-logging/4.2.0/spring-boot-starter-logging-4.2.0.jar:/Users/nagayashiho/.m2/repository/ch/qos/logback/logback-classic/1.6.6/logback-classic-1.6.6.jar:/Users/nagayashiho/.m2/repository/ch/qos/logback/logback-core/1.6.6/logback-core-1.6.6.jar:/Users/nagayashiho/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.26.1/log4j-to-slf4j-2.26.1.jar:/Users/nagayashiho/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar:/Users/nagayashiho/.m2/repository/org/slf4j/jul-to-slf4j/2.0.20/jul-to-slf4j-2.0.20.jar:/Users/nagayashiho/.m2/repository/jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.jar:/Users/nagayashiho/.m2/repository/org/yaml/snakeyaml/2.7/snakeyaml-2.7.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/4.2.0/spring-boot-starter-jdbc-4.2.0.jar:/Users/nagayashiho/.m2/repository/com/zaxxer/HikariCP/7.1.0/HikariCP-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-data-jpa/4.2.0/spring-boot-data-jpa-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-data-commons/4.2.0/spring-boot-data-commons-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-persistence/4.2.0/spring-boot-persistence-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/data/spring-data-commons/4.2.0/spring-data-commons-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-hibernate/4.2.0/spring-boot-hibernate-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-jpa/4.2.0/spring-boot-jpa-4.2.0.jar:/Users/nagayashiho/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.2.0/jakarta.persistence-api-3.2.0.jar:/Users/nagayashiho/.m2/repository/org/hibernate/orm/hibernate-core/7.4.15.Final/hibernate-core-7.4.15.Final.jar:/Users/nagayashiho/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/nagayashiho/.m2/repository/org/hibernate/models/hibernate-models/1.1.2/hibernate-models-1.1.2.jar:/Users/nagayashiho/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.9/jaxb-runtime-4.0.9.jar:/Users/nagayashiho/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.9/jaxb-core-4.0.9.jar:/Users/nagayashiho/.m2/repository/org/eclipse/angus/angus-activation/2.0.3/angus-activation-2.0.3.jar:/Users/nagayashiho/.m2/repository/org/glassfish/jaxb/txw2/4.0.9/txw2-4.0.9.jar:/Users/nagayashiho/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar:/Users/nagayashiho/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-orm/7.1.0/spring-orm-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/data/spring-data-jpa/4.2.0/spring-data-jpa-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-tx/7.1.0/spring-tx-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-aspects/7.1.0/spring-aspects-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/aspectj/aspectjweaver/1.9.27/aspectjweaver-1.9.27.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-jdbc/4.2.0/spring-boot-jdbc-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-sql/4.2.0/spring-boot-sql-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-transaction/4.2.0/spring-boot-transaction-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-jdbc/7.1.0/spring-jdbc-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-thymeleaf/4.2.0/spring-boot-starter-thymeleaf-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-thymeleaf/4.2.0/spring-boot-thymeleaf-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/thymeleaf/thymeleaf-spring6/3.1.7.RELEASE/thymeleaf-spring6-3.1.7.RELEASE.jar:/Users/nagayashiho/.m2/repository/org/thymeleaf/thymeleaf/3.1.7.RELEASE/thymeleaf-3.1.7.RELEASE.jar:/Users/nagayashiho/.m2/repository/org/attoparser/attoparser/2.0.10.RELEASE/attoparser-2.0.10.RELEASE.jar:/Users/nagayashiho/.m2/repository/org/unbescape/unbescape/1.1.8.RELEASE/unbescape-1.1.8.RELEASE.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-web/7.1.0/spring-web-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-validation/4.2.0/spring-boot-starter-validation-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-validation/4.2.0/spring-boot-validation-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/11.0.27/tomcat-embed-el-11.0.27.jar:/Users/nagayashiho/.m2/repository/org/hibernate/validator/hibernate-validator/9.1.6.Final/hibernate-validator-9.1.6.Final.jar:/Users/nagayashiho/.m2/repository/jakarta/validation/jakarta.validation-api/3.1.1/jakarta.validation-api-3.1.1.jar:/Users/nagayashiho/.m2/repository/org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final.jar:/Users/nagayashiho/.m2/repository/com/fasterxml/classmate/1.8.0/classmate-1.8.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-webmvc/4.2.0/spring-boot-starter-webmvc-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-jackson/4.2.0/spring-boot-starter-jackson-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-jackson/4.2.0/spring-boot-jackson-4.2.0.jar:/Users/nagayashiho/.m2/repository/tools/jackson/core/jackson-databind/3.1.8/jackson-databind-3.1.8.jar:/Users/nagayashiho/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar:/Users/nagayashiho/.m2/repository/tools/jackson/core/jackson-core/3.1.8/jackson-core-3.1.8.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/4.2.0/spring-boot-starter-tomcat-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat-runtime/4.2.0/spring-boot-starter-tomcat-runtime-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/11.0.27/tomcat-embed-core-11.0.27.jar:/Users/nagayashiho/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/11.0.27/tomcat-embed-websocket-11.0.27.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-tomcat/4.2.0/spring-boot-tomcat-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-http-converter/4.2.0/spring-boot-http-converter-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-webmvc/4.2.0/spring-boot-webmvc-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-servlet/4.2.0/spring-boot-servlet-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-webmvc/7.1.0/spring-webmvc-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-devtools/4.2.0/spring-boot-devtools-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-context/7.1.0/spring-context-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/4.2.0/spring-boot-autoconfigure-4.2.0.jar:/Users/nagayashiho/.m2/repository/com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa-test/4.2.0/spring-boot-starter-data-jpa-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc-test/4.2.0/spring-boot-starter-jdbc-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-jdbc-test/4.2.0/spring-boot-jdbc-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-data-jpa-test/4.2.0/spring-boot-data-jpa-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-jpa-test/4.2.0/spring-boot-jpa-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-thymeleaf-test/4.2.0/spring-boot-starter-thymeleaf-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-validation-test/4.2.0/spring-boot-starter-validation-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-webmvc-test/4.2.0/spring-boot-starter-webmvc-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-jackson-test/4.2.0/spring-boot-starter-jackson-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.2.0/spring-boot-webmvc-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-web-server/4.2.0/spring-boot-web-server-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-resttestclient/4.2.0/spring-boot-resttestclient-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-test/4.2.0/spring-boot-starter-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-test/4.2.0/spring-boot-test-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/4.2.0/spring-boot-test-autoconfigure-4.2.0.jar:/Users/nagayashiho/.m2/repository/com/jayway/jsonpath/json-path/3.0.0/json-path-3.0.0.jar:/Users/nagayashiho/.m2/repository/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar:/Users/nagayashiho/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.5/jakarta.xml.bind-api-4.0.5.jar:/Users/nagayashiho/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar:/Users/nagayashiho/.m2/repository/net/minidev/json-smart/2.6.1/json-smart-2.6.1.jar:/Users/nagayashiho/.m2/repository/net/minidev/accessors-smart/2.6.1/accessors-smart-2.6.1.jar:/Users/nagayashiho/.m2/repository/org/ow2/asm/asm/9.11.1/asm-9.11.1.jar:/Users/nagayashiho/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/Users/nagayashiho/.m2/repository/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.jar:/Users/nagayashiho/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:/Users/nagayashiho/.m2/repository/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar:/Users/nagayashiho/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/Users/nagayashiho/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/Users/nagayashiho/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/nagayashiho/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/Users/nagayashiho/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/nagayashiho/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/Users/nagayashiho/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/Users/nagayashiho/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/Users/nagayashiho/.m2/repository/org/mockito/mockito-core/5.24.0/mockito-core-5.24.0.jar:/Users/nagayashiho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar:/Users/nagayashiho/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/nagayashiho/.m2/repository/org/mockito/mockito-junit-jupiter/5.24.0/mockito-junit-jupiter-5.24.0.jar:/Users/nagayashiho/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/Users/nagayashiho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-core/7.1.0/spring-core-7.1.0.jar:/Users/nagayashiho/.m2/repository/commons-logging/commons-logging/1.4.0/commons-logging-1.4.0.jar:/Users/nagayashiho/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-test/7.1.0/spring-test-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/xmlunit/xmlunit-core/2.14.0/xmlunit-core-2.14.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-starter-security/4.2.0/spring-boot-starter-security-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/boot/spring-boot-security/4.2.0/spring-boot-security-4.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/security/spring-security-config/7.2.0/spring-security-config-7.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-aop/7.1.0/spring-aop-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-beans/7.1.0/spring-beans-7.1.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/security/spring-security-test/7.2.0/spring-security-test-7.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/security/spring-security-core/7.2.0/spring-security-core-7.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/security/spring-security-crypto/7.2.0/spring-security-crypto-7.2.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/spring-expression/7.1.0/spring-expression-7.1.0.jar:/Users/nagayashiho/.m2/repository/io/micrometer/micrometer-observation/1.18.0/micrometer-observation-1.18.0.jar:/Users/nagayashiho/.m2/repository/io/micrometer/micrometer-commons/1.18.0/micrometer-commons-1.18.0.jar:/Users/nagayashiho/.m2/repository/org/springframework/security/spring-security-web/7.2.0/spring-security-web-7.2.0.jar"/>
@@ -34,7 +34,7 @@
     <property name="FILE_LOG_CHARSET" value="UTF-8"/>
     <property name="java.awt.headless" value="true"/>
     <property name="apple.awt.application.name" value="ForkedBooter"/>
-    <property name="surefire.real.class.path" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261230174512927_3.jar"/>
+    <property name="surefire.real.class.path" value="/Users/nagayashiho/IdeaProjects/roadmap-app/target/surefire/surefirebooter-20261230205336716_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.runtime.version" value="25.0.4.1+1-LTS-5"/>
@@ -53,7 +53,7 @@
     <property name="user.dir" value="/Users/nagayashiho/IdeaProjects/roadmap-app"/>
     <property name="os.arch" value="x86_64"/>
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
-    <property name="PID" value="58409"/>
+    <property name="PID" value="62903"/>
     <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
     <property name="native.encoding" value="UTF-8"/>
     <property name="java.library.path" value="/Users/nagayashiho/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
@@ -67,9 +67,9 @@
     <property name="java.class.version" value="69.0"/>
     <property name="LOGGED_APPLICATION_NAME" value="[roadmap-app] "/>
   </properties>
-  <testcase name="deleteTaskWithoutCsrfTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.043">
-    <system-out><![CDATA[2026-12-30T17:45:20.995+09:00  INFO 58409 --- [roadmap-app] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.liptodon6904.roadmap_app.controller.SecurityControllerTest]: SecurityControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-30T17:45:20.999+09:00  INFO 58409 --- [roadmap-app] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.liptodon6904.roadmap_app.RoadmapAppApplication for test class com.liptodon6904.roadmap_app.controller.SecurityControllerTest
+  <testcase name="deleteTaskWithoutCsrfTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.087">
+    <system-out><![CDATA[2026-12-30T20:53:46.610+09:00  INFO 62903 --- [roadmap-app] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.liptodon6904.roadmap_app.controller.SecurityControllerTest]: SecurityControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30T20:53:46.616+09:00  INFO 62903 --- [roadmap-app] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.liptodon6904.roadmap_app.RoadmapAppApplication for test class com.liptodon6904.roadmap_app.controller.SecurityControllerTest
 Hibernate: 
     insert 
     into
@@ -218,9 +218,9 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="anonymousAdminAccessTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.011"/>
-  <testcase name="generalUserAdminAccessTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.008"/>
-  <testcase name="updateTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.154">
+  <testcase name="anonymousAdminAccessTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.016"/>
+  <testcase name="generalUserAdminAccessTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.011"/>
+  <testcase name="updateTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.238">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -649,7 +649,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="cheerTaskCsrfTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.031">
+  <testcase name="cheerTaskCsrfTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.043">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -786,7 +786,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="deleteTaskWithInvalidCsrfTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.034">
+  <testcase name="deleteTaskWithInvalidCsrfTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.04">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -935,7 +935,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="createTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.064">
+  <testcase name="createTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.077">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -990,7 +990,7 @@ Hibernate:
         tasks t1_0
 ]]></system-out>
   </testcase>
-  <testcase name="updateTaskStatusValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.072">
+  <testcase name="updateTaskStatusValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.082">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -1163,7 +1163,7 @@ Hibernate:
         count(*) 
     from
         sub_tasks st1_0
-2026-12-30T17:45:21.392+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminTaskController.updateTaskStatus(java.lang.Long,com.liptodon6904.roadmap_app.dto.TaskStatusRequest): [Field error in object 'taskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.taskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [taskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
+2026-12-30T20:53:47.186+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminTaskController.updateTaskStatus(java.lang.Long,com.liptodon6904.roadmap_app.dto.TaskStatusRequest): [Field error in object 'taskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.taskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [taskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
 Hibernate: 
     select
         t1_0.id,
@@ -1196,7 +1196,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.406+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTaskStatus(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskStatusRequest): [Field error in object 'subTaskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.subTaskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
+2026-12-30T20:53:47.195+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTaskStatus(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskStatusRequest): [Field error in object 'subTaskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.subTaskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
 Hibernate: 
     select
         t1_0.id,
@@ -1239,7 +1239,7 @@ Hibernate:
         count(*) 
     from
         sub_tasks st1_0
-2026-12-30T17:45:21.415+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminTaskController.updateTaskStatus(java.lang.Long,com.liptodon6904.roadmap_app.dto.TaskStatusRequest): [Field error in object 'taskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.taskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [taskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
+2026-12-30T20:53:47.207+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminTaskController.updateTaskStatus(java.lang.Long,com.liptodon6904.roadmap_app.dto.TaskStatusRequest): [Field error in object 'taskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.taskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [taskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
 Hibernate: 
     select
         t1_0.id,
@@ -1272,7 +1272,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.421+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTaskStatus(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskStatusRequest): [Field error in object 'subTaskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.subTaskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
+2026-12-30T20:53:47.214+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTaskStatus(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskStatusRequest): [Field error in object 'subTaskStatusRequest' on field 'completed': rejected value [null]; codes [NotNull.subTaskStatusRequest.completed,NotNull.completed,NotNull.java.lang.Boolean,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskStatusRequest.completed,completed]; arguments []; default message [completed]]; default message [完了状態を指定してください]] ]
 Hibernate: 
     select
         t1_0.id,
@@ -1317,7 +1317,7 @@ Hibernate:
         sub_tasks st1_0
 ]]></system-out>
   </testcase>
-  <testcase name="updateSubTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.065">
+  <testcase name="updateSubTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.093">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -1426,7 +1426,7 @@ Hibernate:
         count(*) 
     from
         sub_tasks st1_0
-2026-12-30T17:45:21.456+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value []; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
+2026-12-30T20:53:47.257+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value []; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
 Hibernate: 
     select
         count(*) 
@@ -1469,7 +1469,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.464+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [   ]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
+2026-12-30T20:53:47.268+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [   ]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
 Hibernate: 
     select
         count(*) 
@@ -1512,7 +1512,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.472+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [　　]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
+2026-12-30T20:53:47.280+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [　　]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
 Hibernate: 
     select
         count(*) 
@@ -1555,7 +1555,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.480+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
+2026-12-30T20:53:47.296+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
 Hibernate: 
     select
         count(*) 
@@ -1598,7 +1598,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.488+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
+2026-12-30T20:53:47.309+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.updateSubTask(java.lang.Long,java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
 Hibernate: 
     select
         count(*) 
@@ -1643,7 +1643,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="invalidSubTaskIdTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.074">
+  <testcase name="invalidSubTaskIdTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.115">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -2023,7 +2023,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="addSubTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.064">
+  <testcase name="addSubTaskValidationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.071">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -2114,7 +2114,7 @@ Hibernate:
         count(*) 
     from
         sub_tasks st1_0
-2026-12-30T17:45:21.595+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value []; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
+2026-12-30T20:53:47.462+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value []; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
 Hibernate: 
     select
         count(*) 
@@ -2157,7 +2157,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.604+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [   ]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
+2026-12-30T20:53:47.471+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [   ]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
 Hibernate: 
     select
         count(*) 
@@ -2200,7 +2200,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.612+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [　　]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
+2026-12-30T20:53:47.481+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [　　]; codes [NotBlank.subTaskRequest.taskName,NotBlank.taskName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName]]; default message [小タスク名を入れてください]] ]
 Hibernate: 
     select
         count(*) 
@@ -2243,7 +2243,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.621+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
+2026-12-30T20:53:47.492+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
 Hibernate: 
     select
         count(*) 
@@ -2286,7 +2286,7 @@ Hibernate:
         st1_0.task_id=? 
     order by
         st1_0.sort_order
-2026-12-30T17:45:21.628+09:00  WARN 58409 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
+2026-12-30T20:53:47.501+09:00  WARN 62903 --- [roadmap-app] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.liptodon6904.roadmap_app.dto.TaskDetailDto com.liptodon6904.roadmap_app.controller.AdminSubTaskController.addSubTask(java.lang.Long,com.liptodon6904.roadmap_app.dto.SubTaskRequest): [Field error in object 'subTaskRequest' on field 'taskName': rejected value [あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ]; codes [Size.subTaskRequest.taskName,Size.taskName,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [subTaskRequest.taskName,taskName]; arguments []; default message [taskName],50,0]; default message [小タスク名は50文字以内で入力してください]] ]
 Hibernate: 
     select
         count(*) 
@@ -2331,7 +2331,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="generalUserSubTaskOperationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.034">
+  <testcase name="generalUserSubTaskOperationTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.035">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -2463,7 +2463,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="completeTaskWithSubTasksTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.039">
+  <testcase name="completeTaskWithSubTasksTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.042">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -2648,7 +2648,7 @@ Hibernate:
         st1_0.sort_order
 ]]></system-out>
   </testcase>
-  <testcase name="generalUserDeleteTaskTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.015">
+  <testcase name="generalUserDeleteTaskTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.016">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -2699,7 +2699,7 @@ Hibernate:
         t1_0.id=?
 ]]></system-out>
   </testcase>
-  <testcase name="anonymousDeleteTaskTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.015">
+  <testcase name="anonymousDeleteTaskTest" classname="com.liptodon6904.roadmap_app.controller.SecurityControllerTest" time="0.017">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
