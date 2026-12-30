@@ -1362,17 +1362,10 @@ A-035の初回実行時に、リダイレクト先のURL検証でアサーショ
 
 原因は、Ant形式のURLパターンにおける先頭のスラッシュの不一致であった。
 
-修正前：
-
-```java
-.andExpect(redirectedUrlPattern("**/login"));
-```
-
-修正後：
-
-```java
-.andExpect(redirectedUrl("/login"));
-```
+| 区分 | テストコード |
+|---|---|
+| 修正前 | `.andExpect(redirectedUrlPattern("**/login"));` |
+| 修正後 | `.andExpect(redirectedUrl("/login"));` |
 
 リダイレクト先が固定されているため、パターン一致から完全一致による検証へ変更した。
 
