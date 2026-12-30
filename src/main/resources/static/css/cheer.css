@@ -41,7 +41,6 @@
             transform 0.25s,
             opacity var(--transition-normal);
 }
-
 .cheer-button:not(:disabled) {
     cursor: pointer;
 }
@@ -165,10 +164,6 @@
     .cheer-image {
         width: 44px;
         height: 44px;
-    }
-    /* はるまきの色変化 */
-    .cheer-image.changing {
-        opacity: 0;
     }
 }
 

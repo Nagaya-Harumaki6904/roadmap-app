@@ -85,10 +85,10 @@ const BIRD_COLORS = [
 ];
 // 応援処理中の状態を管理
 let cheerRequestInProgress = false;
-const COLOR_CHANGE_DURATION = 300;
 
 async function changeBirdColor(image) {
     const button = image.closest(".cheer-button");
+
     if (
         !button ||
         button.dataset.canCheer !== "true"
@@ -130,23 +130,14 @@ async function changeBirdColor(image) {
         console.error("画像の読み込みに失敗しました", error);
         return;
     }
+
     // 画像読み込み中に応援不可になった場合
     if (button.dataset.canCheer !== "true") {
         return;
     }
-    // フェードアウト
-    image.classList.add("changing");
 
-    await new Promise(resolve =>
-        setTimeout(resolve, COLOR_CHANGE_DURATION)
-    );
-
-    // 応援可能な場合のみ画像を切り替える
-    if (button.dataset.canCheer === "true") {
-        image.src = nextSrc;
-    }
-    // フェードイン
-        image.classList.remove("changing");
+    // 画像を切り替える
+    image.src = nextSrc;
 }
 
 const cheerButtons = document.querySelectorAll(".cheer-button");
