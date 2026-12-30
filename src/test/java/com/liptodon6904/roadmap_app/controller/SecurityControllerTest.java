@@ -357,4 +357,57 @@ public class SecurityControllerTest {
                 unchangedSubTask.getTaskName());
         assertFalse(unchangedSubTask.isCompleted());
     }
+    /** 応援操作におけるCSRFトークンの検証 */
+    @Test
+    void cheerTaskCsrfTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+        assertEquals(0, savedTask.getCheerCount());
+        assertTrue(savedTask.canCheer());
+
+        long taskCountBefore = taskRepository.count();
+
+        // CSRFトークンなし
+        mockMvc.perform(
+                        post("/tasks/{id}/cheer", taskId))
+                .andExpect(status().isForbidden());
+        entityManager.flush();
+        entityManager.clear();
+
+        assertEquals(0, taskService.getTask(taskId).getCheerCount());
+
+        // 不正なCSRFトークン
+        mockMvc.perform(post("/tasks/{id}/cheer", taskId).with(csrf().useInvalidToken()))
+                .andExpect(status().isForbidden());
+        entityManager.flush();
+        entityManager.clear();
+
+        assertEquals(0, taskService.getTask(taskId).getCheerCount());
+
+        // 正常なCSRFトークン
+        mockMvc.perform(post("/tasks/{id}/cheer", taskId).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.taskId").value(taskId))
+                .andExpect(jsonPath("$.cheerCount").value(1));
+        entityManager.flush();
+        entityManager.clear();
+        // データベースの最終状態を確認
+        assertEquals(taskCountBefore, taskRepository.count());
+
+        Task updatedTask = taskService.getTask(taskId);
+
+        assertEquals("テストタスク", updatedTask.getTaskName());
+        assertEquals(1, updatedTask.getCheerCount());
+        assertFalse(updatedTask.isCompleted());
+        assertNull(updatedTask.getCompletedAt());
+        assertEquals(0, updatedTask.getTotalSubTaskCount());
+        assertEquals(0, updatedTask.getProgressPercentage());
+        assertTrue(updatedTask.canCheer());
+
+    }
 }
