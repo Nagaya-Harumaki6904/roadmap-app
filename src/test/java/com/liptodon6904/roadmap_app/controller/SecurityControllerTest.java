@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.MediaType;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -408,6 +409,52 @@ public class SecurityControllerTest {
         assertEquals(0, updatedTask.getTotalSubTaskCount());
         assertEquals(0, updatedTask.getProgressPercentage());
         assertTrue(updatedTask.canCheer());
+    }
+    /** 親タスクの新規登録時の入力値検証 */
+    @Test
+    void createTaskValidationTest() throws Exception {
+        User admin = createTestUser();
+        String username = admin.getUsername();
+        String validDate = LocalDate.now().plusDays(10).toString();
 
+        entityManager.flush();
+        entityManager.clear();
+
+        long taskCountBefore = taskRepository.count();
+
+        // 入力項目と不正な値の組み合わせ
+        String[][] invalidInputs = {
+                {"taskName", ""},
+                {"taskName", "   "},
+                {"taskName", "あ".repeat(51)},
+                {"description", "あ".repeat(501)},
+                {"deadlineDate", ""},
+                {"deadlineDate", "invalid-date"},
+                {"priority", ""},
+                {"priority", "X"}
+        };
+        for (String[] invalidInput : invalidInputs) {
+            String field = invalidInput[0];
+            String value = invalidInput[1];
+
+            mockMvc.perform(
+                    post("/admin/tasks")
+                            .with(user(username).roles("ADMIN"))
+                            .with(csrf())
+                            .param("taskName", field.equals("taskName") ? value : "正常なタスク名")
+                            .param("description", field.equals("description") ? value : "正常な説明")
+                            .param("deadlineDate", field.equals("deadlineDate") ? value : validDate)
+                            .param("deadlineTime", "18:00")
+                            .param("priority", field.equals("priority") ? value : "H"))
+                    .andExpect(status().isOk())
+                    .andExpect(view().name("tasks/form"))
+                    .andExpect(model().attributeHasFieldErrors("taskForm", field))
+                    .andExpect(model().attribute("editMode", false));
+            entityManager.flush();
+            entityManager.clear();
+
+            // 不正なタスクが登録されていないことを確認
+            assertEquals(taskCountBefore, taskRepository.count(), "不正な入力値による登録" + field);
+        }
     }
 }
