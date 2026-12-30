@@ -619,4 +619,95 @@ public class SecurityControllerTest {
             assertFalse(unchangedSubTask.isCompleted());
         }
     }
+    /** 小タスクの名称変更時の入力値検証 */
+    @Test
+    void updateSubTaskValidationTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "変更前の小タスク");
+        taskService.addSubTask(taskId, "変更対象外の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        Long subTaskId = savedTask.getSubTasks().getFirst().getId();
+        Long otherSubTaskId = savedTask.getSubTasks().get(1).getId();
+
+        int originalSortOrder =
+                savedTask.getSubTasks().getFirst().getSortOrder();
+
+        // 変更対象の小タスクを完了状態にする
+        taskService.updateSubTaskStatus(taskId, subTaskId, true);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        long taskCountBefore = taskRepository.count();
+        long subTaskCountBefore = subTaskRepository.count();
+
+        String[] invalidNames = {
+                "",
+                "   ",
+                "　　",
+                "あ".repeat(51),
+                "あ".repeat(201)
+        };
+
+        for (String invalidName : invalidNames) {
+            String requestBody =
+                    "{\"taskName\":\"" + invalidName + "\"}";
+
+            mockMvc.perform(
+                            patch("/admin/tasks/{taskId}/subtasks/{subTaskId}",
+                                    taskId, subTaskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(requestBody))
+                    .andExpect(status().isBadRequest());
+
+            entityManager.flush();
+            entityManager.clear();
+
+            // 登録件数の維持
+            assertEquals(taskCountBefore, taskRepository.count());
+            assertEquals(subTaskCountBefore, subTaskRepository.count());
+
+            Task unchangedTask = taskService.getTask(taskId);
+
+            // 親タスクの状態維持
+            assertFalse(unchangedTask.isCompleted());
+            assertNull(unchangedTask.getCompletedAt());
+            assertEquals(1, unchangedTask.getCheerCount());
+            assertEquals(2, unchangedTask.getTotalSubTaskCount());
+            assertEquals(1L, unchangedTask.getCompletedSubTaskCount());
+            assertEquals(50, unchangedTask.getProgressPercentage());
+            assertEquals(2, unchangedTask.getProgressLevel());
+            assertTrue(unchangedTask.canCheer());
+
+            // 変更対象の小タスクの維持
+            var unchangedSubTask =
+                    unchangedTask.getSubTasks().getFirst();
+
+            assertEquals(subTaskId, unchangedSubTask.getId());
+            assertEquals("変更前の小タスク",
+                    unchangedSubTask.getTaskName());
+            assertEquals(originalSortOrder,
+                    unchangedSubTask.getSortOrder());
+            assertTrue(unchangedSubTask.isCompleted());
+
+            // 変更対象外の小タスクの維持
+            var otherSubTask =
+                    unchangedTask.getSubTasks().get(1);
+
+            assertEquals(otherSubTaskId, otherSubTask.getId());
+            assertEquals("変更対象外の小タスク",
+                    otherSubTask.getTaskName());
+            assertFalse(otherSubTask.isCompleted());
+        }
+    }
 }
