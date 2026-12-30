@@ -811,4 +811,126 @@ public class SecurityControllerTest {
             assertEquals(subTaskCountBefore, subTaskRepository.count());
         }
     }
+    /** 不正なIDによる小タスク操作の拒否 */
+    @Test
+    void invalidSubTaskIdTest() throws Exception {
+        // 親タスクA
+        Task taskA = createTestTask();
+        Long taskAId = taskA.getId();
+
+        taskService.addSubTask(taskAId, "小タスクA");
+        taskService.cheerTask(taskAId);
+
+        // 親タスクB
+        Task taskB = createTestTask();
+        Long taskBId = taskB.getId();
+
+        taskService.addSubTask(taskBId, "小タスクB");
+        taskService.cheerTask(taskBId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Long subTaskAId = taskService.getTask(taskAId)
+                .getSubTasks().getFirst().getId();
+
+        Long subTaskBId = taskService.getTask(taskBId)
+                .getSubTasks().getFirst().getId();
+
+        Long nonExistentId = Long.MAX_VALUE;
+
+        assertFalse(taskRepository.existsById(nonExistentId));
+        assertFalse(subTaskRepository.existsById(nonExistentId));
+
+        long taskCountBefore = taskRepository.count();
+        long subTaskCountBefore = subTaskRepository.count();
+
+        // 存在しない親タスクへの小タスク追加
+        mockMvc.perform(
+                        post("/admin/tasks/{taskId}/subtasks", nonExistentId)
+                                .with(user("admin").roles("ADMIN"))
+                                .with(csrf())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"taskName\":\"不正な追加\"}"))
+                .andExpect(status().isNotFound());
+
+        // 存在しないIDと別の親タスクに所属するID
+        Long[] invalidSubTaskIds = {
+                nonExistentId,
+                subTaskBId
+        };
+
+        for (Long invalidSubTaskId : invalidSubTaskIds) {
+
+            // 小タスク名称変更
+            mockMvc.perform(
+                            patch("/admin/tasks/{taskId}/subtasks/{subTaskId}", taskAId, invalidSubTaskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content("{\"taskName\":\"不正な変更\"}"))
+                    .andExpect(status().isNotFound());
+
+            // 小タスク完了状態変更
+            mockMvc.perform(
+                            patch("/admin/tasks/{taskId}/subtasks/{subTaskId}/status", taskAId, invalidSubTaskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content("{\"completed\":true}"))
+                    .andExpect(status().isNotFound());
+
+            // 小タスク削除
+            mockMvc.perform(
+                            delete("/admin/tasks/{taskId}/subtasks/{subTaskId}", taskAId, invalidSubTaskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf()))
+                    .andExpect(status().isNotFound());
+
+            entityManager.flush();
+            entityManager.clear();
+
+            // 登録件数の維持
+            assertEquals(taskCountBefore, taskRepository.count());
+            assertEquals(subTaskCountBefore, subTaskRepository.count());
+
+            assertTrue(subTaskRepository.existsById(subTaskAId));
+            assertTrue(subTaskRepository.existsById(subTaskBId));
+
+            Task unchangedTaskA = taskService.getTask(taskAId);
+            Task unchangedTaskB = taskService.getTask(taskBId);
+
+            // 親タスクA・Bの状態維持
+            for (Task unchangedTask :
+                    new Task[]{unchangedTaskA, unchangedTaskB}) {
+
+                assertFalse(unchangedTask.isCompleted());
+                assertNull(unchangedTask.getCompletedAt());
+                assertEquals(1, unchangedTask.getCheerCount());
+                assertEquals(1, unchangedTask.getTotalSubTaskCount());
+                assertEquals(0L,
+                        unchangedTask.getCompletedSubTaskCount());
+                assertEquals(0,
+                        unchangedTask.getProgressPercentage());
+                assertEquals(0, unchangedTask.getProgressLevel());
+                assertTrue(unchangedTask.canCheer());
+            }
+
+            // 小タスクAの維持
+            var unchangedSubTaskA =
+                    unchangedTaskA.getSubTasks().getFirst();
+
+            assertEquals(subTaskAId, unchangedSubTaskA.getId());
+            assertEquals("小タスクA", unchangedSubTaskA.getTaskName());
+            assertFalse(unchangedSubTaskA.isCompleted());
+
+            // 小タスクBの維持
+            var unchangedSubTaskB =
+                    unchangedTaskB.getSubTasks().getFirst();
+
+            assertEquals(subTaskBId, unchangedSubTaskB.getId());
+            assertEquals("小タスクB", unchangedSubTaskB.getTaskName());
+            assertFalse(unchangedSubTaskB.isCompleted());
+        }
+    }
 }
