@@ -1,0 +1,226 @@
+.detail-main {
+    max-width: 800px;
+}
+.task-detail {
+    --card-bg: var(--color-surface);
+    --card-border: var(--color-border);
+    --accent: var(--color-primary);
+    padding: 24px;
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-xl);
+}
+
+/* タスク名・優先度 */
+.detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.detail-heading .priority-mark {
+    flex-shrink: 0;
+}
+.detail-heading .task-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* 締切・応援 */
+.detail-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.detail-deadline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.detail-label {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+.detail-deadline .deadline-date {
+    font-size: 16px;
+}
+.detail-deadline .remaining-time {
+    font-size: 16px;
+}
+
+.detail-progress {
+    padding-top: 16px;
+    border-top: 1px solid var(--card-border);
+}
+.detail-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.detail-progress-value {
+    color: var(--accent);
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+}
+.progress-bar {
+    display: flex;
+    gap: 5px;
+}
+.progress-segment {
+    flex: 1;
+    height: 14px;
+    background: rgba(100, 116, 139, 0.18);
+    border-radius: 4px;
+    transition: background var(--transition-normal);
+}
+.progress-segment.filled {
+    background: var(--accent);
+}
+.progress-summary {
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    text-align: right;
+}
+.progress-summary[hidden] {
+    display: none;
+}
+
+.detail-panel {
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+.detail-panel h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+.task-description {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.task-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 7px 14px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background var(--transition-fast);
+}
+.task-edit-button:hover {
+    background: var(--color-hover-bg);
+}
+
+.task-delete-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+    margin-bottom: 32px;
+}
+.task-delete-button {
+    padding: 8px 16px;
+    border: 1px solid #ef4444;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-danger);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+.task-delete-button:hover {
+    background: var(--color-danger-bg);
+}
+.task-delete-button:focus-visible {
+    outline: 2px solid var(--color-danger);
+    outline-offset: 3px;
+}
+
+.task-status-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+.task-status-actions[hidden] {
+    display: none;
+}
+.task-status-button {
+    padding: 10px 20px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-surface);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+.task-status-button:not(:disabled):hover {
+    background: #426b96;
+}
+
+/* 未完了に戻すボタン */
+.task-status-button[data-completed="true"] {
+    background: var(--color-surface);
+    color: var(--color-primary);
+}
+.task-status-button[data-completed="true"]:not(:disabled):hover {
+    background: #eef5fc;
+}
+.task-status-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.task-status-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .task-detail {
+        padding: 16px;
+    }
+    .detail-heading .task-name {
+        font-size: 18px;
+    }
+    .detail-panel {
+        padding: 16px;
+    }
+    .detail-deadline .deadline-date {
+        font-size: 14px;
+    }
+    .detail-deadline .remaining-time {
+        font-size: 14px;
+    }
+    .task-edit-button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    .task-delete-button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}

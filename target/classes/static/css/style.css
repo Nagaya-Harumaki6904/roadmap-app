@@ -2,72 +2,9 @@
 @import url("base.css");
 @import url("header.css");
 @import url("components.css");
+@import url("task-list.css");
+@import url("task-detail.css");
 
-/* タスクグループ */
-.task-group {
-    margin-bottom: 20px;
-}
-.task-group summary {
-    padding: 12px 4px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-.empty-message {
-    padding: 8px 16px;
-    color: #94a3b8;
-    font-size: 13px;
-}
-/* タスクカード */
-.task-card {
-    --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --accent: #527fae;
-    display: grid;
-    grid-template-columns:
-        36px
-        minmax(0, 1fr)
-        150px
-        160px
-        70px
-        130px
-        32px;
-    align-items: center;
-    gap: 16px;
-    padding: 6px 16px;
-    margin-bottom: 4px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    transition: box-shadow 0.2s;
-}
-.task-card:hover {
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
-}
-
-/* 詳細ボタン */
-.detail-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: rgba(255, 255, 255, 0.6);
-    border-radius: 8px;
-    color: #64748b;
-    font-size: 28px;
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-.detail-button:hover {
-    background: #ffffff;
-    color: var(--accent);
-    transform: translateX(2px);
-}
-.detail-button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
 
 /* 締切日時・残り時間 */
 .deadline-date,
@@ -92,23 +29,7 @@
     color: #438dcf;
     font-weight: bold;
 }
-/* 進捗率 */
-.progress-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-}
-.progress-label {
-    color: #64748b;
-    font-size: 11px;
-}
-.progress-value {
-    color: #475569;
-    font-size: 20px;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-}
+
 /* 応援ボタン */
 .cheer-button {
     display: flex;
@@ -174,10 +95,7 @@
     cursor: default;
     color: #64748b;
 }
-/* 進行中のタスク一覧 */
-.active-tasks {
-    margin-bottom: 24px;
-}
+
 
 .active-task-group {
     margin: 0;
@@ -263,54 +181,6 @@
     }
 }
 
-/* =========================
-   タスク詳細画面
-   ========================= */
-
-.detail-main {
-    max-width: 800px;
-}
-
-.back-link {
-    display: inline-block;
-    margin-bottom: 20px;
-    color: #527fae;
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.back-link:hover {
-    text-decoration: underline;
-}
-
-.task-detail {
-    --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --accent: #527fae;
-
-    padding: 24px;
-    margin-bottom: 20px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-}
-
-/* タスク名・優先度 */
-
-.detail-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.detail-heading .priority-mark {
-    flex-shrink: 0;
-}
-
-.detail-heading .task-name {
-    font-size: 22px;
-}
 
 /* 締切・応援 */
 
@@ -356,51 +226,6 @@
     font-size: 22px;
 }
 
-/* 進捗グラフ */
-
-.detail-progress {
-    padding-top: 16px;
-    border-top: 1px solid var(--card-border);
-}
-
-.detail-progress-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.detail-progress-value {
-    color: var(--accent);
-    font-size: 26px;
-    font-variant-numeric: tabular-nums;
-}
-
-.progress-bar {
-    display: flex;
-    gap: 5px;
-}
-
-.progress-segment {
-    flex: 1;
-    height: 14px;
-    background: rgba(100, 116, 139, 0.18);
-    border-radius: 4px;
-    transition: background 0.3s;
-}
-
-.progress-segment.filled {
-    background: var(--accent);
-}
-
-.progress-summary {
-    margin-top: 8px;
-    color: #64748b;
-    font-size: 12px;
-    text-align: right;
-}
 
 /* 説明・小タスクのパネル */
 
