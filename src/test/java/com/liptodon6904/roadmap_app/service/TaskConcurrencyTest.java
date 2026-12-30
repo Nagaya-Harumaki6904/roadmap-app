@@ -391,4 +391,120 @@ class TaskConcurrencyTest {
             userRepository.deleteById(admin.getId());
         }
     }
+    /** 完了処理が先行する場合の応援処理との競合 */
+    @Test
+    void concurrentCompleteAndCheerTaskTest() throws Exception {
+        User admin = createTestUser();
+
+        try {
+            Task task = taskService.createTask(
+                    admin.getId(),
+                    "完了先行テスト",
+                    Priority.H,
+                    LocalDateTime.now().plusDays(10),
+                    "完了処理が先行する場合の競合確認"
+            );
+
+            Long taskId = task.getId();
+
+            try {
+                // 既存の応援数を用意
+                taskService.cheerTask(taskId);
+
+                ExecutorService executor =
+                        Executors.newFixedThreadPool(2);
+
+                CountDownLatch taskLoadedLatch =
+                        new CountDownLatch(1);
+
+                CountDownLatch taskCompletedLatch =
+                        new CountDownLatch(1);
+
+                TransactionTemplate transactionTemplate =
+                        new TransactionTemplate(transactionManager);
+
+                try {
+                    // 閲覧者側の応援処理
+                    Future<?> cheerFuture = executor.submit(() -> {
+
+                        assertThrows(
+                                IllegalStateException.class,
+                                () -> transactionTemplate
+                                        .executeWithoutResult(status -> {
+
+                                            Task loadedTask =
+                                                    taskService.getTask(taskId);
+
+                                            assertFalse(loadedTask.isCompleted());
+                                            assertEquals(1,
+                                                    loadedTask.getCheerCount());
+
+                                            taskLoadedLatch.countDown();
+
+                                            try {
+                                                assertTrue(taskCompletedLatch.await(
+                                                        30, TimeUnit.SECONDS));
+
+                                            } catch (InterruptedException e) {
+                                                Thread.currentThread().interrupt();
+                                                throw new IllegalStateException(e);
+                                            }
+
+                                            // 完了後に応援を試みる
+                                            taskService.cheerTask(taskId);
+                                        })
+                        );
+                    });
+
+                    // 管理者側の完了処理
+                    Future<?> completeFuture = executor.submit(() -> {
+
+                        assertTrue(taskLoadedLatch.await(
+                                30, TimeUnit.SECONDS));
+
+                        taskService.updateTaskStatus(taskId, true);
+
+                        taskCompletedLatch.countDown();
+
+                        return null;
+                    });
+
+                    // 両方の処理の終了を待つ
+                    completeFuture.get(40, TimeUnit.SECONDS);
+                    cheerFuture.get(40, TimeUnit.SECONDS);
+
+                    // DBの最終状態を確認
+                    var savedTask =
+                            taskService.getTaskDetailDto(taskId);
+
+                    assertEquals(taskId, savedTask.id());
+                    assertTrue(savedTask.completed());
+                    assertFalse(savedTask.expired());
+                    assertFalse(savedTask.canCheer());
+                    assertEquals(1, savedTask.cheerCount());
+                    assertEquals(100, savedTask.progressPercentage());
+                    assertEquals(5, savedTask.progressLevel());
+                    assertEquals(0, savedTask.totalSubTaskCount());
+
+                    assertNotNull(taskService.getTask(taskId)
+                            .getCompletedAt());
+
+                } finally {
+                    taskLoadedLatch.countDown();
+                    taskCompletedLatch.countDown();
+
+                    executor.shutdownNow();
+
+                    assertTrue(executor.awaitTermination(
+                            30, TimeUnit.SECONDS));
+                }
+
+            } finally {
+                taskService.deleteTask(taskId);
+            }
+
+        } finally {
+            userRepository.deleteById(admin.getId());
+        }
+    }
 }
