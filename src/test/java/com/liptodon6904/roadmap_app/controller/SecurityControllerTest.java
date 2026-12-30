@@ -457,4 +457,98 @@ public class SecurityControllerTest {
             assertEquals(taskCountBefore, taskRepository.count(), "不正な入力値による登録" + field);
         }
     }
+    /** 親タスクの編集時の入力値検証 */
+    @Test
+    void updateTaskValidationTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "テスト用の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+
+        String originalName = savedTask.getTaskName();
+        String originalDescription = savedTask.getDescription();
+        Priority originalPriority = savedTask.getPriority();
+        LocalDateTime originalDeadline = savedTask.getDeadline();
+
+        Long subTaskId = savedTask.getSubTasks().getFirst().getId();
+
+        long taskCountBefore = taskRepository.count();
+        long subTaskCountBefore = subTaskRepository.count();
+
+        String validDate = LocalDate.now()
+                .plusDays(20).toString();
+
+        String[][] invalidInputs = {
+                {"taskName", ""},
+                {"taskName", "   "},
+                {"taskName", "あ".repeat(51)},
+                {"description", "あ".repeat(501)},
+                {"deadlineDate", ""},
+                {"deadlineDate", "invalid-date"},
+                {"priority", ""},
+                {"priority", "X"}
+        };
+
+        for (String[] invalidInput : invalidInputs) {
+            String field = invalidInput[0];
+            String value = invalidInput[1];
+
+            mockMvc.perform(
+                            post("/admin/tasks/{id}/edit", taskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf())
+                                    .param("taskName", field.equals("taskName") ? value : "更新後のタスク")
+                                    .param("description", field.equals("description") ? value : "更新後の説明")
+                                    .param("deadlineDate", field.equals("deadlineDate") ? value : validDate)
+                                    .param("deadlineTime", "20:00")
+                                    .param("priority", field.equals("priority") ? value : "L"))
+                    .andExpect(status().isOk())
+                    .andExpect(view().name("tasks/form"))
+                    .andExpect(model().attributeHasFieldErrors("taskForm", field))
+                    .andExpect(model().attribute("editMode", true))
+                    .andExpect(model().attribute("taskId", taskId));
+
+            entityManager.flush();
+            entityManager.clear();
+
+            // 登録件数の維持
+            assertEquals(taskCountBefore, taskRepository.count());
+            assertEquals(subTaskCountBefore, subTaskRepository.count());
+
+            Task unchangedTask = taskService.getTask(taskId);
+
+            // 編集前のデータが保持されていることを確認
+            assertEquals(originalName, unchangedTask.getTaskName());
+            assertEquals(originalDescription,
+                    unchangedTask.getDescription());
+            assertEquals(originalPriority, unchangedTask.getPriority());
+            assertEquals(originalDeadline, unchangedTask.getDeadline());
+
+            // 完了状態・進捗率・応援数の維持
+            assertFalse(unchangedTask.isCompleted());
+            assertNull(unchangedTask.getCompletedAt());
+            assertEquals(1, unchangedTask.getCheerCount());
+            assertEquals(0, unchangedTask.getProgressPercentage());
+            assertEquals(0, unchangedTask.getProgressLevel());
+            assertTrue(unchangedTask.canCheer());
+
+            // 小タスクの維持
+            assertEquals(1, unchangedTask.getTotalSubTaskCount());
+            assertEquals(0L, unchangedTask.getCompletedSubTaskCount());
+
+            var unchangedSubTask =
+                    unchangedTask.getSubTasks().getFirst();
+
+            assertEquals(subTaskId, unchangedSubTask.getId());
+            assertEquals("テスト用の小タスク",
+                    unchangedSubTask.getTaskName());
+            assertFalse(unchangedSubTask.isCompleted());
+        }
+    }
 }
