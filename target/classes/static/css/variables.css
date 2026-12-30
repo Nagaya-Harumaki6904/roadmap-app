@@ -1,0 +1,63 @@
+:root {
+    /* 基本カラー */
+    --color-background: #f4f7fb;
+    --color-surface: #ffffff;
+    --color-primary: #527fae;
+    --color-primary-hover: #416d9c;
+
+    /* テキストカラー */
+    --color-text: #334155;
+    --color-text-heading: #263344;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+    --color-text-light: #94a3b8;
+
+    /* 境界線 */
+    --color-border: #e2e8f0;
+    --color-border-strong: #cbd5e1;
+
+    /* 優先度：高 */
+    --color-high-bg: #fce8e9;
+    --color-high-border: #f5cbd0;
+    --color-high-accent: #f33540;
+
+    /* 優先度：中 */
+    --color-medium-bg: #fff7e4;
+    --color-medium-border: #f4dfac;
+    --color-medium-accent: #efa30b;
+
+    /* 優先度：低 */
+    --color-low-bg: #eaf7ed;
+    --color-low-border: #c5e5ce;
+    --color-low-accent: #30a35b;
+
+    /* 期限切れ */
+    --color-expired-bg: #edf0f4;
+    --color-expired-border: #cbd5e1;
+    --color-expired-accent: #94a3b8;
+
+    /* 完了済み */
+    --color-completed-bg: #e8f3ff;
+    --color-completed-border: #bfdbfe;
+    --color-completed-accent: #438dcf;
+
+    /* エラー・警告 */
+    --color-danger: #dc2626;
+    --color-danger-bg: #fef2f2;
+
+    /* ホバー */
+    --color-hover-bg: #f1f5f9;
+
+    /* 応援エフェクト */
+    --color-cheer-effect: #e66a91;
+
+    /* 角丸 */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+
+    /* アニメーション */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+}
