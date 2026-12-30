@@ -551,4 +551,72 @@ public class SecurityControllerTest {
             assertFalse(unchangedSubTask.isCompleted());
         }
     }
+    /** 小タスクの追加時の入力値検証 */
+    @Test
+    void addSubTaskValidationTest() throws Exception {
+        Task task = createTestTask();
+        Long taskId = task.getId();
+
+        taskService.addSubTask(taskId, "既存の小タスク");
+        taskService.cheerTask(taskId);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Task savedTask = taskService.getTask(taskId);
+        Long subTaskId = savedTask.getSubTasks().getFirst().getId();
+
+        long taskCountBefore = taskRepository.count();
+        long subTaskCountBefore = subTaskRepository.count();
+
+        String[] invalidNames = {
+                "",
+                "   ",
+                "　　",
+                "あ".repeat(51),
+                "あ".repeat(201)
+        };
+
+        for (String invalidName : invalidNames) {
+            String requestBody = "{\"taskName\":\"" + invalidName + "\"}";
+
+            mockMvc.perform(
+                            post("/admin/tasks/{taskId}/subtasks", taskId)
+                                    .with(user("admin").roles("ADMIN"))
+                                    .with(csrf())
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(requestBody))
+                    .andExpect(status().isBadRequest());
+
+            entityManager.flush();
+            entityManager.clear();
+
+            // 不正な小タスクが追加されていないことを確認
+            assertEquals(taskCountBefore, taskRepository.count());
+            assertEquals(subTaskCountBefore, subTaskRepository.count());
+
+            Task unchangedTask = taskService.getTask(taskId);
+
+            // 親タスクの状態維持
+            assertEquals("テストタスク", unchangedTask.getTaskName());
+            assertFalse(unchangedTask.isCompleted());
+            assertNull(unchangedTask.getCompletedAt());
+            assertEquals(1, unchangedTask.getCheerCount());
+            assertEquals(0, unchangedTask.getProgressPercentage());
+            assertEquals(0, unchangedTask.getProgressLevel());
+            assertTrue(unchangedTask.canCheer());
+
+            // 既存の小タスクの維持
+            assertEquals(1, unchangedTask.getTotalSubTaskCount());
+            assertEquals(0L, unchangedTask.getCompletedSubTaskCount());
+
+            var unchangedSubTask =
+                    unchangedTask.getSubTasks().getFirst();
+
+            assertEquals(subTaskId, unchangedSubTask.getId());
+            assertEquals("既存の小タスク",
+                    unchangedSubTask.getTaskName());
+            assertFalse(unchangedSubTask.isCompleted());
+        }
+    }
 }
