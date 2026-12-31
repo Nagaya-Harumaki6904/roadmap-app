@@ -129,3 +129,41 @@
         font-size: 20px;
     }
 }
+
+/* 縦方向の表示領域が小さい端末への対応 */
+@media (max-height: 800px) {
+    .login-main {
+        margin: 16px auto;
+    }
+    .login-card {
+        padding: 20px;
+    }
+    .login-image {
+        width: 160px;
+        max-height: 130px;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+    .login-welcome {
+        margin: 6px 0 14px;
+    }
+    .login-form {
+        gap: 12px;
+    }
+    .login-field {
+        gap: 6px;
+    }
+    .login-field input {
+        padding: 10px 14px;
+    }
+    .login-button {
+        padding: 10px;
+        min-height: 44px;
+    }
+    .login-error {
+        margin-bottom: 12px;
+    }
+    .login-back-link {
+        margin-top: 16px;
+    }
+}
