@@ -24,33 +24,38 @@
 
         <!-- 進行中のタスク -->
         <section class="active-tasks">
+            <!-- 優先度：高 -->
             <th:block th:replace="~{fragments/task-group
-                :: taskGroup('', ${highTasks}, false)}">
+                :: taskCards(${highTasks})}">
             </th:block>
+            <!-- 優先度：中 -->
             <th:block th:replace="~{fragments/task-group
-                :: taskGroup('', ${mediumTasks}, false)}">
+                :: taskCards(${mediumTasks})}">
             </th:block>
+            <!-- 優先度：低 -->
             <th:block th:replace="~{fragments/task-group
-                :: taskGroup('', ${lowTasks}, false)}">
+                :: taskCards(${lowTasks})}">
             </th:block>
-
             <p class="empty-message"
-                th:if="${highTasks.isEmpty()
-                    and mediumTasks.isEmpty()
-                    and lowTasks.isEmpty()}">
+                th:if="${activeTaskPage.totalElements == 0}">
                     進行中のタスクはありません
             </p>
+
+            <!-- 進行中タスクのページネーション -->
+            <th:block th:replace="~{fragments/pagination
+                :: pagination(${activeTaskPage}, 'active', '進行中')}">
+            </th:block>
         </section>
 
         <!-- 期限切れ -->
-        <section th:replace="~{fragments/task-group
-            :: taskGroup('期限切れ', ${expiredTasks}, true)}">
-        </section>
+        <th:block th:replace="~{fragments/task-group
+            :: taskGroup('期限切れ', ${expiredTaskPage}, 'expired')}">
+        </th:block>
 
         <!-- 完了済み -->
-        <section th:replace="~{fragments/task-group
-            :: taskGroup('完了済み', ${completedTasks}, true)}">
-        </section>
+        <th:block th:replace="~{fragments/task-group
+            :: taskGroup('完了済み', ${completedTaskPage}, 'completed')}">
+        </th:block>
     </main>
 </body>
 </html>
