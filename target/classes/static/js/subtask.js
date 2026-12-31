@@ -203,7 +203,6 @@ function startSubTaskEdit(row) {
 
     saveButton.type = "submit";
     saveButton.className = "subtask-save-button";
-    saveButton.textContent = "✓";
     saveButton.title = "保存";
     
     saveButton.setAttribute("aria-label", "保存");
@@ -213,7 +212,6 @@ function startSubTaskEdit(row) {
 
     cancelButton.type = "button";
     cancelButton.className = "subtask-cancel-button";
-    cancelButton.textContent = "×";
     cancelButton.title = "キャンセル";
 
     cancelButton.setAttribute(
@@ -460,7 +458,6 @@ function renderSubTasks(subTasks) {
             const editButton = document.createElement("button");
             editButton.type = "button";
             editButton.className = "subtask-edit-button";
-            editButton.textContent = "✎";
             editButton.title = "小タスクを編集";
             editButton.setAttribute(
                 "aria-label",
@@ -474,7 +471,6 @@ function renderSubTasks(subTasks) {
 
             deleteButton.type = "button";
             deleteButton.className = "subtask-delete-button";
-            deleteButton.textContent = "🗑";
             deleteButton.title = "小タスクを削除";
 
             deleteButton.setAttribute(
@@ -620,6 +616,6 @@ function updateManualTaskStatus(task) {
 
     button.textContent = task.completed
         ? "未完了に戻す"
-        : "✓ タスクを完了する";
+        : "タスクを完了する";
 }
 // ___画面描画・実行ここまで___

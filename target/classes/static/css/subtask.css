@@ -65,6 +65,20 @@
     font-weight: bold;
     cursor: pointer;
     transition: background var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.subtask-add-button::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background:
+            linear-gradient(currentColor, currentColor)
+            center / 12px 2px no-repeat,
+            linear-gradient(currentColor, currentColor)
+            center / 2px 12px no-repeat;
 }
 .subtask-add-button:hover:not(:disabled) {
     background: var(--color-primary-hover);
@@ -186,6 +200,42 @@
 /* JavaScriptによる表示・非表示の切替 */
 #subtask-panel [hidden] {
     display: none;
+}
+
+
+/* 削除アイコン */
+.subtask-delete-button::before {
+    font: var(--fa-font-solid);
+    content: "\f2ed";
+    font-size: 14px;
+}
+
+/* チェックマーク */
+.subtask-save-button::before {
+    width: 7px;
+    height: 12px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+/* バツマーク */
+.subtask-cancel-button::before,
+.subtask-cancel-button::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+}
+
+.subtask-cancel-button::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.subtask-cancel-button::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 @media (max-width: 600px) {

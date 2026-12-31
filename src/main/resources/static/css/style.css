@@ -1,3 +1,6 @@
+@import url("../vendor/fontawesome/css/fontawesome.min.css");
+@import url("../vendor/fontawesome/css/solid.min.css");
+
 /* 共通設定 */
 @import url("variables.css");
 @import url("base.css");

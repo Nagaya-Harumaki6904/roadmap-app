@@ -14,9 +14,7 @@
 <body>
     <header th:replace="~{fragments/header :: siteHeader}"></header>
     <main class="detail-main">
-        <a class="back-link" th:href="@{/tasks}">
-            ← 一覧へ戻る
-        </a>
+        <a class="back-link" th:href="@{/tasks}">一覧へ戻る</a>
         <!-- 親タスクの基本情報 -->
         <section class="task-detail"
             th:attr="data-priority=${task.priority()},
@@ -34,7 +32,7 @@
                 <a class="task-edit-button"
                     th:if="${isAdmin}"
                     th:href="@{/admin/tasks/{id}/edit(id=${task.id()})}">
-                        ✎ 編集
+                        編集
                 </a>
             </div>
             <!-- 締切・応援ボタン -->
@@ -93,14 +91,13 @@
                             id="task-status-button"
                             class="task-status-button"
                             th:attr="
-                data-status-url=@{/admin/tasks/{id}/status(id=${task.id()})},
-                data-completed=${task.completed()}
-            "
+                                data-status-url=@{/admin/tasks/{id}/status(id=${task.id()})},
+                                data-completed=${task.completed()}
+                            "
                             th:text="${task.completed()}
-                ? '未完了に戻す'
-                : '✓ タスクを完了する'">
+                                ? '未完了に戻す'
+                                : 'タスクを完了する'">
                     </button>
-
                 </div>
             </div>
         </section>
@@ -157,19 +154,14 @@
                                 class="subtask-edit-button"
                                 title="小タスクを編集"
                                 aria-label="小タスクを編集">
-                            ✎
                         </button>
                         <button type="button"
                                 class="subtask-delete-button"
                                 title="小タスクを削除"
                                 aria-label="小タスクを削除">
-                            🗑
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
 
             <!-- 管理者専用：小タスク追加フォーム -->
@@ -185,10 +177,7 @@
                        aria-label="新しい小タスク名"
                        required>
 
-                <button type="submit"
-                        class="subtask-add-button">
-                    ＋ 追加
-                </button>
+                <button type="submit" class="subtask-add-button">追加</button>
 
             </form>
 
@@ -208,7 +197,6 @@
                 <button type="submit" class="task-delete-button">
                     タスクを削除
                 </button>
-
             </form>
         </div>
     </main>

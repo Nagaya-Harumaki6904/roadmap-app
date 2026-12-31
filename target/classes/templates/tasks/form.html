@@ -14,8 +14,8 @@
                 ? @{/tasks/{id}(id=${taskId})}
                 : @{/tasks}"
             th:text="${editMode}
-                ? '← 詳細画面へ戻る'
-                : '← ロードマップへ戻る'">
+                ? '詳細画面へ戻る'
+                : 'ロードマップへ戻る'">
         </a>
         <section class="task-form-card">
             <h2 th:text="${editMode} ? 'タスク編集' : '新規タスク登録'"></h2>
@@ -110,7 +110,6 @@
                     </label>
                     <textarea th:field="*{description}"
                         rows="6" id="description"
-                        maxlength="5000"
                         placeholder="目標や作業内容などを入力してください">
                     </textarea>
                     <p class="field-error"

@@ -85,13 +85,53 @@
     display: none;
 }
 
+/* 小タスク操作アイコンの共通設定 */
+.subtask-edit-button,
+.subtask-delete-button,
+.subtask-save-button,
+.subtask-cancel-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.subtask-delete-button::before,
+.subtask-delete-button::after,
+.subtask-save-button::before,
+.subtask-cancel-button::before,
+.subtask-cancel-button::after {
+    content: "";
+}
+
+/* 共通編集アイコン */
+.task-edit-button::before,
+.subtask-edit-button::before {
+    font: var(--fa-font-solid);
+    content: "\f303";
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
 /* 一覧へ戻るリンク */
 .back-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 20px;
     color: var(--color-primary);
     font-size: 14px;
     text-decoration: none;
+}
+.back-link::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
 }
 .back-link:hover {
     text-decoration: underline;

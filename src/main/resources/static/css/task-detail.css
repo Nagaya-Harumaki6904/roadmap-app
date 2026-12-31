@@ -177,9 +177,23 @@
     font-weight: bold;
     cursor: pointer;
     transition: background var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 .task-status-button:not(:disabled):hover {
     background: #426b96;
+}
+
+/* 未完了タスクの完了ボタン */
+.task-status-button[data-completed="false"]::before {
+    content: "";
+    width: 7px;
+    height: 12px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
 }
 
 /* 未完了に戻すボタン */
