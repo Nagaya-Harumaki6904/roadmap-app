@@ -22,6 +22,16 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
 
     List<Task> findByPriorityAndCompletedFalseAndDeadlineAfterOrderByDeadlineAsc(Priority priority, LocalDateTime now);
 
+    // 期限切れタスクのページ取得
+    Page<Task> findByCompletedFalseAndDeadlineLessThanEqualOrderByDeadlineAscIdAsc(
+            LocalDateTime now,
+            Pageable pageable
+    );
+
+    // 完了済みタスクのページ取得
+    Page<Task> findByCompletedTrueOrderByCompletedAtDescIdDesc(
+            Pageable pageable
+    );
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("""
         UPDATE Task t

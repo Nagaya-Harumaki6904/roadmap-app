@@ -10,6 +10,8 @@ import com.liptodon6904.roadmap_app.dto.TaskListDto;
 import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -209,6 +211,36 @@ public class TaskService {
         Task task = getTask(taskId);
         return TaskDetailDto.from(task);
     }
-
+    // 進行中タスクのページ取得
+    @Transactional
+    public Page<TaskListDto> getActiveTaskDtoPage (
+            LocalDateTime now,
+            Pageable pageable
+    ) {
+        return taskRepository
+                .findActiveTaskPage(now, pageable)
+                .map(TaskListDto::from);
+    }
+    // 期限切れタスクのページ取得
+    @Transactional
+    public Page<TaskListDto> getExpiredTaskDtoPage (
+            LocalDateTime now,
+            Pageable pageable
+    ) {
+        return taskRepository
+                .findByCompletedFalseAndDeadlineLessThanEqualOrderByDeadlineAscIdAsc(
+                        now, pageable
+                )
+                .map(TaskListDto::from);
+    }
+    // 完了済みタスクのページ取得
+    @Transactional
+    public Page<TaskListDto> getCompletedTaskDtoPage(
+            Pageable pageable
+    ) {
+        return taskRepository
+                .findByCompletedTrueOrderByCompletedAtDescIdDesc(pageable)
+                .map(TaskListDto::from);
+    }
 
 }
