@@ -1,7 +1,7 @@
 <!-- 共通タスクグループ -->
 <th:block th:fragment="taskGroup(title, page, group)">
     <!-- 折りたたみ可能なタスクグループ -->
-    <details class="task-group" open>
+    <details class="task-group" th:open="${group == openGroup}">
 
         <summary>
             <span th:text="${title}"></span>

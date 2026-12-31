@@ -55,16 +55,17 @@
 </th:block>
 <!-- ページ移動リンクの共通化 -->
 <a th:fragment="pageLink(label, target, group)"
-    class="page-link"
-    th:href="@{/tasks(
-            activePage=${group == 'active'
-                ? target : activeTaskPage.number + 1},
-            expiredPage=${group == 'expired'
-                ? target : expiredTaskPage.number + 1},
-            completedPage=${group == 'completed'
-                ? target : completedTaskPage.number + 1}
-    )}"
-    th:text="${label}">
+   class="page-link"
+   th:href="@{/tasks(
+       activePage=${group == 'active'
+           ? target : activeTaskPage.number + 1},
+       expiredPage=${group == 'expired'
+           ? target : expiredTaskPage.number + 1},
+       completedPage=${group == 'completed'
+           ? target : completedTaskPage.number + 1},
+       openGroup=${group}
+   )}"
+   th:text="${label}">
 </a>
 </body>
 </html>

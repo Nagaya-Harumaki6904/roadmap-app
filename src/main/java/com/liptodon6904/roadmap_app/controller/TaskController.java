@@ -27,7 +27,7 @@ import java.util.function.Function;
 @Controller
 public class TaskController {
     private final TaskService taskService;
-    private static final int ACTIVE_PAGE_SIZE = 10;
+    private static final int ACTIVE_PAGE_SIZE = 5;
     private static final int EXPIRED_PAGE_SIZE = 5;
     private static final int COMPLETED_PAGE_SIZE = 5;
     public TaskController(TaskService taskService) {
@@ -49,6 +49,9 @@ public class TaskController {
 
             @RequestParam(name = "completedPage", defaultValue = "1")
             int completedPage,
+
+            @RequestParam(name = "openGroup", defaultValue = "")
+            String openGroup,
 
             Model model
     ) {
@@ -84,6 +87,7 @@ public class TaskController {
         model.addAttribute("activeTaskPage", activeTaskPage);
         model.addAttribute("expiredTaskPage", expiredTaskPage);
         model.addAttribute("completedTaskPage", completedTaskPage);
+        model.addAttribute("openGroup", openGroup);
 
         return "tasks/list";
     }

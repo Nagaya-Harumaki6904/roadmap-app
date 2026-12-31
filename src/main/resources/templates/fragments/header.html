@@ -20,9 +20,7 @@
         </a>
 
         <!-- ログイン済み -->
-        <form th:if="${isLoggedIn}"
-            th:action="@{/logout}"
-            method="post">
+        <form th:if="${isLoggedIn}" th:action="@{/logout}" method="post" onsubmit="return confirm('ログアウトしますか？');">
             <button type="submit" class="logout-button">ログアウト</button>
         </form>
     </div>
