@@ -68,11 +68,6 @@
         <!-- 応援ボタン -->
         <th:block th:replace="~{fragments/cheer-button :: cheerButton(${task})}"></th:block>
         <!-- 詳細ボタン -->
-        <a class="detail-button"
-            th:href="@{/tasks/{id}(id=${task.id()})}"
-            aria-label="タスクの詳細"
-            title="詳細">
-            <span aria-hidden="true">›</span>
-        </a>
+        <a class="detail-button" th:href="@{/tasks/{id}(id=${task.id()})}" aria-label="タスク詳細を表示"></a>
     </article>
 </th:block>

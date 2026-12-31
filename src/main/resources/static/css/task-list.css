@@ -66,6 +66,30 @@
             color var(--transition-fast),
             transform var(--transition-fast);
 }
+/* 詳細画面へのリンク */
+.detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition:
+            background var(--transition-fast),
+            color var(--transition-fast),
+            transform var(--transition-fast);
+}
+.detail-button::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateX(-2px) rotate(45deg);
+}
 .detail-button:hover {
     background: var(--color-surface);
     color: var(--accent);
@@ -112,7 +136,6 @@
         grid-area: detail;
         width: 24px;
         height: 28px;
-        font-size: 24px;
     }
     .progress-info {
         grid-area: progress;
@@ -138,7 +161,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .task-card {
+    .task-card,
+    .detail-button {
         transition: none;
+    }
+
+    .detail-button:hover {
+        transform: none;
     }
 }
