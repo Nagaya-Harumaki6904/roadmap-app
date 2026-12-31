@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -32,4 +34,34 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     int incrementCheerCount(
             @Param("taskId") Long taskId,
             @Param("now") LocalDateTime now);
+
+    // 進行中タスクのページ取得
+    @Query(
+            value = """
+        SELECT t
+        FROM Task t
+        WHERE t.completed = false
+            AND t.deadline > :now
+        ORDER BY
+            CASE
+                WHEN t.priority =
+                    com.liptodon6904.roadmap_app.entity.Priority.H THEN 0
+                WHEN t.priority =
+                    com.liptodon6904.roadmap_app.entity.Priority.M THEN 1
+                ELSE 2
+            END,
+            t.deadline ASC,
+            t.id ASC
+        """,
+            countQuery = """
+        SELECT COUNT(t)
+        FROM Task t
+        WHERE t.completed = false
+            AND t.deadline > :now
+        """
+    )
+    Page<Task> findActiveTaskPage(
+            @Param("now") LocalDateTime now,
+            Pageable pageable
+    );
 }
