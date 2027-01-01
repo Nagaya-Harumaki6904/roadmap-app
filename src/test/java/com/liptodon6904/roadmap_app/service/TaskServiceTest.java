@@ -1238,5 +1238,95 @@ class TaskServiceTest {
         assertTrue(thirdPage.hasPrevious());
         assertFalse(thirdPage.hasNext());
     }
+    // 期限切れタスクのページ取得テスト
+    @Test
+    void getExpiredTaskDtoPageTest() {
+        User user = createTestUser();
+        LocalDateTime now = LocalDateTime.now().withNano(0);
 
+        // 期限切れタスクを7件登録
+        for (int i = 1; i <= 7; i++) {
+            taskService.createTask(
+                    user.getId(),
+                    "期限切れ-" + i,
+                    Priority.M,
+                    now.minusDays(i),
+                    "期限切れテスト"
+            );
+        }
+
+        // 取得対象外：進行中タスク
+        taskService.createTask(
+                user.getId(),
+                "進行中タスク",
+                Priority.H,
+                now.plusDays(10),
+                "取得対象外"
+        );
+
+        // 取得対象外：期限切れ・完了済みタスク
+        Task completedTask = taskService.createTask(
+                user.getId(),
+                "完了済みタスク",
+                Priority.L,
+                now.minusDays(10),
+                "取得対象外"
+        );
+
+        taskService.updateTaskStatus(
+                completedTask.getId(), true
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // 1ページ目
+        Page<TaskListDto> firstPage =
+                taskService.getExpiredTaskDtoPage(
+                        now, PageRequest.of(0, 5)
+                );
+
+        // 2ページ目
+        Page<TaskListDto> secondPage =
+                taskService.getExpiredTaskDtoPage(
+                        now, PageRequest.of(1, 5)
+                );
+
+        // 総件数・総ページ数
+        assertEquals(7L, firstPage.getTotalElements());
+        assertEquals(2, firstPage.getTotalPages());
+
+        // 取得件数
+        assertEquals(5, firstPage.getNumberOfElements());
+        assertEquals(2, secondPage.getNumberOfElements());
+
+        // 1ページ目の並び順
+        assertEquals(
+                List.of(
+                        "期限切れ-7",
+                        "期限切れ-6",
+                        "期限切れ-5",
+                        "期限切れ-4",
+                        "期限切れ-3"
+                ),
+                firstPage.getContent().stream()
+                        .map(TaskListDto::taskName)
+                        .toList()
+        );
+
+        // 2ページ目の並び順
+        assertEquals(
+                List.of("期限切れ-2", "期限切れ-1"),
+                secondPage.getContent().stream()
+                        .map(TaskListDto::taskName)
+                        .toList()
+        );
+
+        // ページ移動の可否
+        assertFalse(firstPage.hasPrevious());
+        assertTrue(firstPage.hasNext());
+
+        assertTrue(secondPage.hasPrevious());
+        assertFalse(secondPage.hasNext());
+    }
 }
