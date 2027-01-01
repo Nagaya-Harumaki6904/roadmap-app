@@ -3,6 +3,7 @@
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/controller/AdminTaskControllerTest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/controller/SecurityControllerTest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/controller/TaskControllerTest.java
+/Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/controller/TaskPaginationControllerTest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/service/TaskConcurrencyTest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/service/TaskServiceTest.java
 /Users/nagayashiho/IdeaProjects/roadmap-app/src/test/java/com/liptodon6904/roadmap_app/tools/PasswordGenerator.java
