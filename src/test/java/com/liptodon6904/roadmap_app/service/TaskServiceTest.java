@@ -6,7 +6,6 @@ import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import com.liptodon6904.roadmap_app.repository.SubTaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
-import com.liptodon6904.roadmap_app.dto.TaskListDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -1408,5 +1407,86 @@ class TaskServiceTest {
 
         assertTrue(secondPage.hasPrevious());
         assertFalse(secondPage.hasNext());
+    }
+    // ページネーションの境界値テスト
+    @Test
+    void paginationBoundaryTest() {
+        User user = createTestUser();
+        Long userId = user.getId();
+        LocalDateTime now = LocalDateTime.now().withNano(0);
+        // 0件の場合
+        assertTaskPages(now, 0, 0L, 0, 0);
+        for (int i = 1; i <= 6; i++) {
+            // 進行中
+            taskService.createTask(
+                    userId,
+                    "進行中-" + i,
+                    Priority.H,
+                    now.plusDays(i),
+                    "境界値テスト"
+            );
+            // 期限切れ
+            taskService.createTask(
+                    userId,
+                    "期限切れ-" + i,
+                    Priority.M,
+                    now.minusDays(i),
+                    "境界値テスト"
+            );
+            // 完了済み
+            Task completedTask = taskService.createTask(
+                    userId,
+                    "完了済み-" + i,
+                    Priority.L,
+                    now.plusDays(i),
+                    "境界値テスト"
+            );
+            taskService.updateTaskStatus(
+                    completedTask.getId(), true
+            );
+            // 5件登録時の検証
+            if (i == 5) {
+                entityManager.flush();
+                entityManager.clear();
+
+                assertTaskPages(now, 0, 5L, 1, 5);
+            }
+        }
+        entityManager.flush();
+        entityManager.clear();
+
+        // 6件登録時の1ページ目
+        assertTaskPages(now, 0, 6L, 2, 5);
+        // 6件登録時の2ページ目
+        assertTaskPages(now, 1, 6L, 2, 1);
+    }
+    // 各タスク区分のページ情報を共通検証
+    private void assertTaskPages(
+            LocalDateTime now,
+            int pageIndex,
+            long expectedTotalElements,
+            int expectedTotalPages,
+            int expectedNumberOfElements
+    ) {
+        PageRequest pageable = PageRequest.of(pageIndex, 5);
+        List<Page<TaskListDto>> pages = List.of(
+                taskService.getActiveTaskDtoPage(now, pageable),
+                taskService.getExpiredTaskDtoPage(now, pageable),
+                taskService.getCompletedTaskDtoPage(pageable)
+        );
+        for (Page<TaskListDto> page : pages) {
+            assertEquals(
+                    expectedTotalElements,
+                    page.getTotalElements()
+            );
+            assertEquals(
+                    expectedTotalPages,
+                    page.getTotalPages()
+            );
+            assertEquals(
+                    expectedNumberOfElements,
+                    page.getNumberOfElements()
+            );
+        }
     }
 }
