@@ -1243,7 +1243,6 @@ class TaskServiceTest {
     void getExpiredTaskDtoPageTest() {
         User user = createTestUser();
         LocalDateTime now = LocalDateTime.now().withNano(0);
-
         // 期限切れタスクを7件登録
         for (int i = 1; i <= 7; i++) {
             taskService.createTask(
@@ -1254,7 +1253,6 @@ class TaskServiceTest {
                     "期限切れテスト"
             );
         }
-
         // 取得対象外：進行中タスク
         taskService.createTask(
                 user.getId(),
@@ -1263,7 +1261,6 @@ class TaskServiceTest {
                 now.plusDays(10),
                 "取得対象外"
         );
-
         // 取得対象外：期限切れ・完了済みタスク
         Task completedTask = taskService.createTask(
                 user.getId(),
@@ -1272,34 +1269,27 @@ class TaskServiceTest {
                 now.minusDays(10),
                 "取得対象外"
         );
-
         taskService.updateTaskStatus(
                 completedTask.getId(), true
         );
-
         entityManager.flush();
         entityManager.clear();
-
         // 1ページ目
         Page<TaskListDto> firstPage =
                 taskService.getExpiredTaskDtoPage(
                         now, PageRequest.of(0, 5)
                 );
-
         // 2ページ目
         Page<TaskListDto> secondPage =
                 taskService.getExpiredTaskDtoPage(
                         now, PageRequest.of(1, 5)
                 );
-
         // 総件数・総ページ数
         assertEquals(7L, firstPage.getTotalElements());
         assertEquals(2, firstPage.getTotalPages());
-
         // 取得件数
         assertEquals(5, firstPage.getNumberOfElements());
         assertEquals(2, secondPage.getNumberOfElements());
-
         // 1ページ目の並び順
         assertEquals(
                 List.of(
@@ -1313,7 +1303,6 @@ class TaskServiceTest {
                         .map(TaskListDto::taskName)
                         .toList()
         );
-
         // 2ページ目の並び順
         assertEquals(
                 List.of("期限切れ-2", "期限切れ-1"),
@@ -1321,7 +1310,98 @@ class TaskServiceTest {
                         .map(TaskListDto::taskName)
                         .toList()
         );
+        // ページ移動の可否
+        assertFalse(firstPage.hasPrevious());
+        assertTrue(firstPage.hasNext());
 
+        assertTrue(secondPage.hasPrevious());
+        assertFalse(secondPage.hasNext());
+    }
+    // 完了済みタスクのページ取得テスト
+    @Test
+    void getCompletedTaskDtoPageTest() {
+        User user = createTestUser();
+        LocalDateTime now = LocalDateTime.now().withNano(0);
+
+        // 完了済みタスクを7件登録
+        for (int i = 1; i <= 7; i++) {
+            Task task = taskService.createTask(
+                    user.getId(),
+                    "完了済み-" + i,
+                    Priority.M,
+                    now.plusDays(10),
+                    "完了済みテスト"
+            );
+
+            taskService.updateTaskStatus(task.getId(), true);
+            entityManager.flush();
+            // 1件目と2件目は同じ完了日時に設定
+            LocalDateTime completedAt =
+                    now.minusDays(i == 2 ? 1 : i);
+            // テスト用の完了日時を設定
+            entityManager.createQuery("""
+                UPDATE Task t
+                SET t.completedAt = :completedAt
+                WHERE t.id = :taskId
+                """)
+                    .setParameter("completedAt", completedAt)
+                    .setParameter("taskId", task.getId())
+                    .executeUpdate();
+        }
+        // 取得対象外：進行中タスク
+        taskService.createTask(
+                user.getId(),
+                "進行中タスク",
+                Priority.H,
+                now.plusDays(10),
+                "取得対象外"
+        );
+        // 取得対象外：期限切れタスク
+        taskService.createTask(
+                user.getId(),
+                "期限切れタスク",
+                Priority.L,
+                now.minusDays(10),
+                "取得対象外"
+        );
+        entityManager.flush();
+        entityManager.clear();
+        // 1ページ目
+        Page<TaskListDto> firstPage =
+                taskService.getCompletedTaskDtoPage(
+                        PageRequest.of(0, 5)
+                );
+        // 2ページ目
+        Page<TaskListDto> secondPage =
+                taskService.getCompletedTaskDtoPage(
+                        PageRequest.of(1, 5)
+                );
+        // 総件数・総ページ数
+        assertEquals(7L, firstPage.getTotalElements());
+        assertEquals(2, firstPage.getTotalPages());
+        // 取得件数
+        assertEquals(5, firstPage.getNumberOfElements());
+        assertEquals(2, secondPage.getNumberOfElements());
+        // 1ページ目の並び順
+        assertEquals(
+                List.of(
+                        "完了済み-2",
+                        "完了済み-1",
+                        "完了済み-3",
+                        "完了済み-4",
+                        "完了済み-5"
+                ),
+                firstPage.getContent().stream()
+                        .map(TaskListDto::taskName)
+                        .toList()
+        );
+        // 2ページ目の並び順
+        assertEquals(
+                List.of("完了済み-6", "完了済み-7"),
+                secondPage.getContent().stream()
+                        .map(TaskListDto::taskName)
+                        .toList()
+        );
         // ページ移動の可否
         assertFalse(firstPage.hasPrevious());
         assertTrue(firstPage.hasNext());
