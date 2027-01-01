@@ -6,11 +6,14 @@ import com.liptodon6904.roadmap_app.dto.TaskDetailDto;
 import com.liptodon6904.roadmap_app.repository.SubTaskRepository;
 import com.liptodon6904.roadmap_app.repository.UserRepository;
 import com.liptodon6904.roadmap_app.repository.TaskRepository;
+import com.liptodon6904.roadmap_app.dto.TaskListDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 import jakarta.persistence.EntityManager;
 
@@ -1162,6 +1165,78 @@ class TaskServiceTest {
         assertTrue(
                 firstSubTask.sortOrder() < secondSubTask.sortOrder()
         );
+    }
+    // 進行中タスクのページ取得テスト
+    @Test
+    void getActiveTaskDtoPageTest() {
+        User user = createTestUser();
+        LocalDateTime now = LocalDateTime.now();
+        // 各優先度4件、合計12件を登録
+        for (int i = 4; i >= 1; i--) {
+            for (Priority priority : Priority.values()) {
+                taskService.createTask(
+                        user.getId(),
+                        priority.name() + "-" + i,
+                        priority,
+                        now.plusDays(i),
+                        "ページネーションテスト"
+                );
+            }
+        }
+        entityManager.flush();
+        entityManager.clear();
+        // 1ページ目
+        Page<TaskListDto> firstPage =
+                taskService.getActiveTaskDtoPage(
+                        now, PageRequest.of(0, 5)
+                );
+        // 2ページ目
+        Page<TaskListDto> secondPage =
+                taskService.getActiveTaskDtoPage(
+                        now, PageRequest.of(1, 5)
+                );
+        // 3ページ目
+        Page<TaskListDto> thirdPage =
+                taskService.getActiveTaskDtoPage(
+                        now, PageRequest.of(2, 5)
+                );
+        // 総件数・総ページ数
+        assertEquals(12L, firstPage.getTotalElements());
+        assertEquals(3, firstPage.getTotalPages());
+        // 各ページの取得件数
+        assertEquals(5, firstPage.getNumberOfElements());
+        assertEquals(5, secondPage.getNumberOfElements());
+        assertEquals(2, thirdPage.getNumberOfElements());
+        // 1ページ目の並び順
+        assertEquals(
+                List.of("H-1", "H-2", "H-3", "H-4", "M-1"),
+                firstPage.getContent().stream()
+                        .map(TaskListDto::taskName)
+                        .toList()
+        );
+        // 2ページ目の並び順
+        assertEquals(
+                List.of("M-2", "M-3", "M-4", "L-1", "L-2"),
+                secondPage.getContent().stream()
+                        .map(TaskListDto::taskName)
+                        .toList()
+        );
+        // 3ページ目の並び順
+        assertEquals(
+                List.of("L-3", "L-4"),
+                thirdPage.getContent().stream()
+                        .map(TaskListDto::taskName)
+                        .toList()
+        );
+        // ページ移動の可否
+        assertFalse(firstPage.hasPrevious());
+        assertTrue(firstPage.hasNext());
+
+        assertTrue(secondPage.hasPrevious());
+        assertTrue(secondPage.hasNext());
+
+        assertTrue(thirdPage.hasPrevious());
+        assertFalse(thirdPage.hasNext());
     }
 
 }
