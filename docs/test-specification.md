@@ -1771,3 +1771,34 @@ Taskエンティティに@DynamicUpdateを追加し、
 既存の応援機能にも問題がないことを確認した。
 
 BUG-004を解決済みとする。
+
+## 7. Docker環境動作確認
+
+- 実施日：2027/01/01
+- 実施環境：macOS / Docker Desktop
+- Docker Engine：29.3.1
+- Docker Compose：5.1.1
+- データベース：MySQL 8.4
+
+### 7-1. 基本動作確認
+
+| 確認項目 | 結果 |
+| --- | --- |
+| Dockerイメージのビルド | OK |
+| Docker Composeによる起動 | OK |
+| MySQLへの接続 | OK |
+| タスク一覧画面の表示 | OK |
+| 管理者ログイン | OK |
+| タスク登録 | OK |
+| 小タスク登録 | OK |
+| 応援機能 | OK |
+| ログアウト | OK |
+
+### 7-2. データ永続化確認
+
+docker compose downおよび
+docker compose up -dを実行し、
+コンテナ再作成後も登録済みデータが
+保持されることを確認した。
+
+判定：OK
